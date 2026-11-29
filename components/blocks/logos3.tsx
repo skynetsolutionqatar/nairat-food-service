@@ -18,6 +18,31 @@ interface Logo {
   className?: string;
 }
 
+// Logo files have very different aspect ratios (and some carry built-in padding), so a
+// shared height makes square/portrait marks look off next to wide wordmarks. Sizes are
+// tuned per logo so every mark lands at roughly the same optical height. Matching is by
+// id/description because CMS-fed partners use Sanity document ids and carry no className.
+const BASE = "w-auto object-contain cursor-pointer";
+const LOGO_SIZES: Array<[RegExp, string]> = [
+  [/safari/i, `h-10 sm:h-11 md:h-12 max-w-[60px] ${BASE}`],
+  [/rawabi/i, `h-8 sm:h-9 md:h-10 max-w-[60px] ${BASE}`],
+  [/grand/i, `h-8 sm:h-9 md:h-10 max-w-[90px] ${BASE}`],
+  [/saudia/i, `h-10 sm:h-12 md:h-[52px] max-w-[60px] ${BASE}`],
+  [/abc/i, `h-12 sm:h-14 md:h-16 max-w-[72px] sm:max-w-[84px] md:max-w-[96px] ${BASE}`],
+  [/mahaseel/i, `h-9 sm:h-11 md:h-12 max-w-[75px] sm:max-w-[90px] ${BASE}`],
+  [/talabat/i, `h-7 sm:h-8 md:h-9 max-w-[125px] sm:max-w-[145px] ${BASE}`],
+  [/meera|lulu|carrefour|careefour/i, `h-7 sm:h-8 md:h-9 max-w-[125px] sm:max-w-[145px] ${BASE}`],
+];
+
+function logoClass(logo: Logo): string {
+  const key = `${logo.id} ${logo.description}`;
+  return (
+    LOGO_SIZES.find(([re]) => re.test(key))?.[1] ??
+    logo.className ??
+    `h-8 sm:h-10 ${BASE}`
+  );
+}
+
 interface Logos3Props {
   heading?: string;
   logos?: Logo[];
@@ -152,11 +177,11 @@ const Logos3 = ({
                   key={`${logo.id}-${index}`}
                   className="flex basis-1/3 justify-center pl-0 sm:basis-1/4 md:basis-1/5 lg:basis-1/6"
                 >
-                  <div className="mx-3 sm:mx-5 w-28 sm:w-32 md:w-36 flex shrink-0 items-center justify-center h-12 sm:h-14 cursor-pointer transition-transform duration-300 hover:scale-105 select-none">
+                  <div className="mx-3 sm:mx-5 w-28 sm:w-32 md:w-36 flex shrink-0 items-center justify-center h-14 sm:h-16 cursor-pointer transition-transform duration-300 hover:scale-105 select-none">
                     <img
                       src={logo.image}
                       alt={logo.description}
-                      className={logo.className || "h-8 sm:h-10 w-auto object-contain cursor-pointer"}
+                      className={logoClass(logo)}
                     />
                   </div>
                 </CarouselItem>
