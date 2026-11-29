@@ -594,7 +594,9 @@ export interface HomePageContent {
   heroCtaSecondaryAr: string;
   heroVideoUrl?: string;
   heroVideoWebmUrl?: string;
+  heroVideoMobileUrl?: string;
   heroPosterUrl?: string;
+  heroPosterMobileUrl?: string;
   partnersHeading: string;
   partnersHeadingAr: string;
   whoWeAreEyebrow: string;
@@ -804,7 +806,9 @@ export async function getHomePageContent(): Promise<HomePageContent> {
           heroCtaSecondaryAr: data.heroCtaSecondaryAr || defaultHomePageContent.heroCtaSecondaryAr,
           heroVideoUrl: data.heroVideoUrl || data.heroVideoFileUrl || defaultHomePageContent.heroVideoUrl,
           heroVideoWebmUrl: data.heroVideoWebmFileUrl,
+          heroVideoMobileUrl: data.heroVideoMobileFileUrl,
           heroPosterUrl: data.heroPosterUrl || defaultHomePageContent.heroPosterUrl,
+          heroPosterMobileUrl: data.heroPosterMobileUrl,
           partnersHeading: data.partnersHeading || defaultHomePageContent.partnersHeading,
           partnersHeadingAr: data.partnersHeadingAr || defaultHomePageContent.partnersHeadingAr,
           whoWeAreEyebrow: data.whoWeAreEyebrow || defaultHomePageContent.whoWeAreEyebrow,

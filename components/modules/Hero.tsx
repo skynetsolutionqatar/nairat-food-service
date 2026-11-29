@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef, useEffect } from 'react';
+import React, { useRef, useEffect, useState } from 'react';
 import { gsap, useGSAP } from '@/lib/gsap';
 import { CtaButton } from '../ui/CtaButton';
 import { useLocale } from '@/context/LocaleContext';
@@ -31,9 +31,25 @@ export function Hero({ content }: HeroProps = {}) {
     ? (content?.heroCtaPrimaryAr || dict.hero.ctaPrimary)
     : (content?.heroCtaPrimary || dict.hero.ctaPrimary);
 
-  const videoUrl = content?.heroVideoUrl || '/hero.mp4';
-  const videoWebmUrl = content?.heroVideoWebmUrl;
-  const posterUrl = content?.heroPosterUrl || '/hero-poster.webp';
+  const desktopVideoUrl = content?.heroVideoUrl || '/hero.mp4';
+  const mobileVideoUrl = content?.heroVideoMobileUrl || desktopVideoUrl;
+  const desktopPosterUrl = content?.heroPosterUrl || '/hero-poster.webp';
+  const mobilePosterUrl = content?.heroPosterMobileUrl || '/hero-mobile-poster.webp';
+
+  // Pick the portrait video on phones, landscape elsewhere. Resolved after mount so
+  // only one video file is ever downloaded; the poster covers the gap meanwhile.
+  const [isMobile, setIsMobile] = useState<boolean | null>(null);
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)');
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
+
+  const videoUrl = isMobile ? mobileVideoUrl : desktopVideoUrl;
+  const posterUrl = isMobile ? mobilePosterUrl : desktopPosterUrl;
+  const videoWebmUrl = isMobile ? undefined : content?.heroVideoWebmUrl;
 
   // Auto-recovery & resilient playback handling
   useEffect(() => {
@@ -95,7 +111,7 @@ export function Hero({ content }: HeroProps = {}) {
       video.removeEventListener('waiting', handleStall);
       video.removeEventListener('stalled', handleStall);
     };
-  }, [videoUrl]);
+  }, [videoUrl, isMobile]);
 
   useGSAP(
     () => {
@@ -136,7 +152,20 @@ export function Hero({ content }: HeroProps = {}) {
       ref={containerRef}
       className="relative min-h-[88vh] flex flex-col justify-end bg-[#052618] overflow-hidden px-4 sm:px-8"
     >
+      {/* Poster as background so it shows before the video is chosen; portrait on phones */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-cover bg-center md:hidden"
+        style={{ backgroundImage: `url(${mobilePosterUrl})` }}
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-cover bg-center hidden md:block"
+        style={{ backgroundImage: `url(${desktopPosterUrl})` }}
+      />
+
       {/* Background Video with preload="auto" and lightweight GPU rendering */}
+      {isMobile !== null && (
       <video
         key={videoUrl}
         ref={videoRef}
@@ -153,6 +182,7 @@ export function Hero({ content }: HeroProps = {}) {
         {videoUrl && <source src={videoUrl} type={videoUrl.endsWith('.webm') ? 'video/webm' : 'video/mp4'} />}
         {videoWebmUrl && videoWebmUrl !== videoUrl && <source src={videoWebmUrl} type="video/webm" />}
       </video>
+      )}
 
       {/* Small bottom overlay so the headline and subheading stay readable */}
       <div className="absolute inset-x-0 bottom-0 h-[55%] bg-linear-to-t from-black/75 via-black/40 to-transparent pointer-events-none" />

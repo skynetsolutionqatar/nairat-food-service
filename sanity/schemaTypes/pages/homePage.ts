@@ -92,8 +92,18 @@ export const homePage = defineType({
     }),
     defineField({
       name: 'heroVideoFile',
-      title: 'Hero Background Video File (MP4)',
-      description: 'Upload a background video file directly into Sanity (e.g. hero.mp4).',
+      title: 'Hero Video — Desktop (landscape, MP4)',
+      description: 'Landscape background video used on tablet and desktop screens (e.g. hero.mp4).',
+      type: 'file',
+      options: {
+        accept: 'video/*',
+      },
+      fieldset: 'hero',
+    }),
+    defineField({
+      name: 'heroVideoMobileFile',
+      title: 'Hero Video — Mobile (portrait, MP4)',
+      description: 'Portrait background video used on phones (under 768px wide, e.g. hero-mobile.mp4). Falls back to the desktop video if empty.',
       type: 'file',
       options: {
         accept: 'video/*',
@@ -102,8 +112,8 @@ export const homePage = defineType({
     }),
     defineField({
       name: 'heroVideoWebmFile',
-      title: 'Hero Background Video File (WebM Optional)',
-      description: 'Optional WebM version of the video for optimized browser delivery.',
+      title: 'Hero Video — Desktop (WebM Optional)',
+      description: 'Optional WebM version of the desktop video for optimized browser delivery.',
       type: 'file',
       options: {
         accept: 'video/*',
@@ -118,8 +128,18 @@ export const homePage = defineType({
       fieldset: 'hero',
     }),
     defineField({
+      name: 'heroPosterMobileImage',
+      title: 'Hero Poster / Fallback Image — Mobile (portrait)',
+      description: 'Portrait poster shown on phones while the video loads. Use the first frame of the mobile video. Falls back to the desktop poster if empty.',
+      type: 'image',
+      options: {
+        hotspot: true,
+      },
+      fieldset: 'hero',
+    }),
+    defineField({
       name: 'heroPosterImage',
-      title: 'Hero Video Poster / Fallback Image',
+      title: 'Hero Poster / Fallback Image — Desktop (landscape)',
       description: 'Poster image displayed while video loads or if autoplay is restricted.',
       type: 'image',
       options: {

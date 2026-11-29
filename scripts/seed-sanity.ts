@@ -463,6 +463,8 @@ async function seed() {
   console.log('\n--- 6. Processing 6 Page Singletons ---');
   // 6.1 Home Page
   const heroVideoAssetId = await uploadLocalFile('/hero.mp4');
+  const heroVideoMobileAssetId = await uploadLocalFile('/hero-mobile.mp4');
+  const heroPosterMobileAssetId = await uploadLocalImage('/hero-mobile-poster.webp');
   const heroPosterAssetId = await uploadLocalImage('/hero-poster.webp');
   const strengthsImageAssetId = await uploadLocalImage('/whychooseus/warehouse.jpg');
   const ctaBackgroundAssetId = await uploadLocalImage('/cta/ctaft-bac.webp');
@@ -492,7 +494,9 @@ async function seed() {
     heroCtaSecondary: en.hero.ctaSecondary,
     heroCtaSecondaryAr: ar.hero.ctaSecondary,
     ...(heroVideoAssetId ? { heroVideoFile: { _type: 'file', asset: { _type: 'reference', _ref: heroVideoAssetId } } } : {}),
+    ...(heroVideoMobileAssetId ? { heroVideoMobileFile: { _type: 'file', asset: { _type: 'reference', _ref: heroVideoMobileAssetId } } } : {}),
     ...(strengthsImageAssetId ? { strengthsImage: { _type: 'image', asset: { _type: 'reference', _ref: strengthsImageAssetId } } } : {}),
+    ...(heroPosterMobileAssetId ? { heroPosterMobileImage: { _type: 'image', asset: { _type: 'reference', _ref: heroPosterMobileAssetId } } } : {}),
     ...(heroPosterAssetId ? { heroPosterImage: { _type: 'image', asset: { _type: 'reference', _ref: heroPosterAssetId } } } : {}),
     partnersHeading: 'TRUSTED BY QATAR’S LEADING PARTNERS',
     partnersHeadingAr: 'شريك موثوق لكبرى المتاجر والشركات في قطر',
