@@ -62,6 +62,31 @@ export function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Close the drawer on Escape, or when the viewport grows past the drawer breakpoint
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsMobileMenuOpen(false);
+    };
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const onChange = () => mq.matches && setIsMobileMenuOpen(false);
+    window.addEventListener('keydown', onKeyDown);
+    mq.addEventListener('change', onChange);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      mq.removeEventListener('change', onChange);
+    };
+  }, [isMobileMenuOpen]);
+
+  // Staggered entrance for drawer items; no delay when closing so it feels instant
+  const drawerItem = () =>
+    `transition-[opacity,transform,color,background-color] duration-300 ease-out motion-reduce:transition-none ${
+      isMobileMenuOpen ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-2'
+    }`;
+  const drawerItemStyle = (index: number): React.CSSProperties => ({
+    transitionDelay: isMobileMenuOpen ? `${80 + index * 45}ms` : '0ms',
+  });
+
   const toggleMobileMenu = () => {
     setIsMobileMenuOpen((prev) => !prev);
   };
@@ -216,24 +241,43 @@ export function Navbar() {
               aria-expanded={isMobileMenuOpen}
               aria-label="Toggle navigation menu"
             >
-              {isMobileMenuOpen ? (
-                <X className="w-6 h-6" aria-hidden="true" />
-              ) : (
-                <Menu className="w-6 h-6" aria-hidden="true" />
-              )}
+              <span className="relative block w-6 h-6">
+                <Menu
+                  className={`absolute inset-0 w-6 h-6 transition-all duration-300 ease-out motion-reduce:transition-none ${
+                    isMobileMenuOpen ? 'opacity-0 rotate-90 scale-50' : 'opacity-100 rotate-0 scale-100'
+                  }`}
+                  aria-hidden="true"
+                />
+                <X
+                  className={`absolute inset-0 w-6 h-6 transition-all duration-300 ease-out motion-reduce:transition-none ${
+                    isMobileMenuOpen ? 'opacity-100 rotate-0 scale-100' : 'opacity-0 -rotate-90 scale-50'
+                  }`}
+                  aria-hidden="true"
+                />
+              </span>
             </button>
           </div>
         </div>
       </div>
 
       {/* Mobile Menu Panel */}
-      {isMobileMenuOpen && (
-        <div className="lg:hidden bg-[#168749] border border-white/20 px-6 py-5 absolute top-full start-4 end-4 sm:start-6 sm:end-6 rounded-3xl mt-3 shadow-2xl backdrop-blur-lg">
+      <div
+        aria-hidden={!isMobileMenuOpen}
+        className={`lg:hidden bg-[#168749] border border-white/20 px-6 py-5 absolute top-full start-4 end-4 sm:start-6 sm:end-6 rounded-3xl mt-3 shadow-2xl backdrop-blur-lg origin-top transition-[opacity,transform,visibility] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none max-h-[calc(100dvh-6rem)] overflow-y-auto ${
+          isMobileMenuOpen
+            ? 'opacity-100 translate-y-0 scale-100 visible pointer-events-auto'
+            : 'opacity-0 -translate-y-3 scale-[0.96] invisible pointer-events-none'
+        }`}
+      >
           <nav className="flex flex-col gap-2">
-            {navigationLinks.map((link) => {
+            {navigationLinks.map((link, idx) => {
               if (link.id === 'products') {
                 return (
-                  <div key={link.id} className="border-b border-white/10 py-1">
+                  <div
+                    key={link.id}
+                    className={`border-b border-white/10 py-1 ${drawerItem()}`}
+                    style={drawerItemStyle(idx)}
+                  >
                     <button
                       type="button"
                       onClick={() => setIsMobileProductsOpen((prev) => !prev)}
@@ -248,20 +292,27 @@ export function Navbar() {
                       />
                     </button>
 
-                    {isMobileProductsOpen && (
-                      <div className="ps-3 pb-2 pt-1 flex flex-col gap-1 text-start">
-                        {productCategories.map((cat) => (
-                          <Link
-                            key={cat.label}
-                            href={cat.href}
-                            onClick={closeMobileMenu}
-                            className="font-sans text-sm text-white/85 hover:text-white py-2 px-3 rounded-xl hover:bg-white/10 transition-colors"
-                          >
-                            {cat.label}
-                          </Link>
-                        ))}
+                    <div
+                      className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none ${
+                        isMobileProductsOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                      }`}
+                    >
+                      <div className="overflow-hidden">
+                        <div className="ps-3 pb-2 pt-1 flex flex-col gap-1 text-start">
+                          {productCategories.map((cat) => (
+                            <Link
+                              key={cat.label}
+                              href={cat.href}
+                              onClick={closeMobileMenu}
+                              tabIndex={isMobileProductsOpen ? 0 : -1}
+                              className="font-sans text-sm text-white/85 hover:text-white py-2 px-3 rounded-xl hover:bg-white/10 transition-colors"
+                            >
+                              {cat.label}
+                            </Link>
+                          ))}
+                        </div>
                       </div>
-                    )}
+                    </div>
                   </div>
                 );
               }
@@ -271,14 +322,18 @@ export function Navbar() {
                   key={link.id}
                   href={link.href}
                   onClick={closeMobileMenu}
-                  className="font-sans text-base font-medium text-white hover:text-white/80 py-2.5 border-b border-white/10 focus-visible:outline-2 focus-visible:outline-white rounded tracking-[-0.01em] text-start"
+                  className={`font-sans text-base font-medium text-white hover:text-white/80 py-2.5 border-b border-white/10 focus-visible:outline-2 focus-visible:outline-white rounded tracking-[-0.01em] text-start ${drawerItem()}`}
+                  style={drawerItemStyle(idx)}
                 >
                   {link.label}
                 </Link>
               );
             })}
 
-            <div className="sm:hidden pt-3 flex flex-col gap-2.5">
+            <div
+              className={`sm:hidden pt-3 flex flex-col gap-2.5 ${drawerItem()}`}
+              style={drawerItemStyle(navigationLinks.length)}
+            >
               {isLanguageToggleEnabled && (
                 <button
                   onClick={() => {
@@ -300,8 +355,7 @@ export function Navbar() {
               />
             </div>
           </nav>
-        </div>
-      )}
+      </div>
     </header>
   );
 }
