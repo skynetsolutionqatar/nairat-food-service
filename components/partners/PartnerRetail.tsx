@@ -12,6 +12,23 @@ import type { PartnersPageContent } from '@/sanity/lib/data';
 
 const retailPartners = partnerLogos.filter((partner) => partner.id !== 'mahaseel');
 
+// Logos ship with very different aspect ratios (and some have built-in padding), so a
+// single box makes square/portrait marks look tiny next to wide wordmarks. Each box is
+// sized so the visible mark lands at roughly the same height as the wide logos.
+const WIDE_BOX = 'h-9 sm:h-10 w-28 sm:w-36';
+const LOGO_BOXES: Array<[RegExp, string]> = [
+  [/abc/i, 'h-[72px] sm:h-[88px] w-[72px] sm:w-[88px]'],
+  [/safari/i, 'h-[56px] sm:h-16 w-20 sm:w-24'],
+  [/rawabi/i, 'h-12 sm:h-[52px] w-12 sm:w-[52px]'],
+  [/grand/i, 'h-10 sm:h-12 w-20 sm:w-[90px]'],
+  [/saudia/i, 'h-16 sm:h-[76px] w-16 sm:w-[76px]'],
+];
+
+function logoBoxClass(partner: { id?: string; name?: string }): string {
+  const key = `${partner.id ?? ''} ${partner.name ?? ''}`;
+  return LOGO_BOXES.find(([re]) => re.test(key))?.[1] ?? WIDE_BOX;
+}
+
 interface PartnerRetailProps {
   partners?: PartnerItem[];
   content?: PartnersPageContent;
@@ -110,13 +127,13 @@ export function PartnerRetail({ partners, content }: PartnerRetailProps = {}): R
                 key={partner.id || partner.name || index}
                 className="retail-partner-card group p-5 sm:p-6 rounded-2xl bg-[#F8FAF8] border border-neutral-200/90 shadow-2xs hover:shadow-md hover:border-[#168849]/50 hover:bg-white transition-all duration-300 flex items-center justify-center text-center min-h-[110px] sm:min-h-[125px]"
               >
-                <div className="relative h-9 sm:h-10 w-28 sm:w-36 flex items-center justify-center">
+                <div className={`relative flex items-center justify-center ${logoBoxClass(partner)}`}>
                   <Image
                     src={partner.image}
                     alt={`${partnerName} logo`}
                     fill
-                    sizes="(max-width: 640px) 120px, 150px"
-                    className="object-contain transition-transform duration-300 group-hover:scale-105"
+                    sizes="(max-width: 640px) 100px, 150px"
+                    className="object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105"
                   />
                 </div>
               </div>
