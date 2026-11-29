@@ -195,7 +195,7 @@ export function Hero({ content }: HeroProps = {}) {
         <div className="flex flex-col lg:flex-row items-start lg:items-end justify-between gap-6 lg:gap-10 2xl:gap-14 w-full">
           {/* DIV 1: Heading */}
           <div className="w-full lg:w-[62%] text-start">
-            <h1 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-[48px] xl:text-[54px] 2xl:text-[60px] font-bold text-white text-start tracking-[-0.035em] leading-[1.16] sm:leading-[1.18] drop-shadow-[0_2px_12px_rgba(0,0,0,0.35)]">
+            <h1 className="font-display text-[calc((100vw-64px)/12)] min-[408px]:text-3xl sm:text-4xl md:text-5xl lg:text-[48px] xl:text-[54px] 2xl:text-[60px] font-bold text-white text-start tracking-[-0.035em] leading-[1.16] sm:leading-[1.18] drop-shadow-[0_2px_12px_rgba(0,0,0,0.35)]">
               <span className="hero-title-line block sm:whitespace-nowrap">{titleLine1}</span>
               <span className="hero-title-line block sm:whitespace-nowrap mt-1.5 sm:mt-2.5">{titleLine2}</span>
             </h1>
