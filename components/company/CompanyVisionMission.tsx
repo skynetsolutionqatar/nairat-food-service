@@ -18,12 +18,10 @@ export function CompanyVisionMission({ content }: CompanyVisionMissionProps = {}
 
   const defaultNarrativeParagraphs = isAr
     ? [
-        'منذ تأسيسنا في عام 2020، وسّعت نيرات للأغذية قدراتها لتلبية الطلب المتزايد على المنتجات الطازجة في جميع أنحاء قطر.',
-        'من التوريد العالمي إلى التوزيع الموثوق عبر سلسلة التبريد، نجمع بين المعرفة العميقة بالسوق المحلي وشراكات المزارعين الدولية لتقديم منتجات طازجة ومتسقة لعملاء التجزئة والجملة على مدار العام.',
+        'منذ عام 2020، وسّعت نيرات للأغذية خدماتها ومستودعها وأسطولها لمواكبة طلب قطر المتزايد على المنتجات الطازجة.',
       ]
     : [
-        'Since our establishment in 2020, Nairat Food has expanded its capabilities to meet the growing demand for fresh produce across Qatar.',
-        'From global sourcing to dependable cold-chain distribution, we combine deep local market knowledge with international grower partnerships to deliver consistent, fresh produce to retail and commercial clients year-round.',
+        "Since 2020, Nairat Food has grown its services, warehouse and fleet to keep pace with Qatar's demand for fresh produce.",
       ];
 
   const narrativeText = isAr
@@ -38,6 +36,10 @@ export function CompanyVisionMission({ content }: CompanyVisionMissionProps = {}
   const title = isAr
     ? (content?.visionMissionTitleAr || 'مسيرتنا: تنمية مستقبل أكثر نضارة لقطر.')
     : (content?.visionMissionTitle || 'Our Journey: Growing a Fresher Future for Qatar.');
+  // "Our Journey: Growing…" → small eyebrow + display heading; falls back to the whole title
+  const colonAt = title.indexOf(':');
+  const eyebrow = colonAt > 0 ? title.slice(0, colonAt).trim() : '';
+  const headline = colonAt > 0 ? title.slice(colonAt + 1).trim() : title;
   const titlePhrase = isAr ? 'تنمية مستقبل أكثر نضارة' : 'Growing a Fresher Future';
   const visionBadge = isAr ? (content?.visionBadgeAr || 'رؤيتنا') : (content?.visionBadge || 'Our Vision');
   const missionBadge = isAr ? (content?.missionBadgeAr || 'رسالتنا') : (content?.missionBadge || 'Our Mission');
@@ -92,22 +94,30 @@ export function CompanyVisionMission({ content }: CompanyVisionMissionProps = {}
       className="scroll-mt-24 py-14 sm:py-16 lg:py-20 bg-white text-[#111814] border-t border-neutral-100"
     >
       <div className="max-w-[1140px] 2xl:max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          {/* Left Column: Heading & Narrative (6 cols) */}
-          <div className="lg:col-span-6 space-y-5">
-            <h2 className="vision-mission-text-item font-display type-h2 font-semibold text-[#111814] text-start leading-[1.12]">
-              <HighlightedTitle text={title} phrase={titlePhrase} />
+        <div className="space-y-10 lg:space-y-12">
+          {/* Top: Heading & Narrative */}
+          <div className="max-w-3xl mx-auto flex flex-col items-center text-center">
+            {eyebrow && (
+              <p className="vision-mission-text-item mb-4 inline-flex items-center gap-2 font-display text-xs sm:text-[13px] font-semibold uppercase tracking-[0.14em] rtl:tracking-normal rtl:normal-case text-[#168849]">
+                <span aria-hidden="true" className="h-px w-6 bg-[#168849]/40" />
+                {eyebrow}
+                <span aria-hidden="true" className="h-px w-6 bg-[#168849]/40" />
+              </p>
+            )}
+
+            <h2 className="vision-mission-text-item font-display type-h2 font-semibold text-[#111814] text-center leading-[1.08] max-w-[18ch] sm:max-w-[22ch] lg:max-w-none">
+              <HighlightedTitle text={headline} phrase={titlePhrase} inlineAfter />
             </h2>
 
-            <div className="vision-mission-text-item space-y-3.5 font-sans text-xs sm:text-[14px] 2xl:text-[15px] text-[#6B7280] leading-[1.6] text-start">
+            <div className="vision-mission-text-item mt-5 max-w-2xl space-y-3.5 font-sans text-[15px] sm:text-base lg:text-[17px] text-[#5B6470] leading-[1.6] text-pretty text-center">
               {narrativeParagraphs.map((p, idx) => (
                 <p key={idx}>{p}</p>
               ))}
             </div>
           </div>
 
-          {/* Right Column: Stacked Vision & Mission Cards with Highlight Badges (6 cols) */}
-          <div className="lg:col-span-6 space-y-5">
+          {/* Below: Vision and Mission cards side by side */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6 items-stretch">
             {/* Card 1: Our Vision */}
             <div className="vision-mission-card p-6 sm:p-7 rounded-2xl bg-[#F8FAF8] border border-neutral-200/80 shadow-2xs space-y-3">
               <div className="inline-block">

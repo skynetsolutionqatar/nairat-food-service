@@ -623,8 +623,8 @@ async function seed() {
     // 3. Vision & Mission
     visionMissionTitle: 'Our Journey: Growing a Fresher Future for Qatar.',
     visionMissionTitleAr: 'مسيرتنا: تنمية مستقبل أكثر نضارة لقطر.',
-    visionMissionNarrative: 'Since our establishment in 2020, Nairat Food has expanded its capabilities to meet the growing demand for fresh produce across Qatar.\n\nFrom global sourcing to dependable cold-chain distribution, we combine deep local market knowledge with international grower partnerships to deliver consistent, fresh produce to retail and commercial clients year-round.',
-    visionMissionNarrativeAr: 'منذ تأسيسنا في عام 2020، وسّعت نيرات للأغذية قدراتها لتلبية الطلب المتزايد على المنتجات الطازجة في جميع أنحاء قطر.\n\nمن التوريد العالمي إلى التوزيع الموثوق عبر سلسلة التبريد، نجمع بين المعرفة العميقة بالسوق المحلي وشراكات المزارعين الدولية لتقديم منتجات طازجة ومتسقة لعملاء التجزئة والجملة على مدار العام.',
+    visionMissionNarrative: "Since 2020, Nairat Food has grown its services, warehouse and fleet to keep pace with Qatar's demand for fresh produce.",
+    visionMissionNarrativeAr: 'منذ عام 2020، وسّعت نيرات للأغذية خدماتها ومستودعها وأسطولها لمواكبة طلب قطر المتزايد على المنتجات الطازجة.',
     visionTitle: 'Growing a fresher future for Qatar.',
     visionTitleAr: 'تنمية مستقبل أكثر نضارة لقطر.',
     visionBody: "To be Qatar's premier provider of fresh fruits and vegetables, offering exceptional quality, dependable service and year-round availability while creating lasting value for our customers, suppliers and communities.",

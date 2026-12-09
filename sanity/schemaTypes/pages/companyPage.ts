@@ -172,7 +172,7 @@ export const companyPage = defineType({
       type: 'text',
       rows: 3,
       fieldset: 'visionMission',
-      initialValue: 'Since our establishment in 2020, Nairat Food has expanded its capabilities to meet the growing demand for fresh produce across Qatar.\n\nFrom global sourcing to dependable cold-chain distribution, we combine deep local market knowledge with international grower partnerships to deliver consistent, fresh produce to retail and commercial clients year-round.',
+      initialValue: "Since 2020, Nairat Food has grown its services, warehouse and fleet to keep pace with Qatar's demand for fresh produce.",
     }),
     defineField({
       name: 'visionMissionNarrativeAr',
@@ -180,7 +180,7 @@ export const companyPage = defineType({
       type: 'text',
       rows: 3,
       fieldset: 'visionMission',
-      initialValue: 'منذ تأسيسنا في عام 2020، وسّعت نيرات للأغذية قدراتها لتلبية الطلب المتزايد على المنتجات الطازجة في جميع أنحاء قطر.\n\nمن التوريد العالمي إلى التوزيع الموثوق عبر سلسلة التبريد، نجمع بين المعرفة العميقة بالسوق المحلي وشراكات المزارعين الدولية لتقديم منتجات طازجة ومتسقة لعملاء التجزئة والجملة على مدار العام.',
+      initialValue: 'منذ عام 2020، وسّعت نيرات للأغذية خدماتها ومستودعها وأسطولها لمواكبة طلب قطر المتزايد على المنتجات الطازجة.',
     }),
     defineField({
       name: 'visionTitle',
