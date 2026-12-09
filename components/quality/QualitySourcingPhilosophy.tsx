@@ -10,6 +10,12 @@ import { SectionEyebrow } from '@/components/ui/SectionEyebrow';
 import { useLocale } from '@/context/LocaleContext';
 import type { QualityPageContent } from '@/sanity/lib/data';
 
+const METRIC_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
+  globe: Globe,
+  sprout: Sprout,
+  calendar: Calendar,
+};
+
 interface QualitySourcingPhilosophyProps {
   content?: QualityPageContent;
 }
@@ -51,6 +57,8 @@ export function QualitySourcingPhilosophy({ content }: QualitySourcingPhilosophy
   const narrative = isAr
     ? (content?.philosophyNarrativeAr || 'نحن نعمل مع مزارعين وموردين موثوقين في جميع أنحاء العالم، ونجمع بين الشراكات العالمية القوية والخبرة المحلية لجلب أفضل المنتجات الطازجة إلى قطر.')
     : (content?.philosophyNarrative || 'We work with trusted growers and suppliers across the world, combining strong global partnerships with local expertise to bring the best fresh produce to Qatar.');
+
+  const metrics = content?.sourcingMetrics ?? [];
 
   const pillars = [
     {
@@ -185,50 +193,30 @@ export function QualitySourcingPhilosophy({ content }: QualitySourcingPhilosophy
                 </div>
               </div>
 
-              {/* Bottom Row: 3 Highlight Metrics */}
-              <div className="pt-4 border-t border-[#E3EBE5] grid grid-cols-3 gap-3 sm:gap-4 items-center text-start">
-                <div className="flex items-center gap-2.5 sm:gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-white border border-[#E3EBE5] flex items-center justify-center shrink-0">
-                    <Globe className="w-4 h-4 text-[#168849]" />
-                  </div>
-                  <div>
-                    <span className="font-display font-bold text-base sm:text-lg text-[#111814] block leading-none">
-                      15+
-                    </span>
-                    <span className="text-[11px] text-[#6B7280] block mt-0.5">
-                      {isAr ? 'أصول رئيسية' : 'Core Origins'}
-                    </span>
-                  </div>
+              {/* Bottom Row: Highlight Metrics (from Sanity) */}
+              {metrics.length > 0 && (
+                <div className="pt-4 border-t border-[#E3EBE5] grid grid-cols-3 gap-3 sm:gap-4 items-center text-start">
+                  {metrics.map((metric, idx) => {
+                    const Icon = METRIC_ICONS[metric.icon ?? ''] ?? Globe;
+                    const value = isAr ? (metric.valueAr || metric.value) : metric.value;
+                    return (
+                      <div key={idx} className="flex items-center gap-2.5 sm:gap-3">
+                        <div className="w-8 h-8 rounded-lg bg-white border border-[#E3EBE5] flex items-center justify-center shrink-0">
+                          <Icon className="w-4 h-4 text-[#168849]" />
+                        </div>
+                        <div>
+                          <span className="font-display font-bold text-base sm:text-lg text-[#111814] block leading-none whitespace-nowrap">
+                            {value}
+                          </span>
+                          <span className="text-[11px] text-[#6B7280] block mt-0.5">
+                            {isAr ? metric.labelAr : metric.labelEn}
+                          </span>
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
-
-                <div className="flex items-center gap-2.5 sm:gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-white border border-[#E3EBE5] flex items-center justify-center shrink-0">
-                    <Sprout className="w-4 h-4 text-[#168849]" />
-                  </div>
-                  <div>
-                    <span className="font-display font-bold text-base sm:text-lg text-[#111814] block leading-none">
-                      1,200+
-                    </span>
-                    <span className="text-[11px] text-[#6B7280] block mt-0.5">
-                      {isAr ? 'خطوط نشطة' : 'Active Lines'}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-2.5 sm:gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-white border border-[#E3EBE5] flex items-center justify-center shrink-0">
-                    <Calendar className="w-4 h-4 text-[#168849]" />
-                  </div>
-                  <div>
-                    <span className="font-display font-bold text-sm sm:text-base text-[#111814] block leading-none whitespace-nowrap">
-                      {isAr ? 'على مدار العام' : 'Year-Round'}
-                    </span>
-                    <span className="text-[11px] text-[#6B7280] block mt-0.5">
-                      {isAr ? 'التوافر' : 'Availability'}
-                    </span>
-                  </div>
-                </div>
-              </div>
+              )}
             </div>
           </div>
         </div>

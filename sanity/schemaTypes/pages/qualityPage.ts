@@ -27,22 +27,6 @@ export const qualityPage = defineType({
       fieldset: 'banner',
       initialValue: 'التوريد والجودة',
     }),
-    defineField({
-      name: 'bannerSubtitle',
-      title: 'Banner Subtitle (EN)',
-      type: 'text',
-      rows: 2,
-      fieldset: 'banner',
-      initialValue: 'Rigorous food safety, direct farm partnerships, and an unbroken cold chain delivering peak freshness across Qatar.',
-    }),
-    defineField({
-      name: 'bannerSubtitleAr',
-      title: 'Banner Subtitle (AR)',
-      type: 'text',
-      rows: 2,
-      fieldset: 'banner',
-      initialValue: 'معايير سلامة غذاء صارمة، شراكات زراعية مباشرة، وسلسلة تبريد متكاملة تضمن أعلى درجات النضارة في جميع أنحاء قطر.',
-    }),
 
     // --- 2. SOURCING PHILOSOPHY ---
     defineField({
@@ -211,6 +195,39 @@ export const qualityPage = defineType({
       rows: 3,
       fieldset: 'philosophy',
       initialValue: 'نحن نورد منتجات طازجة من مناطق الزراعة الرائدة عبر بلاد الشام، والخليج، وإفريقيا، وآسيا وما وراءها، مما يضمن إمداداً متسقاً وتوافراً على مدار العام.',
+    }),
+    defineField({
+      name: 'sourcingMetrics',
+      title: 'Sourcing Card Metrics',
+      description: 'Highlight metrics under the sourcing card (max 3). Value can be a number ("60+") or a word ("Year-Round").',
+      type: 'array',
+      fieldset: 'philosophy',
+      validation: (Rule) => Rule.max(3),
+      of: [
+        defineArrayMember({
+          type: 'object',
+          name: 'sourcingMetric',
+          fields: [
+            defineField({
+              name: 'icon',
+              title: 'Icon',
+              type: 'string',
+              options: { list: [{ title: 'Globe', value: 'globe' }, { title: 'Sprout', value: 'sprout' }, { title: 'Calendar', value: 'calendar' }], layout: 'radio' },
+              initialValue: 'globe',
+            }),
+            defineField({ name: 'value', title: 'Value (EN)', type: 'string', validation: (Rule) => Rule.required() }),
+            defineField({ name: 'valueAr', title: 'Value (AR)', type: 'string', description: 'Leave empty to reuse the EN value.' }),
+            defineField({ name: 'labelEn', title: 'Label (EN)', type: 'string', validation: (Rule) => Rule.required() }),
+            defineField({ name: 'labelAr', title: 'Label (AR)', type: 'string', validation: (Rule) => Rule.required() }),
+          ],
+          preview: { select: { title: 'value', subtitle: 'labelEn' } },
+        }),
+      ],
+      initialValue: [
+    { _type: 'sourcingMetric', icon: 'globe', value: '60+', valueAr: '60+', labelEn: 'Core Origins', labelAr: 'أصول رئيسية' },
+    { _type: 'sourcingMetric', icon: 'sprout', value: '1,200+', valueAr: '1,200+', labelEn: 'Active Lines', labelAr: 'خطوط نشطة' },
+    { _type: 'sourcingMetric', icon: 'calendar', value: 'Year-Round', valueAr: 'على مدار العام', labelEn: 'Availability', labelAr: 'التوافر' },
+  ],
     }),
 
     // --- 3. QUALITY & FOOD SAFETY (PREVIOUSLY MISSING) ---
@@ -506,12 +523,11 @@ export const qualityPage = defineType({
   preview: {
     select: {
       title: 'bannerTitle',
-      subtitle: 'bannerSubtitle',
     },
-    prepare({ title, subtitle }) {
+    prepare({ title }) {
       return {
         title: title || 'Sourcing & Quality Page',
-        subtitle: subtitle || 'Quality page section-by-section content',
+        subtitle: 'Quality page section-by-section content',
       };
     },
   },

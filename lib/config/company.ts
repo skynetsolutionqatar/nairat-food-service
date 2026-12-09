@@ -50,7 +50,7 @@ export const companyProfile: CompanyProfile = {
   warehouseLocation: 'Street 37, Industrial Area, Doha, Qatar',
   fleetVehiclesCount: '40+',
   teamSize: '200+',
-  originCountriesCore: '15+',
+  originCountriesCore: '60+',
   originCountriesGlobal: '60',
   sourcingRegionsCount: '6',
   certifications: ['HACCP', 'ISO 22000:2018'],

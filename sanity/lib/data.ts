@@ -1325,11 +1325,17 @@ export async function getCompanyPageContent(): Promise<CompanyPageContent> {
   return defaultCompanyPageContent;
 }
 
+export interface SourcingMetric {
+  icon?: 'globe' | 'sprout' | 'calendar' | string | null;
+  value: string;
+  valueAr?: string | null;
+  labelEn: string;
+  labelAr: string;
+}
+
 export interface QualityPageContent {
   bannerTitle: string;
   bannerTitleAr: string;
-  bannerSubtitle: string;
-  bannerSubtitleAr: string;
   philosophyEyebrow: string;
   philosophyEyebrowAr: string;
   philosophyTitle: string;
@@ -1353,6 +1359,7 @@ export interface QualityPageContent {
   sourcingCardTitleAr?: string;
   sourcingCardDesc?: string;
   sourcingCardDescAr?: string;
+  sourcingMetrics: SourcingMetric[];
   foodSafetyEyebrow: string;
   foodSafetyEyebrowAr: string;
   foodSafetyTitle: string;
@@ -1397,8 +1404,6 @@ export interface QualityPageContent {
 export const defaultQualityPageContent: QualityPageContent = {
   bannerTitle: 'Sourcing & Quality',
   bannerTitleAr: 'التوريد والجودة',
-  bannerSubtitle: 'Rigorous food safety, direct farm partnerships, and an unbroken cold chain delivering peak freshness across Qatar.',
-  bannerSubtitleAr: 'معايير سلامة غذاء صارمة، شراكات زراعية مباشرة، وسلسلة تبريد متكاملة تضمن أعلى درجات النضارة في جميع أنحاء قطر.',
   philosophyEyebrow: 'OUR SOURCING PHILOSOPHY',
   philosophyEyebrowAr: 'فلسفة التوريد لدينا',
   philosophyTitle: 'Fresh Produce, Sourced Responsibly.',
@@ -1421,6 +1426,11 @@ export const defaultQualityPageContent: QualityPageContent = {
   sourcingCardTitle: 'Sourcing from Around the World',
   sourcingCardTitleAr: 'التوريد من جميع أنحاء العالم',
   sourcingCardDesc: 'We source fresh produce from leading growing regions across the Levant, Gulf, Africa, Asia and beyond, ensuring consistent supply and year-round availability.',
+  sourcingMetrics: [
+    { icon: 'globe', value: '60+', valueAr: '60+', labelEn: 'Core Origins', labelAr: 'أصول رئيسية' },
+    { icon: 'sprout', value: '1,200+', valueAr: '1,200+', labelEn: 'Active Lines', labelAr: 'خطوط نشطة' },
+    { icon: 'calendar', value: 'Year-Round', valueAr: 'على مدار العام', labelEn: 'Availability', labelAr: 'التوافر' },
+  ],
   sourcingCardDescAr: 'نحن نورد منتجات طازجة من مناطق الزراعة الرائدة عبر بلاد الشام، والخليج، وإفريقيا، وآسيا وما وراءها، مما يضمن إمداداً متسقاً وتوافراً على مدار العام.',
   foodSafetyEyebrow: 'QUALITY & FOOD SAFETY',
   foodSafetyEyebrowAr: 'الجودة وسلامة الغذاء',
@@ -1515,8 +1525,6 @@ export async function getQualityPageContent(): Promise<QualityPageContent> {
         return {
           bannerTitle: data.bannerTitle || defaultQualityPageContent.bannerTitle,
           bannerTitleAr: data.bannerTitleAr || defaultQualityPageContent.bannerTitleAr,
-          bannerSubtitle: data.bannerSubtitle || defaultQualityPageContent.bannerSubtitle,
-          bannerSubtitleAr: data.bannerSubtitleAr || defaultQualityPageContent.bannerSubtitleAr,
           philosophyEyebrow: data.philosophyEyebrow || defaultQualityPageContent.philosophyEyebrow,
           philosophyEyebrowAr: data.philosophyEyebrowAr || defaultQualityPageContent.philosophyEyebrowAr,
           philosophyTitle: data.philosophyTitle || defaultQualityPageContent.philosophyTitle,
@@ -1540,6 +1548,7 @@ export async function getQualityPageContent(): Promise<QualityPageContent> {
           sourcingCardTitleAr: data.sourcingCardTitleAr || defaultQualityPageContent.sourcingCardTitleAr,
           sourcingCardDesc: data.sourcingCardDesc || defaultQualityPageContent.sourcingCardDesc,
           sourcingCardDescAr: data.sourcingCardDescAr || defaultQualityPageContent.sourcingCardDescAr,
+          sourcingMetrics: data.sourcingMetrics?.length ? data.sourcingMetrics : defaultQualityPageContent.sourcingMetrics,
           foodSafetyEyebrow: data.foodSafetyEyebrow || defaultQualityPageContent.foodSafetyEyebrow,
           foodSafetyEyebrowAr: data.foodSafetyEyebrowAr || defaultQualityPageContent.foodSafetyEyebrowAr,
           foodSafetyTitle: data.foodSafetyTitle || defaultQualityPageContent.foodSafetyTitle,
