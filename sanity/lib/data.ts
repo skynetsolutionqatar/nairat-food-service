@@ -581,6 +581,15 @@ export async function getServices(): Promise<ServiceData[]> {
 // 6 Page Singletons Data Fetchers & Contracts
 // ==========================================
 
+export interface WhoWeAreStat {
+  value: number;
+  prefix?: string | null;
+  suffix?: string | null;
+  suffixAr?: string | null;
+  labelEn: string;
+  labelAr: string;
+}
+
 export interface HomePageContent {
   heroTitleLine1: string;
   heroTitleLine1Ar: string;
@@ -617,6 +626,7 @@ export interface HomePageContent {
   whoWeArePillar3TitleAr: string;
   whoWeArePillar3Desc: string;
   whoWeArePillar3DescAr: string;
+  whoWeAreStats: WhoWeAreStat[];
   strengthsEyebrow: string;
   strengthsEyebrowAr: string;
   strengthsTitle: string;
@@ -722,6 +732,12 @@ export const defaultHomePageContent: HomePageContent = {
   whoWeArePillar3TitleAr: 'صُممت لقطر',
   whoWeArePillar3Desc: 'Trusted distribution, cold-chain logistics and daily delivery across Qatar.',
   whoWeArePillar3DescAr: 'توزيع موثوق، وخدمات لوجستية لسلسلة التبريد، وتوصيل يومي في جميع أنحاء قطر.',
+  whoWeAreStats: [
+    { value: 1200, suffix: '+', suffixAr: '+', labelEn: 'Active produce lines', labelAr: 'أصناف منتجات طازجة' },
+    { value: 60, suffix: '+', suffixAr: '+', labelEn: 'Origin countries', labelAr: 'دولة منشأ' },
+    { value: 100, suffix: '+', suffixAr: '+', labelEn: 'Retail branches supplied', labelAr: 'فرع تجزئة يتم تزويده' },
+    { value: 100, prefix: '~', suffix: 't', suffixAr: ' طن', labelEn: 'Delivered daily', labelAr: 'يتم تسليمها يومياً' },
+  ],
   strengthsEyebrow: 'WHY CHOOSE US',
   strengthsEyebrowAr: 'لماذا تختار نيرات',
   strengthsTitle: 'Built for Freshness. Ready to Deliver.',
@@ -829,6 +845,7 @@ export async function getHomePageContent(): Promise<HomePageContent> {
           whoWeArePillar3TitleAr: data.whoWeArePillar3TitleAr || defaultHomePageContent.whoWeArePillar3TitleAr,
           whoWeArePillar3Desc: data.whoWeArePillar3Desc || defaultHomePageContent.whoWeArePillar3Desc,
           whoWeArePillar3DescAr: data.whoWeArePillar3DescAr || defaultHomePageContent.whoWeArePillar3DescAr,
+          whoWeAreStats: data.whoWeAreStats?.length ? data.whoWeAreStats : defaultHomePageContent.whoWeAreStats,
           strengthsEyebrow: data.strengthsEyebrow || defaultHomePageContent.strengthsEyebrow,
           strengthsEyebrowAr: data.strengthsEyebrowAr || defaultHomePageContent.strengthsEyebrowAr,
           strengthsTitle: data.strengthsTitle || defaultHomePageContent.strengthsTitle,

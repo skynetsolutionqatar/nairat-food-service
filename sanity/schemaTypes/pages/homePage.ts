@@ -1,4 +1,4 @@
-import { defineField, defineType } from 'sanity';
+import { defineArrayMember, defineField, defineType } from 'sanity';
 import { altTextFields } from '../altTextFields';
 
 export const homePage = defineType({
@@ -298,6 +298,38 @@ export const homePage = defineType({
       rows: 2,
       fieldset: 'whoWeAre',
       initialValue: 'توزيع موثوق، وخدمات لوجستية لسلسلة التبريد، وتوصيل يومي في جميع أنحاء قطر.',
+    }),
+    defineField({
+      name: 'whoWeAreStats',
+      title: 'Stats (count-up numbers)',
+      description: 'Numbers shown under the Who We Are headline. Example: value 60, suffix +, label "Origin countries".',
+      type: 'array',
+      fieldset: 'whoWeAre',
+      validation: (Rule) => Rule.max(4),
+      of: [
+        defineArrayMember({
+          type: 'object',
+          name: 'whoWeAreStat',
+          fields: [
+            defineField({ name: 'value', title: 'Number', type: 'number', validation: (Rule) => Rule.required().min(0) }),
+            defineField({ name: 'prefix', title: 'Prefix (e.g. ~)', type: 'string' }),
+            defineField({ name: 'suffix', title: 'Suffix EN (e.g. +, t)', type: 'string' }),
+            defineField({ name: 'suffixAr', title: 'Suffix AR (e.g. + or " طن")', type: 'string' }),
+            defineField({ name: 'labelEn', title: 'Label (EN)', type: 'string', validation: (Rule) => Rule.required() }),
+            defineField({ name: 'labelAr', title: 'Label (AR)', type: 'string', validation: (Rule) => Rule.required() }),
+          ],
+          preview: {
+            select: { value: 'value', suffix: 'suffix', title: 'labelEn' },
+            prepare: ({ value, suffix, title }) => ({ title: `${value ?? ''}${suffix ?? ''}`, subtitle: title }),
+          },
+        }),
+      ],
+      initialValue: [
+        { _type: 'whoWeAreStat', value: 1200, suffix: '+', suffixAr: '+', labelEn: 'Active produce lines', labelAr: 'أصناف منتجات طازجة' },
+        { _type: 'whoWeAreStat', value: 60, suffix: '+', suffixAr: '+', labelEn: 'Origin countries', labelAr: 'دولة منشأ' },
+        { _type: 'whoWeAreStat', value: 100, suffix: '+', suffixAr: '+', labelEn: 'Retail branches supplied', labelAr: 'فرع تجزئة يتم تزويده' },
+        { _type: 'whoWeAreStat', value: 100, prefix: '~', suffix: 't', suffixAr: ' طن', labelEn: 'Delivered daily', labelAr: 'يتم تسليمها يومياً' },
+      ],
     }),
 
     // --- 3. STRENGTHS / WHY CHOOSE US ---

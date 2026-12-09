@@ -518,6 +518,12 @@ async function seed() {
     whoWeArePillar3TitleAr: 'صُممت لقطر',
     whoWeArePillar3Desc: 'Trusted distribution, cold-chain logistics and daily delivery across Qatar.',
     whoWeArePillar3DescAr: 'توزيع موثوق، وخدمات لوجستية لسلسلة التبريد، وتوصيل يومي في جميع أنحاء قطر.',
+    whoWeAreStats: [
+      { value: 1200, suffix: '+', suffixAr: '+', labelEn: 'Active produce lines', labelAr: 'أصناف منتجات طازجة' },
+      { value: 60, suffix: '+', suffixAr: '+', labelEn: 'Origin countries', labelAr: 'دولة منشأ' },
+      { value: 100, suffix: '+', suffixAr: '+', labelEn: 'Retail branches supplied', labelAr: 'فرع تجزئة يتم تزويده' },
+      { value: 100, prefix: '~', suffix: 't', suffixAr: ' طن', labelEn: 'Delivered daily', labelAr: 'يتم تسليمها يومياً' },
+    ].map((stat, index) => ({ _key: `who-stat-${index + 1}`, _type: 'whoWeAreStat', ...stat })),
     strengthsEyebrow: 'WHY CHOOSE US',
     strengthsEyebrowAr: 'لماذا تختار نيرات',
     strengthsTitle: 'Built for Freshness. Ready to Deliver.',

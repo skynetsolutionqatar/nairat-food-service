@@ -174,6 +174,7 @@ export const HOME_PAGE_QUERY = defineQuery(`
     whoWeArePillar3TitleAr,
     whoWeArePillar3Desc,
     whoWeArePillar3DescAr,
+    whoWeAreStats[]{ value, prefix, suffix, suffixAr, labelEn, labelAr },
     strengthsEyebrow,
     strengthsEyebrowAr,
     strengthsTitle,

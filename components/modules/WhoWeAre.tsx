@@ -74,49 +74,24 @@ export function WhoWeAre({ content }: WhoWeAreProps = {}) {
     ? (content?.whoWeAreNarrativeAr?.replace(/نيرات فود/g, 'نيرات الغذائية') || 'نيرات الغذائية هي واحدة من الشركات الرائدة في توريد المنتجات الطازجة في قطر، حيث تستورد الفواكه والخضروات الطازجة المتميزة من مناطق زراعية موثوقة حول العالم وتوصلها إلى تجار التجزئة وتجار الجملة وشركات الخدمات الغذائية والمنازل في جميع أنحاء قطر.')
     : (content?.whoWeAreNarrative || 'Nairat Food is one of Qatar’s leading fresh-produce suppliers, sourcing premium fresh fruits and vegetables from trusted growing regions worldwide and delivering them to retailers, wholesalers, food-service businesses and homes across Qatar.');
 
-  const stats: StatItem[] = [
-    {
-      target: 1200,
-      prefix: '',
-      suffix: '+',
-      hasSeparator: true,
-      displayEn: '1,200+',
-      displayAr: '1,200+',
-      labelEn: 'Active produce lines',
-      labelAr: 'أصناف منتجات طازجة',
-    },
-    {
-      target: 15,
-      prefix: '',
-      suffix: '+',
-      hasSeparator: false,
-      displayEn: '15+',
-      displayAr: '15+',
-      labelEn: 'Origin countries',
-      labelAr: 'دولة منشأ',
-    },
-    {
-      target: 100,
-      prefix: '',
-      suffix: '+',
-      hasSeparator: false,
-      displayEn: '100+',
-      displayAr: '100+',
-      labelEn: 'Retail branches supplied',
-      labelAr: 'فرع تجزئة يتم تزويده',
-    },
-    {
-      target: 100,
-      prefix: '~',
-      suffix: 't',
-      suffixAr: ' طن',
-      hasSeparator: false,
-      displayEn: '~100t',
-      displayAr: '~100 طن',
-      labelEn: 'Delivered daily',
-      labelAr: 'يتم تسليمها يومياً',
-    },
-  ];
+  const stats: StatItem[] = (content?.whoWeAreStats ?? []).map((item) => {
+    const prefix = item.prefix || '';
+    const suffix = item.suffix || '';
+    const suffixAr = item.suffixAr ?? suffix;
+    const hasSeparator = item.value >= 1000;
+    const num = hasSeparator ? item.value.toLocaleString('en-US') : String(item.value);
+    return {
+      target: item.value,
+      prefix,
+      suffix,
+      suffixAr,
+      hasSeparator,
+      displayEn: `${prefix}${num}${suffix}`,
+      displayAr: `${prefix}${num}${suffixAr}`,
+      labelEn: item.labelEn,
+      labelAr: item.labelAr,
+    };
+  });
 
   const metricCards: MetricCard[] = [
     {
