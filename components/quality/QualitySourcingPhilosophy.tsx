@@ -180,8 +180,8 @@ export function QualitySourcingPhilosophy({ content }: QualitySourcingPhilosophy
                   </h3>
                   <p className="font-sans text-xs sm:text-[13px] text-[#6B7280] leading-[1.6]">
                     {isAr
-                      ? (content?.sourcingCardDescAr || 'نحن نورد منتجات طازجة من مناطق الزراعة الرائدة عبر بلاد الشام، والخليج، وإفريقيا، وآسيا وما وراءها، مما يضمن إمداداً متسقاً وتوافراً على مدار العام.')
-                      : (content?.sourcingCardDesc || 'We source fresh produce from leading growing regions across the Levant, Gulf, Africa, Asia and beyond, ensuring consistent supply and year-round availability.')}
+                      ? (content?.sourcingCardDescAr || 'نحن نورد منتجات طازجة من مناطق الزراعة الرائدة عبر الشرق الأوسط وإفريقيا وآسيا وأوروبا، مما يضمن إمداداً متسقاً وتوافراً على مدار العام.')
+                      : (content?.sourcingCardDesc || 'We source fresh produce from leading growing regions across the Middle East, Africa, Asia and Europe, ensuring consistent supply and year-round availability.')}
                   </p>
                   <div className="pt-1">
                     <CtaButton

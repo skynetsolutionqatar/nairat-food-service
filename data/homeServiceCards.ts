@@ -10,8 +10,8 @@ export const homeServiceCards: HomeServiceCard[] = [
   {
     title: 'Global Sourcing & Import',
     titleAr: 'التوريد العالمي والاستيراد',
-    description: 'Direct relationships with growers and exporters across Europe, the Middle East and Asia.',
-    descriptionAr: 'علاقات مباشرة مع المزارعين والمصدرين عبر أوروبا والشرق الأوسط وآسيا.',
+    description: 'Direct relationships with growers and exporters across the Middle East, Africa, Asia and Europe.',
+    descriptionAr: 'علاقات مباشرة مع المزارعين والمصدرين عبر الشرق الأوسط وإفريقيا وآسيا وأوروبا.',
     imageUrl: '/services/global-sourcing-import.webp',
   },
   {

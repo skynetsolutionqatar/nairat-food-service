@@ -186,7 +186,7 @@ export const qualityPage = defineType({
       type: 'text',
       rows: 3,
       fieldset: 'philosophy',
-      initialValue: 'We source fresh produce from leading growing regions across the Levant, Gulf, Africa, Asia and beyond, ensuring consistent supply and year-round availability.',
+      initialValue: 'We source fresh produce from leading growing regions across the Middle East, Africa, Asia and Europe, ensuring consistent supply and year-round availability.',
     }),
     defineField({
       name: 'sourcingCardDescAr',
@@ -194,7 +194,7 @@ export const qualityPage = defineType({
       type: 'text',
       rows: 3,
       fieldset: 'philosophy',
-      initialValue: 'نحن نورد منتجات طازجة من مناطق الزراعة الرائدة عبر بلاد الشام، والخليج، وإفريقيا، وآسيا وما وراءها، مما يضمن إمداداً متسقاً وتوافراً على مدار العام.',
+      initialValue: 'نحن نورد منتجات طازجة من مناطق الزراعة الرائدة عبر الشرق الأوسط وإفريقيا وآسيا وأوروبا، مما يضمن إمداداً متسقاً وتوافراً على مدار العام.',
     }),
     defineField({
       name: 'sourcingMetrics',

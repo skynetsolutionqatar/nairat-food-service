@@ -72,7 +72,7 @@ export const companyPage = defineType({
       type: 'text',
       rows: 4,
       fieldset: 'delivering',
-      initialValue: "Nairat Food is one of Qatar's leading fresh-produce houses, specializing in the import, distribution and delivery of premium fruits and vegetables.\n\nEstablished in 2020, Nairat Food has grown rapidly by combining global sourcing, strong local market knowledge and dependable logistics. Today, we serve hypermarkets, supermarkets, wholesale buyers, food-service businesses and consumers across Qatar.\n\nFrom farms across the Levant, Gulf, Africa, Asia and beyond, our produce travels through an integrated supply chain designed to preserve freshness from source to customer.",
+      initialValue: "Nairat Food is one of Qatar's leading fresh-produce houses, specializing in the import, distribution and delivery of premium fruits and vegetables.\n\nEstablished in 2020, Nairat Food has grown rapidly by combining global sourcing, strong local market knowledge and dependable logistics. Today, we serve hypermarkets, supermarkets, wholesale buyers, food-service businesses and consumers across Qatar.\n\nFrom farms across the Middle East, Africa, Asia and Europe, our produce travels through an integrated supply chain designed to preserve freshness from source to customer.",
     }),
     defineField({
       name: 'deliveringNarrativeAr',
@@ -80,7 +80,7 @@ export const companyPage = defineType({
       type: 'text',
       rows: 4,
       fieldset: 'delivering',
-      initialValue: 'تعد نيرات للأغذية إحدى الشركات الرائدة في مجال المنتجات الطازجة في قطر، وهي متخصصة في استيراد وتوزيع وتسليم الفواكه والخضروات الفاخرة.\n\nتأسست نيرات للأغذية في عام 2020، ونمت بسرعة من خلال الجمع بين التوريد العالمي، والمعرفة القوية بالسوق المحلي، والخدمات اللوجستية الموثوقة. اليوم، نحن نخدم الهايبرماركت، والسوبرماركت، ومشتري الجملة، وشركات الخدمات الغذائية، والمستهلكين في جميع أنحاء قطر.\n\nمن المزارع عبر بلاد الشام، والخليج، وإفريقيا، وآسيا وما وراءها، تنتقل منتجاتنا عبر سلسلة توريد متكاملة مصممة للحفاظ على النضارة من المصدر إلى العميل.',
+      initialValue: 'تعد نيرات للأغذية إحدى الشركات الرائدة في مجال المنتجات الطازجة في قطر، وهي متخصصة في استيراد وتوزيع وتسليم الفواكه والخضروات الفاخرة.\n\nتأسست نيرات للأغذية في عام 2020، ونمت بسرعة من خلال الجمع بين التوريد العالمي، والمعرفة القوية بالسوق المحلي، والخدمات اللوجستية الموثوقة. اليوم، نحن نخدم الهايبرماركت، والسوبرماركت، ومشتري الجملة، وشركات الخدمات الغذائية، والمستهلكين في جميع أنحاء قطر.\n\nمن المزارع عبر الشرق الأوسط وإفريقيا وآسيا وأوروبا، تنتقل منتجاتنا عبر سلسلة توريد متكاملة مصممة للحفاظ على النضارة من المصدر إلى العميل.',
     }),
     defineField({
       name: 'deliveringCommitmentTitle',
@@ -510,7 +510,7 @@ export const companyPage = defineType({
       type: 'text',
       rows: 4,
       fieldset: 'sourcing',
-      initialValue: "Fresh produce is seasonal. Our supply needs to be dependable. Nairat Food works directly with growers and suppliers across major producing regions around the world.\n\nOur sourcing network spans the Levant, Gulf, Africa, Asia and beyond, allowing us to plan supply according to seasonal availability and market demand.\n\nBy sourcing from multiple regions simultaneously, we maintain greater consistency in product quality, variety, and availability throughout the entire year.",
+      initialValue: "Fresh produce is seasonal. Our supply needs to be dependable. Nairat Food works directly with growers and suppliers across major producing regions around the world.\n\nOur sourcing network spans the Middle East, Africa, Asia and Europe, allowing us to plan supply according to seasonal availability and market demand.\n\nBy sourcing from multiple regions simultaneously, we maintain greater consistency in product quality, variety, and availability throughout the entire year.",
     }),
     defineField({
       name: 'sourcingNarrativeAr',
@@ -518,7 +518,7 @@ export const companyPage = defineType({
       type: 'text',
       rows: 4,
       fieldset: 'sourcing',
-      initialValue: 'المنتجات الطازجة موسمية. وإمدادنا يحتاج إلى أن يكون موثوقاً. تعمل نيرات للأغذية مباشرة مع المزارعين والموردين عبر مناطق الإنتاج الرئيسية حول العالم.\n\nتمتد شبكة التوريد لدينا عبر بلاد الشام، والخليج، وإفريقيا، وآسيا وما وراءها، مما يسمح لنا بتخطيط الإمداد وفقاً للتوافر الموسمي والطلب في السوق.\n\nمن خلال التوريد من مناطق متعددة في وقت واحد، نحافظ على اتساق أكبر في جودة المنتج وتنوعه وتوافره طوال العام بأكمله.',
+      initialValue: 'المنتجات الطازجة موسمية. وإمدادنا يحتاج إلى أن يكون موثوقاً. تعمل نيرات للأغذية مباشرة مع المزارعين والموردين عبر مناطق الإنتاج الرئيسية حول العالم.\n\nتمتد شبكة التوريد لدينا عبر الشرق الأوسط وإفريقيا وآسيا وأوروبا، مما يسمح لنا بتخطيط الإمداد وفقاً للتوافر الموسمي والطلب في السوق.\n\nمن خلال التوريد من مناطق متعددة في وقت واحد، نحافظ على اتساق أكبر في جودة المنتج وتنوعه وتوافره طوال العام بأكمله.',
     }),
     // Card 1
     defineField({
@@ -540,14 +540,14 @@ export const companyPage = defineType({
       title: 'Card 1 Title (EN)',
       type: 'string',
       fieldset: 'sourcing',
-      initialValue: 'The Levant, Gulf, Africa & Asia',
+      initialValue: 'The Middle East, Africa, Asia & Europe',
     }),
     defineField({
       name: 'sourcingCard1TitleAr',
       title: 'Card 1 Title (AR)',
       type: 'string',
       fieldset: 'sourcing',
-      initialValue: 'بلاد الشام، والخليج، وإفريقيا وآسيا',
+      initialValue: 'الشرق الأوسط وإفريقيا وآسيا وأوروبا',
     }),
     defineField({
       name: 'sourcingCard1Desc',

@@ -18,12 +18,12 @@ export function CompanySourcing({ content }: CompanySourcingProps = {}) {
   const defaultParagraphs = isAr
     ? [
         'المنتجات الطازجة موسمية. وإمدادنا يحتاج إلى أن يكون موثوقاً. تعمل نيرات للأغذية مباشرة مع المزارعين والموردين عبر مناطق الإنتاج الرئيسية حول العالم.',
-        'تمتد شبكة التوريد لدينا عبر بلاد الشام، والخليج، وإفريقيا، وآسيا وما وراءها، مما يسمح لنا بتخطيط الإمداد وفقاً للتوافر الموسمي والطلب في السوق.',
+        'تمتد شبكة التوريد لدينا عبر الشرق الأوسط وإفريقيا وآسيا وأوروبا، مما يسمح لنا بتخطيط الإمداد وفقاً للتوافر الموسمي والطلب في السوق.',
         'من خلال التوريد من مناطق متعددة في وقت واحد، نحافظ على اتساق أكبر في جودة المنتج وتنوعه وتوافره طوال العام بأكمله.',
       ]
     : [
         'Fresh produce is seasonal. Our supply needs to be dependable. Nairat Food works directly with growers and suppliers across major producing regions around the world.',
-        'Our sourcing network spans the Levant, Gulf, Africa, Asia and beyond, allowing us to plan supply according to seasonal availability and market demand.',
+        'Our sourcing network spans the Middle East, Africa, Asia and Europe, allowing us to plan supply according to seasonal availability and market demand.',
         'By sourcing from multiple regions simultaneously, we maintain greater consistency in product quality, variety, and availability throughout the entire year.',
       ];
 
@@ -42,8 +42,8 @@ export function CompanySourcing({ content }: CompanySourcingProps = {}) {
     ? (content?.sourcingCard1BadgeAr || 'توريد متنوع')
     : (content?.sourcingCard1Badge || 'Diversified Sourcing');
   const card1Title = isAr
-    ? (content?.sourcingCard1TitleAr || 'بلاد الشام، والخليج، وإفريقيا وآسيا')
-    : (content?.sourcingCard1Title || 'The Levant, Gulf, Africa & Asia');
+    ? (content?.sourcingCard1TitleAr || 'الشرق الأوسط وإفريقيا وآسيا وأوروبا')
+    : (content?.sourcingCard1Title || 'The Middle East, Africa, Asia & Europe');
   const card1Desc = isAr
     ? (content?.sourcingCard1DescAr ||
         'علاقات مباشرة مع مزارعين موثوقين عبر الأردن، ولبنان، وسوريا، والمملكة العربية السعودية، ومصر، وجنوب إفريقيا، وتركيا، والهند تضمن وصولاً دون انقطاع للحمضيات، والفواكه ذات النواة الحجرية، والخضروات الورقية، والخضروات الجذرية، وخطوط الطهي الغريبة.')

@@ -41,18 +41,18 @@ export function ServicesList({ services }: ServicesListProps = {}): React.ReactN
       title: locale === 'ar' ? 'التوريد العالمي والاستيراد' : 'Global Sourcing & Import',
       description:
         locale === 'ar'
-          ? 'علاقات مباشرة مع المزارعين والمصدرين عبر أوروبا والشرق الأوسط وآسيا. أكثر من 1,200 صنف نشط، مختارة للجودة وفترة الصلاحية والقيمة، ومجمعة عبر عمليات الاستيراد الخاصة بنا.'
-          : 'Direct relationships with growers and exporters across Europe, the Middle East and Asia. More than 1,200 active lines, selected for quality, shelf life and value, and consolidated through our own import operation.',
+          ? 'علاقات مباشرة مع المزارعين والمصدرين عبر الشرق الأوسط وإفريقيا وآسيا وأوروبا. أكثر من 1,200 صنف نشط، مختارة للجودة وفترة الصلاحية والقيمة، ومجمعة عبر عمليات الاستيراد الخاصة بنا.'
+          : 'Direct relationships with growers and exporters across the Middle East, Africa, Asia and Europe. More than 1,200 active lines, selected for quality, shelf life and value, and consolidated through our own import operation.',
       imageUrl: '/services/global-sourcing-import.webp',
       features:
         locale === 'ar'
           ? [
-              'علاقات مباشرة مع المزارعين عبر أوروبا والشرق الأوسط وآسيا',
+              'علاقات مباشرة مع المزارعين عبر الشرق الأوسط وإفريقيا وآسيا وأوروبا',
               'أكثر من 1,200 صنف نشط تم اختيارها للجودة والنضارة وفترة الصلاحية',
               'تخليص جمركي موحد في الموانئ والمطارات مع استلام مبرد فوري',
             ]
           : [
-              'Direct grower relationships across Europe, Middle East & Asia',
+              'Direct grower relationships across the Middle East, Africa, Asia & Europe',
               'Over 1,200 active lines selected for quality, freshness & shelf life',
               'Consolidated port & airport customs clearance and rapid cold intake',
             ],
