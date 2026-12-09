@@ -36,7 +36,7 @@ export function Navbar() {
 
   const navigationLinks: NavigationLink[] = [
     { id: 'home', label: dict.nav.home, href: prefix || '/' },
-    { id: 'company', label: dict.nav.company, href: `${prefix}/company` },
+    { id: 'company', label: dict.nav.aboutNairat, href: `${prefix}/company` },
     { id: 'products', label: dict.nav.products, href: '#' },
     { id: 'services', label: dict.nav.services, href: `${prefix}/services` },
     { id: 'quality', label: dict.nav.quality, href: `${prefix}/quality` },

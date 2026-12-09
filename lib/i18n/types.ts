@@ -21,6 +21,7 @@ export interface Dictionary {
   nav: {
     home: string;
     company: string;
+    aboutNairat: string;
     products: string;
     services: string;
     quality: string;

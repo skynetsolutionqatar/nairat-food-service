@@ -21,6 +21,7 @@ export const ar: Dictionary = {
   nav: {
     home: 'الرئيسية',
     company: 'الشركة',
+    aboutNairat: 'عن نيرات للأغذية',
     products: 'منتجاتنا',
     services: 'الخدمات',
     quality: 'التوريد والجودة',

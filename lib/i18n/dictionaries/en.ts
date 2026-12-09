@@ -21,6 +21,7 @@ export const en: Dictionary = {
   nav: {
     home: 'Home',
     company: 'Company',
+    aboutNairat: 'About Nairat Food',
     products: 'Our Products',
     services: 'Services',
     quality: 'Sourcing & Quality',
