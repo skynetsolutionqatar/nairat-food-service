@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     template: "%s | Nairat Food Services",
   },
   description:
-    "Qatar’s premier fresh fruits and vegetables importer, distributor, and cold-chain logistics partner for retail, wholesale, and foodservice.",
+    "One of Qatar’s leading fresh fruits and vegetables importers, distributors, and cold-chain logistics partners for retail, wholesale, and foodservice.",
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     siteName: "Nairat Food Services",
     title: "Nairat Food Services — Fresh Produce Importer & Distributor Qatar",
     description:
-      "Qatar’s premier fresh fruits and vegetables importer, distributor, and cold-chain logistics partner for retail, wholesale, and foodservice.",
+      "One of Qatar’s leading fresh fruits and vegetables importers, distributors, and cold-chain logistics partners for retail, wholesale, and foodservice.",
   },
   alternates: {
     canonical: "/",
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Nairat Food Services — Fresh Produce Importer & Distributor Qatar",
     description:
-      "Qatar’s premier fresh fruits and vegetables importer, distributor, and cold-chain logistics partner for retail, wholesale, and foodservice.",
+      "One of Qatar’s leading fresh fruits and vegetables importers, distributors, and cold-chain logistics partners for retail, wholesale, and foodservice.",
   },
 };
 
