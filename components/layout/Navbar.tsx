@@ -143,7 +143,7 @@ export function Navbar() {
                       e.preventDefault();
                       setIsProductsDropdownOpen((prev) => !prev);
                     }}
-                    className={`inline-flex items-center gap-1.5 font-sans text-xs xl:text-sm font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-white rounded px-2.5 py-1 tracking-[-0.01em] cursor-pointer ${isActive ? 'text-white font-semibold' : 'text-white/90 hover:text-white'
+                    className={`inline-flex items-center gap-1.5 font-sans text-[13px] xl:text-sm font-medium leading-5 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-white rounded px-2.5 py-1 tracking-normal whitespace-nowrap cursor-pointer ${isActive ? 'text-white' : 'text-white/85 hover:text-white'
                       }`}
                     aria-haspopup="true"
                     aria-expanded={isProductsDropdownOpen}
@@ -173,7 +173,7 @@ export function Navbar() {
                           key={cat.label}
                           href={cat.href}
                           onClick={() => setIsProductsDropdownOpen(false)}
-                          className="font-sans text-xs xl:text-sm font-medium text-white/90 hover:text-white hover:bg-white/15 px-3.5 py-2.5 rounded-xl transition-all duration-150 tracking-[-0.01em]"
+                          className="font-sans text-[13px] xl:text-sm font-medium leading-5 text-white/90 hover:text-white hover:bg-white/15 px-3.5 py-2.5 rounded-xl transition-all duration-150 tracking-normal whitespace-nowrap"
                         >
                           {cat.label}
                         </Link>
@@ -188,7 +188,7 @@ export function Navbar() {
               <Link
                 key={link.id}
                 href={link.href}
-                className={`font-sans text-xs xl:text-sm font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-white rounded px-2.5 py-1 relative group tracking-[-0.01em] ${isActive ? 'text-white font-semibold' : 'text-white/90 hover:text-white'
+                className={`font-sans text-[13px] xl:text-sm font-medium leading-5 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-white rounded px-2.5 py-1 relative group tracking-normal whitespace-nowrap ${isActive ? 'text-white' : 'text-white/85 hover:text-white'
                   }`}
               >
                 {link.label}
@@ -208,10 +208,10 @@ export function Navbar() {
             {isLanguageToggleEnabled && (
               <button
                 onClick={toggleLanguage}
-                className="inline-flex items-center justify-center min-w-[50px] px-3.5 py-1.5 rounded-full border border-white/30 hover:border-white/70 bg-white/10 hover:bg-white/20 text-white font-sans text-xs font-semibold transition-all duration-200 cursor-pointer shadow-xs active:scale-95 tracking-wide"
+                className={`inline-flex items-center justify-center min-w-[50px] px-3.5 py-1.5 rounded-full border border-white/30 hover:border-white/70 bg-white/10 hover:bg-white/20 text-white font-sans text-xs font-semibold transition-all duration-200 cursor-pointer shadow-xs active:scale-95 ${locale === 'en' ? 'tracking-normal' : 'tracking-wide'}`}
                 aria-label="Toggle language"
               >
-                <span>{locale === 'en' ? 'العربية' : 'EN'}</span>
+                <span lang={locale === 'en' ? 'ar' : 'en'}>{locale === 'en' ? 'العربية' : 'EN'}</span>
               </button>
             )}
 
@@ -231,7 +231,7 @@ export function Navbar() {
                 className="sm:hidden inline-flex items-center justify-center min-w-[44px] px-3 py-1.5 rounded-full border border-white/30 bg-white/10 text-white font-sans text-xs font-bold"
                 aria-label="Toggle language"
               >
-                <span>{locale === 'en' ? 'عربي' : 'EN'}</span>
+                <span lang={locale === 'en' ? 'ar' : 'en'}>{locale === 'en' ? 'عربي' : 'EN'}</span>
               </button>
             )}
 
@@ -281,7 +281,7 @@ export function Navbar() {
                     <button
                       type="button"
                       onClick={() => setIsMobileProductsOpen((prev) => !prev)}
-                      className="flex items-center justify-between w-full font-sans text-base font-medium text-white hover:text-white/80 py-2 focus-visible:outline-2 focus-visible:outline-white rounded tracking-[-0.01em] cursor-pointer text-start"
+                      className="flex items-center justify-between w-full font-sans text-base font-medium text-white hover:text-white/80 py-2 focus-visible:outline-2 focus-visible:outline-white rounded tracking-[-0.01em] rtl:tracking-normal cursor-pointer text-start"
                       aria-label="Toggle products menu"
                       aria-expanded={isMobileProductsOpen}
                     >
@@ -322,7 +322,7 @@ export function Navbar() {
                   key={link.id}
                   href={link.href}
                   onClick={closeMobileMenu}
-                  className={`font-sans text-base font-medium text-white hover:text-white/80 py-2.5 border-b border-white/10 focus-visible:outline-2 focus-visible:outline-white rounded tracking-[-0.01em] text-start ${drawerItem()}`}
+                  className={`font-sans text-base font-medium text-white hover:text-white/80 py-2.5 border-b border-white/10 focus-visible:outline-2 focus-visible:outline-white rounded tracking-[-0.01em] rtl:tracking-normal text-start ${drawerItem()}`}
                   style={drawerItemStyle(idx)}
                 >
                   {link.label}
@@ -340,9 +340,9 @@ export function Navbar() {
                     toggleLanguage();
                     closeMobileMenu();
                   }}
-                  className="w-full inline-flex items-center justify-center py-2.5 px-4 rounded-full border border-white/30 bg-white/10 text-white font-sans text-sm font-semibold tracking-[-0.01em]"
+                  className="w-full inline-flex items-center justify-center py-2.5 px-4 rounded-full border border-white/30 bg-white/10 text-white font-sans text-sm font-semibold"
                 >
-                  <span>{locale === 'en' ? 'التحويل إلى العربية' : 'Switch to English'}</span>
+                  <span lang={locale === 'en' ? 'ar' : 'en'}>{locale === 'en' ? 'التحويل إلى العربية' : 'Switch to English'}</span>
                 </button>
               )}
 
