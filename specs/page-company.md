@@ -48,7 +48,7 @@
 
 ### 2. Delivering Freshness
 - **Eyebrow:** `DELIVERING FRESHNESS`
-- **H2:** `A comprehensive fresh-produce partner for Qatar.`
+- **H2:** `Fresh fruit and vegetables for Qatar, every day.`
 - **Body Content:**
   - *Paragraph 1:* "Nairat Food is one of Qatar's leading fresh-produce houses, specializing in the import, distribution and delivery of premium fruits and vegetables."
   - *Paragraph 2:* "Established in 2020, Nairat has grown rapidly by combining global sourcing, strong local market knowledge and dependable logistics. Today, we serve hypermarkets, supermarkets, wholesale buyers, food-service businesses and consumers across Qatar."

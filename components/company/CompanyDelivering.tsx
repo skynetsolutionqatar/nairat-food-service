@@ -60,12 +60,12 @@ export function CompanyDelivering({ content }: CompanyDeliveringProps = {}) {
   const renderTitle = () => {
     if (!isAr) {
       const text = content?.deliveringTitle;
-      if (text && text.includes('partner for Qatar.')) {
-        const parts = text.split('partner for Qatar.');
+      if (text && text.includes('for Qatar, every day.')) {
+        const parts = text.split('for Qatar, every day.');
         return (
           <>
             {parts[0]} <br className="hidden sm:inline" />
-            <span className="text-[#168849]">partner for Qatar.</span>
+            <span className="text-[#168849]">for Qatar, every day.</span>
             {parts[1]}
           </>
         );
@@ -73,18 +73,18 @@ export function CompanyDelivering({ content }: CompanyDeliveringProps = {}) {
       if (text) return text;
       return (
         <>
-          A comprehensive fresh-produce <br className="hidden sm:inline" />
-          <span className="text-[#168849]">partner for Qatar.</span>
+          Fresh fruit and vegetables <br className="hidden sm:inline" />
+          <span className="text-[#168849]">for Qatar, every day.</span>
         </>
       );
     } else {
       const text = content?.deliveringTitleAr;
-      if (text && text.includes('الطازجة لقطر.')) {
-        const parts = text.split('الطازجة لقطر.');
+      if (text && text.includes('لقطر، كل يوم.')) {
+        const parts = text.split('لقطر، كل يوم.');
         return (
           <>
             {parts[0]} <br className="hidden sm:inline" />
-            <span className="text-[#168849]">الطازجة لقطر.</span>
+            <span className="text-[#168849]">لقطر، كل يوم.</span>
             {parts[1]}
           </>
         );
@@ -92,8 +92,8 @@ export function CompanyDelivering({ content }: CompanyDeliveringProps = {}) {
       if (text) return text;
       return (
         <>
-          شريك شامل للمنتجات <br className="hidden sm:inline" />
-          <span className="text-[#168849]">الطازجة لقطر.</span>
+          فواكه وخضروات طازجة <br className="hidden sm:inline" />
+          <span className="text-[#168849]">لقطر، كل يوم.</span>
         </>
       );
     }

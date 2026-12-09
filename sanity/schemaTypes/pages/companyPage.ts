@@ -57,14 +57,14 @@ export const companyPage = defineType({
       title: 'Delivering Headline (EN)',
       type: 'string',
       fieldset: 'delivering',
-      initialValue: 'A comprehensive fresh-produce partner for Qatar.',
+      initialValue: 'Fresh fruit and vegetables for Qatar, every day.',
     }),
     defineField({
       name: 'deliveringTitleAr',
       title: 'Delivering Headline (AR)',
       type: 'string',
       fieldset: 'delivering',
-      initialValue: 'شريك شامل للمنتجات الطازجة لقطر.',
+      initialValue: 'فواكه وخضروات طازجة لقطر، كل يوم.',
     }),
     defineField({
       name: 'deliveringNarrative',

@@ -606,8 +606,8 @@ async function seed() {
     // 2. Delivering Freshness
     deliveringEyebrow: 'Delivering Freshness',
     deliveringEyebrowAr: 'توصيل النضارة',
-    deliveringTitle: 'A comprehensive fresh-produce partner for Qatar.',
-    deliveringTitleAr: 'شريك شامل للمنتجات الطازجة لقطر.',
+    deliveringTitle: 'Fresh fruit and vegetables for Qatar, every day.',
+    deliveringTitleAr: 'فواكه وخضروات طازجة لقطر، كل يوم.',
     deliveringNarrative: "Nairat Food is one of Qatar's leading fresh-produce houses, specializing in the import, distribution and delivery of premium fruits and vegetables.\n\nEstablished in 2020, Nairat Food has grown rapidly by combining global sourcing, strong local market knowledge and dependable logistics. Today, we serve hypermarkets, supermarkets, wholesale buyers, food-service businesses and consumers across Qatar.\n\nFrom farms across the Middle East, Africa, Asia and Europe, our produce travels through an integrated supply chain designed to preserve freshness from source to customer.",
     deliveringNarrativeAr: 'تعد نيرات للأغذية إحدى الشركات الرائدة في مجال المنتجات الطازجة في قطر، وهي متخصصة في استيراد وتوزيع وتسليم الفواكه والخضروات الفاخرة.\n\nتأسست نيرات للأغذية في عام 2020، ونمت بسرعة من خلال الجمع بين التوريد العالمي، والمعرفة القوية بالسوق المحلي، والخدمات اللوجستية الموثوقة. اليوم، نحن نخدم الهايبرماركت، والسوبرماركت، ومشتري الجملة، وشركات الخدمات الغذائية، والمستهلكين في جميع أنحاء قطر.\n\nمن المزارع عبر الشرق الأوسط وإفريقيا وآسيا وأوروبا، تنتقل منتجاتنا عبر سلسلة توريد متكاملة مصممة للحفاظ على النضارة من المصدر إلى العميل.',
     deliveringCommitmentTitle: 'Our Core Commitment',
