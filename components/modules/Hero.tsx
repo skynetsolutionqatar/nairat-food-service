@@ -195,7 +195,7 @@ export function Hero({ content }: HeroProps = {}) {
         <div className="flex flex-col lg:flex-row items-start lg:items-end justify-between gap-6 lg:gap-10 2xl:gap-14 w-full">
           {/* DIV 1: Heading */}
           <div className="w-full lg:w-[62%] text-start">
-            <h1 className="font-display text-[calc((100vw-64px)/12)] min-[408px]:text-3xl sm:text-4xl md:text-5xl lg:text-[48px] xl:text-[54px] 2xl:text-[60px] font-bold text-white text-start tracking-[-0.035em] leading-[1.16] sm:leading-[1.18] drop-shadow-[0_2px_12px_rgba(0,0,0,0.35)]">
+            <h1 className="font-display text-[calc((100vw-64px)/12)] min-[408px]:text-3xl sm:text-4xl md:text-5xl lg:text-[48px] xl:text-[54px] 2xl:text-[60px] font-bold text-white text-start tracking-[-0.03em] rtl:tracking-normal leading-[1.12] sm:leading-[1.14] rtl:leading-[1.35] rtl:sm:leading-[1.35] drop-shadow-[0_2px_12px_rgba(0,0,0,0.35)]">
               <span className="hero-title-line block sm:whitespace-nowrap">{titleLine1}</span>
               <span className="hero-title-line block sm:whitespace-nowrap mt-1.5 sm:mt-2.5">{titleLine2}</span>
             </h1>
@@ -203,7 +203,7 @@ export function Hero({ content }: HeroProps = {}) {
 
           {/* DIV 2: Subheading & CTA Button */}
           <div className="w-full lg:w-[38%] flex flex-col justify-end items-start gap-5 2xl:gap-6 text-start">
-            <p className="hero-sub-text font-sans text-sm text-white leading-relaxed max-w-[44ch] 2xl:max-w-[48ch] text-justify">
+            <p className="hero-sub-text font-sans text-[15px] sm:text-base 2xl:text-[17px] text-white/95 leading-[1.55] rtl:leading-[1.8] max-w-[44ch] 2xl:max-w-[48ch] text-start text-pretty drop-shadow-[0_1px_8px_rgba(0,0,0,0.35)]">
               {subtitle}
             </p>
 
