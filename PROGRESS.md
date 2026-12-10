@@ -369,3 +369,14 @@ Spec: [specs/company-page-sanity-parity.md](specs/company-page-sanity-parity.md)
 - [x] Company pages pass home content to the bottom CTA
 - [x] Live Sanity documents and seed script updated; rendered output unchanged (verified)
 - [x] Removed the unused company banner subtitle (EN/AR): schema, query, data, seed and live document
+
+## Sanity as the Single Source of Content
+
+Spec: [specs/sanity-single-source.md](specs/sanity-single-source.md)
+
+- [x] Spec written and committed
+- [x] Step 1: parity check (`pnpm verify:parity`): `lib/sanityParity.ts` (unit tested), `scripts/verify-sanity-parity.ts`, and `--emit` on `scripts/seed-sanity.ts`. Production result: 60 seed documents, 1,062 values, 0 missing, 0 differing
+- [ ] Step 1b: inventory of fallbacks inside code (components, `resolveX` helpers, `sanity/lib/data.ts` defaults)
+- [ ] Steps 2–8: failing tests, `data.ts` refactor, delete local content, required fields, pre-render and cache, revalidation webhook, backup
+
+Findings from Step 1: a stray second `companyProfile` document (`6b56656d-…`) that the site query may read instead of the singleton; privacy, terms and four category pages exist in Sanity but are not covered by the seed.

@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "test": "tsx --test lib/*.test.ts",
-    "seed:sanity": "tsx scripts/seed-sanity.ts"
+    "seed:sanity": "tsx scripts/seed-sanity.ts",
+    "verify:parity": "tsx scripts/verify-sanity-parity.ts"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

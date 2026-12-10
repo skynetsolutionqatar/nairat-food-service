@@ -325,6 +325,12 @@ const certificatesSeedData = [
   },
 ];
 
+/** `--emit <file>` writes the prepared documents as JSON (used by verify-sanity-parity). */
+function readEmitPath(): string | undefined {
+  const index = process.argv.indexOf('--emit');
+  return index === -1 ? undefined : process.argv[index + 1];
+}
+
 async function seed() {
   const operations: IdentifiedSanityDocumentStub[] = [];
 
@@ -1111,6 +1117,12 @@ async function seed() {
   console.log(`- 1 Company Profile Document`);
   console.log(`- 7 Page Singleton Documents (Home, Company, Products, Quality, Services, Partners, Contact)`);
   console.log('==================================================');
+
+  const emitPath = readEmitPath();
+  if (emitPath) {
+    fs.writeFileSync(emitPath, JSON.stringify(operations, null, 2));
+    console.log(`\nWrote ${operations.length} documents to ${emitPath}`);
+  }
 
   if (isDryRun) {
     console.log('\n[Dry Run] All mutations valid. To execute, ensure SANITY_API_WRITE_TOKEN is in .env.local and run:');
