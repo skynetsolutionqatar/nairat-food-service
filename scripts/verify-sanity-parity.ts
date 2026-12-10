@@ -73,7 +73,7 @@ function printReport(findings: ParityFinding[], expectedCount: number, actualCou
   console.log(`Project ${projectId} / ${dataset}`);
   console.log(`Seed documents: ${expectedCount}   Published in Sanity: ${actualCount}\n`);
   const groups = groupByKind(findings);
-  for (const kind of ['missing-document', 'missing-field', 'differs', 'extra-document']) {
+  for (const kind of ['missing-document', 'missing-field', 'duplicate-document', 'differs', 'extra-document']) {
     const items = groups.get(kind) ?? [];
     console.log(`${kind}: ${items.length}`);
     for (const item of items) console.log(`  ${item.documentId}${item.path ? `  ${item.path}` : ''}`);
@@ -86,7 +86,7 @@ async function main(): Promise<void> {
   const findings = compareDocuments(expected, actual);
   printReport(findings, expected.length, actual.length);
   if (hasFailures(findings)) {
-    console.log('\nFAIL: Sanity is missing content the local seed has.');
+    console.log('\nFAIL: missing content or a duplicate singleton document (see above).');
     process.exit(1);
   }
   console.log('\nPASS: Sanity holds everything the local seed has.');

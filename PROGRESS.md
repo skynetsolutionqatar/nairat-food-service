@@ -379,4 +379,4 @@ Spec: [specs/sanity-single-source.md](specs/sanity-single-source.md)
 - [ ] Step 1b: inventory of fallbacks inside code (components, `resolveX` helpers, `sanity/lib/data.ts` defaults)
 - [ ] Steps 2–8: failing tests, `data.ts` refactor, delete local content, required fields, pre-render and cache, revalidation webhook, backup
 
-Findings from Step 1: a stray second `companyProfile` document (`6b56656d-…`) that the site query may read instead of the singleton; privacy, terms and four category pages exist in Sanity but are not covered by the seed.
+Findings from Step 1: the site was reading a stray second `companyProfile` document (old "15+" origins and "40" vehicles) instead of the singleton Studio edits. Backed up to `~/Desktop/nairat-backups/`, deleted on 2026-12-10, and `duplicate-document` now fails the parity check. Privacy, terms and four category pages exist in Sanity but are not covered by the seed.

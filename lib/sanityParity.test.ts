@@ -133,3 +133,20 @@ test('draft documents are ignored; only published content counts', () => {
     { kind: 'missing-document', documentId: expectedProduct._id, path: '' },
   ]);
 });
+
+test('BUG-duplicate-singleton: a second published document of a singleton type fails', () => {
+  const singleton: ParityDocument = { _id: 'companyProfile-singleton', _type: 'companyProfile', name: 'N' };
+  const stray: ParityDocument = { _id: '6b56656d-1377', _type: 'companyProfile', name: 'N' };
+  const findings = compareDocuments([singleton], [{ ...singleton }, stray]);
+  assert.deepEqual(findings, [
+    { kind: 'duplicate-document', documentId: stray._id, path: '' },
+  ]);
+  assert.equal(hasFailures(findings), true);
+});
+
+test('extra documents of a non-singleton type stay informational', () => {
+  const product: ParityDocument = { _id: 'product-a', _type: 'product', name: 'A' };
+  const extra: ParityDocument = { _id: 'product-b', _type: 'product', name: 'B' };
+  const findings = compareDocuments([product], [{ ...product }, extra]);
+  assert.deepEqual(findings, [{ kind: 'extra-document', documentId: 'product-b', path: '' }]);
+});

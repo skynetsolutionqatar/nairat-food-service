@@ -13,7 +13,8 @@ export type ParityFindingKind =
   | 'missing-document'
   | 'missing-field'
   | 'differs'
-  | 'extra-document';
+  | 'extra-document'
+  | 'duplicate-document';
 
 export interface ParityFinding {
   kind: ParityFindingKind;
@@ -21,7 +22,8 @@ export interface ParityFinding {
   path: string;
 }
 
-const FAILING_KINDS: ParityFindingKind[] = ['missing-document', 'missing-field'];
+const FAILING_KINDS: ParityFindingKind[] = ['missing-document', 'missing-field', 'duplicate-document'];
+const SINGLETON_SUFFIX = '-singleton';
 const DRAFT_PREFIX = 'drafts.';
 
 export function hasFailures(findings: ParityFinding[]): boolean {
@@ -45,9 +47,17 @@ export function compareDocuments(
     }));
   });
 
+  const singletonTypes = new Set(
+    expectedDocuments.filter((doc) => doc._id.endsWith(SINGLETON_SUFFIX)).map((doc) => doc._type),
+  );
+  // A second document of a singleton type can be read by queries instead of the real one.
   const extras = published
     .filter((doc) => !expectedIds.has(doc._id))
-    .map((doc) => ({ kind: 'extra-document' as const, documentId: doc._id, path: '' }));
+    .map((doc) => ({
+      kind: singletonTypes.has(doc._type) ? ('duplicate-document' as const) : ('extra-document' as const),
+      documentId: doc._id,
+      path: '',
+    }));
 
   return [...findings, ...extras];
 }
