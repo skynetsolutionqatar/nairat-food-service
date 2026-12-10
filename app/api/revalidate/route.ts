@@ -2,9 +2,11 @@ import { revalidateTag } from 'next/cache';
 import { type NextRequest, NextResponse } from 'next/server';
 import { parseBody } from 'next-sanity/webhook';
 import crypto from 'node:crypto';
+import { getTagsForDocument } from '@/lib/revalidationTags';
 
 interface WebhookPayload {
   _type?: string;
+  category?: string;
   tags?: string[];
 }
 
@@ -53,47 +55,14 @@ export async function POST(req: NextRequest) {
     const revalidatedTags: string[] = [];
 
     const triggerTag = (tag: string) => {
-      revalidateTag(tag, 'max');
+      // Webhooks cannot call updateTag; expire: 0 makes the next visit fetch fresh content.
+      revalidateTag(tag, { expire: 0 });
       if (!revalidatedTags.includes(tag)) {
         revalidatedTags.push(tag);
       }
     };
 
-    if (body?._type) {
-      if (body._type === 'product') {
-        triggerTag('products');
-      }
-      if (body._type === 'partner') {
-        triggerTag('partners');
-      }
-      if (body._type === 'qualityCert') {
-        triggerTag('quality');
-      }
-      if (body._type === 'companyProfile') {
-        triggerTag('company');
-      }
-      if (body._type === 'service') {
-        triggerTag('services');
-      }
-      if (body._type === 'homePage') {
-        triggerTag('homePage');
-      }
-      if (body._type === 'companyPage') {
-        triggerTag('companyPage');
-      }
-      if (body._type === 'qualityPage') {
-        triggerTag('qualityPage');
-      }
-      if (body._type === 'servicesPage') {
-        triggerTag('servicesPage');
-      }
-      if (body._type === 'partnersPage') {
-        triggerTag('partnersPage');
-      }
-      if (body._type === 'contactPage') {
-        triggerTag('contactPage');
-      }
-    }
+    getTagsForDocument(body).forEach(triggerTag);
 
     if (Array.isArray(body?.tags)) {
       for (const tag of body.tags) {
