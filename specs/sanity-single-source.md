@@ -97,7 +97,7 @@ strings (for example the "20 Chillers" badge), `data/*`, `lib/config/*`, the dic
 A failed fetch throws. A Sanity list is used as is, with no merging. A required field that is empty
 raises a clear error.
 
-### Step 3: Refactor `sanity/lib/data.ts`
+### Step 3: Refactor `sanity/lib/data.ts` (done)
 
 Remove the fallbacks and list merging. One helper sets the tag and cache time. Replace `any` with
 typed results. Split the file by page, aiming for 100 to 300 lines per file.
