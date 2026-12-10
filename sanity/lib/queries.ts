@@ -1,4 +1,7 @@
 import { defineQuery } from 'next-sanity';
+import { CONTACT_FORM_LABEL_FIELDS } from '../../lib/contactFormLabels';
+
+const FORM_LABEL_PROJECTION = CONTACT_FORM_LABEL_FIELDS.join(',\n    ');
 
 export const PRODUCTS_QUERY = defineQuery(`
   *[_type == "product"] | order(order asc, _createdAt desc) {
@@ -523,6 +526,7 @@ export const CONTACT_PAGE_QUERY = defineQuery(`
     formSubmitTextAr,
     formSuccessMessage,
     formSuccessMessageAr,
+    ${FORM_LABEL_PROJECTION},
     facilityEyebrow,
     facilityEyebrowAr,
     facilityTitle,

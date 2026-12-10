@@ -402,6 +402,9 @@ Findings from Step 1: the site was reading a stray second `companyProfile` docum
 - [x] Unused `productsPage` type, query, getter and document removed
 - [x] Services: button label (EN/AR) and enquiry type are now fields on each Service document (required); the local copy of all six services and the hardcoded button maps are gone from `ServicesList.tsx`
 - [x] Partners: the Partner documents are the only list. The Partners page retail section is every partner except local farms (`lib/retailPartners.ts`); the embedded `retailPartners` list was removed from the schema, query, data layer and the document
-- [ ] Site settings document for menu, footer, form labels and breadcrumbs (still dictionaries in code); Hero, Cta and Services still fall back to dictionary text
+- [x] Site Settings document (`siteSettings-singleton`, top-level in Studio): header menu with dropdown, header button, footer headline, button and links, social links, copyright line (`{year}`), privacy and terms labels, design credit, breadcrumb labels, and the screen-reader names for the WhatsApp, language and menu buttons. The footer address, phone and email come from the Company Profile (new Arabic address and P.O. Box fields)
+- [x] Contact form labels, placeholders and messages (15 pairs) are fields on the Contact Page document
+- [x] `lib/i18n` (the dictionaries) deleted; hero, bottom call-to-action and services-button text no longer fall back to it. All 28 pages compared before and after: only the footer address line and accessible names changed
+- Kept in code on purpose: `error.tsx` and `global-error.tsx` (they render when Sanity may be down). Not yet in Sanity: the 404 page text, page `<title>` and meta suffixes, the logo alt text, the language names on the language switch
 
 Backups of the changed documents are in `~/Desktop/nairat-backups/` (`services-2026-12-10.json`, `partnersPage-2026-12-10.json`).

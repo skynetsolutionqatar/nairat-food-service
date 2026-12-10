@@ -7,6 +7,7 @@ import { CtaButton } from '@/components/ui/CtaButton';
 import { gsap, useGSAP } from '@/lib/gsap';
 import { SectionEyebrow } from '@/components/ui/SectionEyebrow';
 import { useLocale } from '@/context/LocaleContext';
+import type { ContactFormLabelName } from '@/lib/contactFormLabels';
 import type { CompanyProfile } from '@/lib/contentTypes';
 import type { ContactPageContent } from '@/sanity/lib/data';
 
@@ -28,6 +29,7 @@ function readMessagePrefill(): string {
 export function ContactSection({ company, content }: ContactSectionProps): React.ReactNode {
   const sectionRef = useRef<HTMLElement>(null);
   const { locale } = useLocale();
+  const label = (name: ContactFormLabelName): string => content.formLabels[name][locale];
   const isAr = locale === 'ar';
   const profile = company;
 
@@ -122,9 +124,7 @@ export function ContactSection({ company, content }: ContactSectionProps): React
     e.preventDefault();
     if (!formData.name || !formData.email || !message) {
       setSubmitStatus('error');
-      setFeedbackMessage(
-        locale === 'ar' ? 'يرجى إكمال جميع الحقول المطلوبة.' : 'Please complete all required fields.'
-      );
+      setFeedbackMessage(label('formRequiredError'));
       return;
     }
 
@@ -153,18 +153,12 @@ export function ContactSection({ company, content }: ContactSectionProps): React
         setFormData({ name: '', email: '', phone: '', message: '' });
       } else {
         setSubmitStatus('error');
-        setFeedbackMessage(
-          locale === 'ar' ? 'تعذر إرسال الاستفسار. يرجى المحاولة مرة أخرى.' : (result.message || 'Unable to send enquiry. Please try again.')
-        );
+        setFeedbackMessage(locale === 'ar' ? label('formSendError') : result.message || label('formSendError'));
       }
     } catch (err) {
       console.error('Contact form submission error:', err);
       setSubmitStatus('error');
-      setFeedbackMessage(
-        locale === 'ar'
-          ? 'حدث خطأ في الشبكة. يرجى المحاولة مرة أخرى أو التواصل عبر واتساب.'
-          : 'A network error occurred. Please try again or reach out on WhatsApp.'
-      );
+      setFeedbackMessage(label('formNetworkError'));
     } finally {
       setIsSubmitting(false);
     }
@@ -245,7 +239,7 @@ export function ContactSection({ company, content }: ContactSectionProps): React
                 </h3>
                 <div className="font-sans text-xs sm:text-sm text-[#6B7280] space-y-1">
                   <div>
-                    <span className="text-neutral-500 text-xs ms-1.5 me-1.5">{locale === 'ar' ? 'الهاتف:' : 'Tel:'}</span>
+                    <span className="text-neutral-500 text-xs ms-1.5 me-1.5">{label('telLabel')}</span>
                     {phoneTel.includes('/') ? (
                       phoneTel.split('/').map((num, idx, arr) => {
                         const trimmed = num.trim();
@@ -266,13 +260,13 @@ export function ContactSection({ company, content }: ContactSectionProps): React
                     )}
                   </div>
                   <div>
-                    <span className="text-neutral-500 text-xs ms-1.5 me-1.5">{locale === 'ar' ? 'الجوال:' : 'Mobile:'}</span>
+                    <span className="text-neutral-500 text-xs ms-1.5 me-1.5">{label('mobileLabel')}</span>
                     <a href={`tel:${cleanMobile}`} className="font-sans tabular-nums hover:text-[#168849] transition-colors">
                       <bdi dir="ltr">{phoneMobile}</bdi>
                     </a>
                   </div>
                   <div className="pt-0.5">
-                    <span className="text-neutral-500 text-xs ms-1.5 me-1.5">{locale === 'ar' ? 'واتساب:' : 'WhatsApp:'}</span>
+                    <span className="text-neutral-500 text-xs ms-1.5 me-1.5">{label('whatsappContactLabel')}</span>
                     <a
                       href={`https://wa.me/${cleanWhatsApp}`}
                       target="_blank"
@@ -308,7 +302,7 @@ export function ContactSection({ company, content }: ContactSectionProps): React
                 {/* Field 1: Name */}
                 <div className="space-y-1.5 text-start">
                   <label htmlFor="name" className="block text-xs sm:text-sm font-medium text-white">
-                    {locale === 'ar' ? 'الاسم' : 'Name'}
+                    {label('formNameLabel')}
                   </label>
                   <input
                     id="name"
@@ -317,7 +311,7 @@ export function ContactSection({ company, content }: ContactSectionProps): React
                     required
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    placeholder={locale === 'ar' ? 'أدخل اسمك' : 'Enter Your Name'}
+                    placeholder={label('formNamePlaceholder')}
                     className="w-full px-4 py-3 rounded-xl bg-white text-[#111814] placeholder-neutral-500 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#F2BD1D] shadow-2xs"
                   />
                 </div>
@@ -325,7 +319,7 @@ export function ContactSection({ company, content }: ContactSectionProps): React
                 {/* Field 2: Email */}
                 <div className="space-y-1.5 text-start">
                   <label htmlFor="email" className="block text-xs sm:text-sm font-medium text-white">
-                    {locale === 'ar' ? 'البريد الإلكتروني' : 'Email'}
+                    {label('formEmailLabel')}
                   </label>
                   <input
                     id="email"
@@ -334,7 +328,7 @@ export function ContactSection({ company, content }: ContactSectionProps): React
                     required
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    placeholder={locale === 'ar' ? 'أدخل بريدك الإلكتروني' : 'Enter Your Email'}
+                    placeholder={label('formEmailPlaceholder')}
                     className="w-full px-4 py-3 rounded-xl bg-white text-[#111814] placeholder-neutral-500 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#F2BD1D] shadow-2xs"
                   />
                 </div>
@@ -342,7 +336,7 @@ export function ContactSection({ company, content }: ContactSectionProps): React
                 {/* Field 3: Contact Number */}
                 <div className="space-y-1.5 text-start">
                   <label htmlFor="phone" className="block text-xs sm:text-sm font-medium text-white">
-                    {locale === 'ar' ? 'رقم الاتصال' : 'Contact Number'}
+                    {label('formPhoneLabel')}
                   </label>
                   <div className="relative flex items-center bg-white rounded-xl overflow-hidden shadow-2xs focus-within:ring-2 focus-within:ring-[#F2BD1D]">
                     <div className="flex items-center gap-1.5 px-3 py-3 border-e border-neutral-200 text-neutral-600 text-xs font-medium bg-neutral-50 shrink-0 select-none">
@@ -355,7 +349,7 @@ export function ContactSection({ company, content }: ContactSectionProps): React
                       type="tel"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      placeholder={locale === 'ar' ? 'أدخل رقم الاتصال الخاص بك' : 'Enter Your Contact Number'}
+                      placeholder={label('formPhonePlaceholder')}
                       className="w-full px-3.5 py-3 bg-transparent text-[#111814] placeholder-neutral-500 text-xs sm:text-sm focus:outline-none"
                     />
                   </div>
@@ -364,7 +358,7 @@ export function ContactSection({ company, content }: ContactSectionProps): React
                 {/* Field 4: Message */}
                 <div className="space-y-1.5 text-start">
                   <label htmlFor="message" className="block text-xs sm:text-sm font-medium text-white">
-                    {locale === 'ar' ? 'الرسالة' : 'Message'}
+                    {label('formMessageLabel')}
                   </label>
                   <textarea
                     id="message"
@@ -373,7 +367,7 @@ export function ContactSection({ company, content }: ContactSectionProps): React
                     required
                     value={message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    placeholder={locale === 'ar' ? 'أدخل رسالتك' : 'Enter Your Message'}
+                    placeholder={label('formMessagePlaceholder')}
                     className="w-full px-4 py-3 rounded-xl bg-white text-[#111814] placeholder-neutral-500 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#F2BD1D] resize-none shadow-2xs"
                   />
                 </div>
@@ -401,7 +395,7 @@ export function ContactSection({ company, content }: ContactSectionProps): React
                     disabled={isSubmitting}
                     text={
                       isSubmitting
-                        ? (locale === 'ar' ? 'جارٍ الإرسال...' : 'Sending...')
+                        ? label('formSendingText')
                         : formSubmitText
                     }
                     variant="white"

@@ -1,4 +1,5 @@
 import { defineField, defineType } from 'sanity';
+import { CONTACT_FORM_LABELS } from '../../../lib/contactFormLabels';
 
 export const contactPage = defineType({
   name: 'contactPage',
@@ -208,6 +209,24 @@ export const contactPage = defineType({
       fieldset: 'inquiry',
       initialValue: 'شكراً لك! تم استلام استفسارك. سيتصل بك فريقنا قريباً.',
     }),
+
+    // --- Form labels, placeholders and messages ---
+    ...CONTACT_FORM_LABELS.flatMap(({ name, title }) => [
+      defineField({
+        name,
+        title: `Form: ${title} (EN)`,
+        type: 'string',
+        fieldset: 'inquiry',
+        validation: (rule) => rule.required(),
+      }),
+      defineField({
+        name: `${name}Ar`,
+        title: `Form: ${title} (AR)`,
+        type: 'string',
+        fieldset: 'inquiry',
+        validation: (rule) => rule.required(),
+      }),
+    ]),
 
     // --- 3. FACILITY & MAP ---
     defineField({

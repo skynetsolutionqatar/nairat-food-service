@@ -1,6 +1,7 @@
 import { fetchDocument, fetchList, type SanityDocument } from './contentFetch';
 import { requireFields, requireItemFields } from './contentGuards';
 import { requiredFieldsFor } from './requiredFields';
+import { CONTACT_FORM_LABELS, type ContactFormLabelName } from '@/lib/contactFormLabels';
 import { urlForImage } from './image';
 import {
   PRODUCTS_QUERY,
@@ -928,6 +929,7 @@ export async function getPartnersPageContent(): Promise<PartnersPageContent> {
 }
 
 export interface ContactPageContent {
+  formLabels: Record<ContactFormLabelName, LocalizedText>;
   bannerTitle: string;
   bannerTitleAr: string;
   inquiryEyebrow: string;
@@ -983,8 +985,15 @@ export interface ContactPageContent {
 }
 
 export async function getContactPageContent(): Promise<ContactPageContent> {
-  const data = await fetchDocument<SanityDocument>('contactPage', CONTACT_PAGE_QUERY, {}, ['contactPage']);
+  const data = requireFields(
+    'contactPage',
+    await fetchDocument<SanityDocument>('contactPage', CONTACT_PAGE_QUERY, {}, ['contactPage']),
+    requiredFieldsFor('contactPage'),
+  );
   return {
+    formLabels: Object.fromEntries(
+      CONTACT_FORM_LABELS.map(({ name }) => [name, { en: data[name], ar: data[`${name}Ar`] }]),
+    ) as ContactPageContent['formLabels'],
     bannerTitle: data.bannerTitle,
     bannerTitleAr: data.bannerTitleAr,
     inquiryEyebrow: data.inquiryEyebrow,

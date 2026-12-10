@@ -1,3 +1,5 @@
+import { CONTACT_FORM_LABEL_FIELDS } from '../../lib/contactFormLabels';
+
 /**
  * What each Sanity document must hold before the site can render it. The data layer refuses to load
  * a document or list item without these (the last good page stays live), and a test checks that the
@@ -31,6 +33,7 @@ export const REQUIRED_FIELDS = {
   companyPage: ['deliveringImage', 'ceoImage', 'infraImage', 'teamImage', 'qualityImage', 'lookingAheadImage'],
   qualityPage: ['sourcingCardImage', 'inspectionImage'],
   partnersPage: ['localPartnerImage'],
+  contactPage: CONTACT_FORM_LABEL_FIELDS,
   companyProfile: ['name', 'phone', 'email', 'address', 'addressAr', 'poBox', 'poBoxAr', 'warehouseArea', 'whatsapp'],
   siteSettings: [
     'navigation',
