@@ -253,7 +253,7 @@ export function ContactSection({ company, content }: ContactSectionProps = {}): 
                         return (
                           <React.Fragment key={idx}>
                             <a href={`tel:${dial.replace(/\s+/g, '')}`} className="font-sans tabular-nums hover:text-[#168849] transition-colors">
-                              {trimmed}
+                              <bdi dir="ltr">{trimmed}</bdi>
                             </a>
                             {idx < arr.length - 1 && <span className="mx-1 text-neutral-300">/</span>}
                           </React.Fragment>
@@ -261,14 +261,14 @@ export function ContactSection({ company, content }: ContactSectionProps = {}): 
                       })
                     ) : (
                       <a href={`tel:${phoneTel.replace(/\s+/g, '')}`} className="font-sans tabular-nums hover:text-[#168849] transition-colors">
-                        {phoneTel}
+                        <bdi dir="ltr">{phoneTel}</bdi>
                       </a>
                     )}
                   </div>
                   <div>
                     <span className="text-neutral-500 text-xs ms-1.5 me-1.5">{locale === 'ar' ? 'الجوال:' : 'Mobile:'}</span>
                     <a href={`tel:${cleanMobile}`} className="font-sans tabular-nums hover:text-[#168849] transition-colors">
-                      {phoneMobile}
+                      <bdi dir="ltr">{phoneMobile}</bdi>
                     </a>
                   </div>
                   <div className="pt-0.5">
@@ -279,7 +279,7 @@ export function ContactSection({ company, content }: ContactSectionProps = {}): 
                       rel="noopener noreferrer"
                       className="font-sans tabular-nums text-[#168849] font-semibold hover:underline"
                     >
-                      {phoneWhatsApp}
+                      <bdi dir="ltr">{phoneWhatsApp}</bdi>
                     </a>
                   </div>
                 </div>

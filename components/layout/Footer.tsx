@@ -95,7 +95,7 @@ export function Footer() {
                   : 'Street 37, Industrial Area, Doha · P.O. Box 64040'}
               </p>
               <p className="flex items-center gap-2">
-                <span>+974 4429 0400</span>
+                <bdi dir="ltr">+974 4429 0400</bdi>
                 <span>•</span>
                 <a href="mailto:info@nairat.net" className="hover:text-[#168849] transition-colors">
                   info@nairat.net

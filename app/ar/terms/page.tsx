@@ -74,10 +74,10 @@ export default async function ArTermsPage(): Promise<React.ReactNode> {
                   <div className="p-5 rounded-2xl bg-[#F8FAF8] border border-neutral-200 space-y-1 text-sm text-[#111814] mt-4">
                     <p className="font-semibold">{companyProfile.legalName}</p>
                     <p>السجل التجاري: 144352</p>
-                    <p>المنشأة: {companyProfile.contact.address}</p>
-                    <p>العنوان البريدي: {companyProfile.contact.poBox}</p>
-                    <p>الهاتف: {companyProfile.contact.phone}</p>
-                    <p>البريد الإلكتروني: {companyProfile.contact.email}</p>
+                    <p>المنشأة: <bdi dir="ltr">{companyProfile.contact.address}</bdi></p>
+                    <p>العنوان البريدي: <bdi dir="ltr">{companyProfile.contact.poBox}</bdi></p>
+                    <p>الهاتف: <bdi dir="ltr">{companyProfile.contact.phone}</bdi></p>
+                    <p>البريد الإلكتروني: <bdi dir="ltr">{companyProfile.contact.email}</bdi></p>
                   </div>
                 )}
               </div>

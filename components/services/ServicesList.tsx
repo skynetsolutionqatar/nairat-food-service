@@ -267,8 +267,10 @@ export function ServicesList({ services }: ServicesListProps = {}): React.ReactN
 
                 {/* Floating Service Number Badge */}
                 <div className="absolute top-4 start-4 flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-md text-white text-xs font-semibold">
-                  <span className="font-mono text-[#D4F056] font-bold">{service.number}</span>
-                  <span className="text-white/80">/ 06</span>
+                  <bdi dir="ltr" className="inline-flex items-center gap-2">
+                    <span className="font-mono text-[#D4F056] font-bold">{service.number}</span>
+                    <span className="text-white/80">/ 06</span>
+                  </bdi>
                 </div>
               </div>
 

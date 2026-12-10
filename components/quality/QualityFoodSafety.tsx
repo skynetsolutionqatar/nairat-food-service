@@ -6,6 +6,7 @@ import { SectionEyebrow } from '@/components/ui/SectionEyebrow';
 import { CtaButton } from '../ui/CtaButton';
 import { useLocale } from '@/context/LocaleContext';
 import type { CertData, QualityPageContent } from '@/sanity/lib/data';
+import { BidiText } from '@/components/ui/BidiText';
 
 interface CertCardItem {
   id: string;
@@ -142,7 +143,7 @@ export function QualityFoodSafety({ certs, content }: QualityFoodSafetyProps = {
                   </div>
 
                   <p className="font-sans text-xs text-[#6B7280] leading-[1.5] pt-2">
-                    {cert.description}
+                    <BidiText text={cert.description} />
                   </p>
                 </div>
               </div>

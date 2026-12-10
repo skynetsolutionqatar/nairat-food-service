@@ -73,10 +73,10 @@ export default async function ArPrivacyPage(): Promise<React.ReactNode> {
                 {idx === content.sections.length - 1 && (
                   <div className="p-5 rounded-2xl bg-[#F8FAF8] border border-neutral-200 space-y-1 text-sm text-[#111814] mt-4">
                     <p className="font-semibold">{companyProfile.legalName}</p>
-                    <p>العنوان: {companyProfile.contact.address}</p>
-                    <p>صندوق البريد: {companyProfile.contact.poBox}</p>
-                    <p>الهاتف: {companyProfile.contact.phone}</p>
-                    <p>البريد الإلكتروني: {companyProfile.contact.email}</p>
+                    <p>العنوان: <bdi dir="ltr">{companyProfile.contact.address}</bdi></p>
+                    <p>صندوق البريد: <bdi dir="ltr">{companyProfile.contact.poBox}</bdi></p>
+                    <p>الهاتف: <bdi dir="ltr">{companyProfile.contact.phone}</bdi></p>
+                    <p>البريد الإلكتروني: <bdi dir="ltr">{companyProfile.contact.email}</bdi></p>
                   </div>
                 )}
               </div>
