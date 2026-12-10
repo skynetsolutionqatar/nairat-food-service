@@ -6,7 +6,7 @@ import { QualityFoodSafety } from '@/components/quality/QualityFoodSafety';
 import { QualityTeamInspection } from '@/components/quality/QualityTeamInspection';
 import { QualitySupplyChain } from '@/components/quality/QualitySupplyChain';
 import { Cta } from '@/components/modules/Cta';
-import { getQualityCertificates, getQualityPageContent } from '@/sanity/lib/data';
+import { getQualityCertificates, getQualityPageContent, getHomePageContent } from '@/sanity/lib/data';
 
 export const revalidate = 60;
 
@@ -26,6 +26,7 @@ export const metadata: Metadata = {
 };
 
 export default async function ArabicQualityPage(): Promise<React.ReactNode> {
+  const homeContent = await getHomePageContent();
   const [certs, qualityContent] = await Promise.all([
     getQualityCertificates(),
     getQualityPageContent(),
@@ -55,7 +56,7 @@ export default async function ArabicQualityPage(): Promise<React.ReactNode> {
       <QualitySupplyChain content={qualityContent} />
 
       {/* 6. Global Contact & Enquiry Module */}
-      <Cta />
+      <Cta content={homeContent} />
     </div>
   );
 }

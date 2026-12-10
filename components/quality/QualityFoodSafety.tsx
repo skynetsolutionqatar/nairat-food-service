@@ -17,26 +17,26 @@ interface CertCardItem {
 
 interface QualityFoodSafetyProps {
   certs?: CertData[];
-  content?: QualityPageContent;
+  content: QualityPageContent;
 }
 
-export function QualityFoodSafety({ certs, content }: QualityFoodSafetyProps = {}): React.ReactNode {
+export function QualityFoodSafety({ certs, content }: QualityFoodSafetyProps): React.ReactNode {
   const sectionRef = useRef<HTMLElement>(null);
   const { locale } = useLocale();
   const isAr = locale === 'ar';
 
   const eyebrow = isAr
-    ? (content?.foodSafetyEyebrowAr || 'الجودة وسلامة الغذاء')
-    : (content?.foodSafetyEyebrow || 'QUALITY & FOOD SAFETY');
+    ? content.foodSafetyEyebrowAr
+    : content.foodSafetyEyebrow;
   const headline = isAr
-    ? (content?.foodSafetyTitleAr || 'سلامة الغذاء أولاً في كل خطوة وعملية.')
-    : (content?.foodSafetyTitle || 'Food Safety First in Every Process.');
+    ? content.foodSafetyTitleAr
+    : content.foodSafetyTitle;
   const narrative = isAr
-    ? (content?.foodSafetyNarrativeAr || 'تأتي سلامة الغذاء في مقدمة أولوياتنا في كل عملية داخل نيرات للأغذية. تعمل منشأتنا بنظام إدارة سلامة الغذاء القائم على تحليل المخاطر ونقاط التحكم الحرجة (HACCP) والمعتمد وفق معيار ISO 22000:2018، كما أن إجراءاتنا مصممة للامتثال لكافة القوانين واللوائح القطرية المنظمة لسلامة الأغذية. تُطبَّق تدابير الرقابة والتحكم في كل مرحلة، من الاستلام والفرز إلى التعبئة والتخزين والتوزيع، لضمان وصول المنتجات لعملائنا آمنة، طازجة وقابلة للتتبع بالكامل.')
-    : (content?.foodSafetyNarrative || 'Food safety comes first in every process at Nairat Food. Our facility runs a HACCP-based food safety management system certified to ISO 22000:2018, and our procedures are designed to comply with all Qatari laws and regulations governing food safety. Control measures apply at every stage, from receiving and sorting to packing, storage and distribution, so that fresh fruit and vegetables reach our customers safe, fresh and traceable.');
+    ? content.foodSafetyNarrativeAr
+    : content.foodSafetyNarrative;
   const ctaText = isAr
-    ? (content?.foodSafetyCtaTextAr || 'عملية الجودة لدينا')
-    : (content?.foodSafetyCtaText || 'Our Quality Process');
+    ? content.foodSafetyCtaTextAr
+    : content.foodSafetyCtaText;
 
   const defaultCertificates: CertCardItem[] = [
     {

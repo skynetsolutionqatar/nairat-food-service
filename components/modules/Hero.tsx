@@ -7,10 +7,10 @@ import { useLocale } from '@/context/LocaleContext';
 import type { HomePageContent } from '@/sanity/lib/data';
 
 interface HeroProps {
-  content?: HomePageContent;
+  content: HomePageContent;
 }
 
-export function Hero({ content }: HeroProps = {}) {
+export function Hero({ content }: HeroProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
@@ -19,22 +19,22 @@ export function Hero({ content }: HeroProps = {}) {
   const isAr = locale === 'ar';
 
   const titleLine1 = isAr
-    ? (content?.heroTitleLine1Ar || dict.hero.titleLine1)
-    : (content?.heroTitleLine1 || dict.hero.titleLine1);
+    ? (content.heroTitleLine1Ar || dict.hero.titleLine1)
+    : (content.heroTitleLine1 || dict.hero.titleLine1);
   const titleLine2 = isAr
-    ? (content?.heroTitleLine2Ar || dict.hero.titleLine2)
-    : (content?.heroTitleLine2 || dict.hero.titleLine2);
+    ? (content.heroTitleLine2Ar || dict.hero.titleLine2)
+    : (content.heroTitleLine2 || dict.hero.titleLine2);
   const subtitle = isAr
-    ? (content?.heroSubtitleAr || dict.hero.subtitle)
-    : (content?.heroSubtitle || dict.hero.subtitle);
+    ? (content.heroSubtitleAr || dict.hero.subtitle)
+    : (content.heroSubtitle || dict.hero.subtitle);
   const ctaPrimary = isAr
-    ? (content?.heroCtaPrimaryAr || dict.hero.ctaPrimary)
-    : (content?.heroCtaPrimary || dict.hero.ctaPrimary);
+    ? (content.heroCtaPrimaryAr || dict.hero.ctaPrimary)
+    : (content.heroCtaPrimary || dict.hero.ctaPrimary);
 
-  const desktopVideoUrl = content?.heroVideoUrl || '/hero.mp4';
-  const mobileVideoUrl = content?.heroVideoMobileUrl || desktopVideoUrl;
-  const desktopPosterUrl = content?.heroPosterUrl || '/hero-poster.webp';
-  const mobilePosterUrl = content?.heroPosterMobileUrl || '/hero-mobile-poster.webp';
+  const desktopVideoUrl = content.heroVideoUrl;
+  const mobileVideoUrl = content.heroVideoMobileUrl || desktopVideoUrl;
+  const desktopPosterUrl = content.heroPosterUrl;
+  const mobilePosterUrl = content.heroPosterMobileUrl;
 
   // Pick the portrait video on phones, landscape elsewhere. Resolved after mount so
   // only one video file is ever downloaded; the poster covers the gap meanwhile.
@@ -49,7 +49,7 @@ export function Hero({ content }: HeroProps = {}) {
 
   const videoUrl = isMobile ? mobileVideoUrl : desktopVideoUrl;
   const posterUrl = isMobile ? mobilePosterUrl : desktopPosterUrl;
-  const videoWebmUrl = isMobile ? undefined : content?.heroVideoWebmUrl;
+  const videoWebmUrl = isMobile ? undefined : content.heroVideoWebmUrl;
 
   // Auto-recovery & resilient playback handling
   useEffect(() => {

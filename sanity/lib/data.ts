@@ -253,7 +253,7 @@ export interface HomePageContent {
   strengthsOriginFigureAr?: string;
   strengthsOriginHighlight?: string;
   strengthsOriginHighlightAr?: string;
-  strengthsImageUrl?: string;
+  strengthsImageUrl: string;
   servicesEyebrow: string;
   servicesEyebrowAr: string;
   servicesTitle: string;
@@ -296,7 +296,11 @@ export interface HomePageContent {
 }
 
 export async function getHomePageContent(): Promise<HomePageContent> {
-  const data = await fetchDocument<SanityDocument>('homePage', HOME_PAGE_QUERY, {}, ['homePage']);
+  const data = requireFields(
+    'homePage',
+    await fetchDocument<SanityDocument>('homePage', HOME_PAGE_QUERY, {}, ['homePage']),
+    ['strengthsImageUrl'],
+  );
   return {
     heroTitleLine1: data.heroTitleLine1,
     heroTitleLine1Ar: data.heroTitleLine1Ar,
@@ -421,7 +425,7 @@ export interface CompanyPageContent {
   deliveringCommitmentTitleAr: string;
   deliveringCommitmentBody: string;
   deliveringCommitmentBodyAr: string;
-  deliveringImageUrl?: string;
+  deliveringImageUrl: string;
   deliveringImageAlt: LocalizedText;
   deliveringBadgeEst?: string;
   deliveringBadgeEstAr?: string;
@@ -457,7 +461,7 @@ export interface CompanyPageContent {
   ceoQuoteAr: string;
   ceoMessage: string;
   ceoMessageAr: string;
-  ceoImageUrl?: string;
+  ceoImageUrl: string;
   ceoCompanyLabel: string;
   ceoCompanyLabelAr: string;
 
@@ -465,7 +469,7 @@ export interface CompanyPageContent {
   infraTitleAr: string;
   infraNarrative: string;
   infraNarrativeAr: string;
-  infraImageUrl?: string;
+  infraImageUrl: string;
   infraImageAlt: LocalizedText;
   infraHubBadgeTitle: string;
   infraHubBadgeTitleAr: string;
@@ -498,7 +502,7 @@ export interface CompanyPageContent {
   teamHeadlineAr: string;
   teamNarrative: string;
   teamNarrativeAr: string;
-  teamImageUrl?: string;
+  teamImageUrl: string;
   teamImageAlt: LocalizedText;
 
   qualityEyebrow: string;
@@ -507,7 +511,7 @@ export interface CompanyPageContent {
   qualityTitleAr: string;
   qualityNarrative: string;
   qualityNarrativeAr: string;
-  qualityImageUrl?: string;
+  qualityImageUrl: string;
   qualityImageAlt: LocalizedText;
   qualityBadgeText: string;
   qualityBadgeTextAr: string;
@@ -525,7 +529,7 @@ export interface CompanyPageContent {
   lookingAheadAmbitionLabelAr: string;
   lookingAheadAmbitionQuote: string;
   lookingAheadAmbitionQuoteAr: string;
-  lookingAheadImageUrl?: string;
+  lookingAheadImageUrl: string;
   lookingAheadImageAlt: LocalizedText;
   lookingAheadBadgeText: string;
   lookingAheadBadgeTextAr: string;
@@ -534,7 +538,11 @@ export interface CompanyPageContent {
 }
 
 export async function getCompanyPageContent(): Promise<CompanyPageContent> {
-  const data = await fetchDocument<SanityDocument>('companyPage', COMPANY_PAGE_QUERY, {}, ['companyPage']);
+  const data = requireFields(
+    'companyPage',
+    await fetchDocument<SanityDocument>('companyPage', COMPANY_PAGE_QUERY, {}, ['companyPage']),
+    ['deliveringImage', 'ceoImage', 'infraImage', 'teamImage', 'qualityImage', 'lookingAheadImage'],
+  );
   return {
     bannerTitle: data.bannerTitle,
     bannerTitleAr: data.bannerTitleAr,
@@ -549,7 +557,7 @@ export async function getCompanyPageContent(): Promise<CompanyPageContent> {
     deliveringCommitmentTitleAr: data.deliveringCommitmentTitleAr,
     deliveringCommitmentBody: data.deliveringCommitmentBody,
     deliveringCommitmentBodyAr: data.deliveringCommitmentBodyAr,
-    deliveringImageUrl: data.deliveringImage ? urlForImage(data.deliveringImage) : undefined,
+    deliveringImageUrl: urlForImage(data.deliveringImage),
     deliveringImageAlt: resolveImageAlt(data.deliveringImage),
     deliveringBadgeEst: data.deliveringBadgeEst,
     deliveringBadgeEstAr: data.deliveringBadgeEstAr,
@@ -585,7 +593,7 @@ export async function getCompanyPageContent(): Promise<CompanyPageContent> {
     ceoQuoteAr: data.ceoQuoteAr,
     ceoMessage: data.ceoMessage,
     ceoMessageAr: data.ceoMessageAr,
-    ceoImageUrl: data.ceoImage ? urlForImage(data.ceoImage) : undefined,
+    ceoImageUrl: urlForImage(data.ceoImage),
     ceoCompanyLabel: data.ceoCompanyLabel,
     ceoCompanyLabelAr: data.ceoCompanyLabelAr,
 
@@ -593,7 +601,7 @@ export async function getCompanyPageContent(): Promise<CompanyPageContent> {
     infraTitleAr: data.infraTitleAr,
     infraNarrative: data.infraNarrative,
     infraNarrativeAr: data.infraNarrativeAr,
-    infraImageUrl: data.infraImage ? urlForImage(data.infraImage) : undefined,
+    infraImageUrl: urlForImage(data.infraImage),
     infraImageAlt: resolveImageAlt(data.infraImage),
     infraHubBadgeTitle: data.infraHubBadgeTitle,
     infraHubBadgeTitleAr: data.infraHubBadgeTitleAr,
@@ -626,7 +634,7 @@ export async function getCompanyPageContent(): Promise<CompanyPageContent> {
     teamHeadlineAr: data.teamHeadlineAr,
     teamNarrative: data.teamNarrative,
     teamNarrativeAr: data.teamNarrativeAr,
-    teamImageUrl: data.teamImage ? urlForImage(data.teamImage) : undefined,
+    teamImageUrl: urlForImage(data.teamImage),
     teamImageAlt: resolveImageAlt(data.teamImage),
 
     qualityEyebrow: data.qualityEyebrow,
@@ -635,7 +643,7 @@ export async function getCompanyPageContent(): Promise<CompanyPageContent> {
     qualityTitleAr: data.qualityTitleAr,
     qualityNarrative: data.qualityNarrative,
     qualityNarrativeAr: data.qualityNarrativeAr,
-    qualityImageUrl: data.qualityImage ? urlForImage(data.qualityImage) : undefined,
+    qualityImageUrl: urlForImage(data.qualityImage),
     qualityBadgeText: data.qualityBadgeText,
     qualityBadgeTextAr: data.qualityBadgeTextAr,
     qualityBadgeSubtext: data.qualityBadgeSubtext,
@@ -653,7 +661,7 @@ export async function getCompanyPageContent(): Promise<CompanyPageContent> {
     lookingAheadAmbitionLabelAr: data.lookingAheadAmbitionLabelAr,
     lookingAheadAmbitionQuote: data.lookingAheadAmbitionQuote,
     lookingAheadAmbitionQuoteAr: data.lookingAheadAmbitionQuoteAr,
-    lookingAheadImageUrl: data.lookingAheadImage ? urlForImage(data.lookingAheadImage) : undefined,
+    lookingAheadImageUrl: urlForImage(data.lookingAheadImage),
     lookingAheadImageAlt: resolveImageAlt(data.lookingAheadImage),
     lookingAheadBadgeText: data.lookingAheadBadgeText,
     lookingAheadBadgeTextAr: data.lookingAheadBadgeTextAr,
@@ -691,7 +699,7 @@ export interface QualityPageContent {
   philosophyPillar3TitleAr: string;
   philosophyPillar3Desc: string;
   philosophyPillar3DescAr: string;
-  sourcingCardImageUrl?: string;
+  sourcingCardImageUrl: string;
   sourcingCardTitle?: string;
   sourcingCardTitleAr?: string;
   sourcingCardDesc?: string;
@@ -709,7 +717,7 @@ export interface QualityPageContent {
   inspectionEyebrowAr: string;
   inspectionTitle: string;
   inspectionTitleAr: string;
-  inspectionImageUrl?: string;
+  inspectionImageUrl: string;
   inspectionBadgeTitle: string;
   inspectionBadgeTitleAr: string;
   inspectionBadgeDesc: string;
@@ -739,7 +747,11 @@ export interface QualityPageContent {
 }
 
 export async function getQualityPageContent(): Promise<QualityPageContent> {
-  const data = await fetchDocument<SanityDocument>('qualityPage', QUALITY_PAGE_QUERY, {}, ['qualityPage']);
+  const data = requireFields(
+    'qualityPage',
+    await fetchDocument<SanityDocument>('qualityPage', QUALITY_PAGE_QUERY, {}, ['qualityPage']),
+    ['sourcingCardImage', 'inspectionImage'],
+  );
   return {
     bannerTitle: data.bannerTitle,
     bannerTitleAr: data.bannerTitleAr,
@@ -761,7 +773,7 @@ export async function getQualityPageContent(): Promise<QualityPageContent> {
     philosophyPillar3TitleAr: data.philosophyPillar3TitleAr,
     philosophyPillar3Desc: data.philosophyPillar3Desc,
     philosophyPillar3DescAr: data.philosophyPillar3DescAr,
-    sourcingCardImageUrl: data.sourcingCardImage ? urlForImage(data.sourcingCardImage) : undefined,
+    sourcingCardImageUrl: urlForImage(data.sourcingCardImage),
     sourcingCardTitle: data.sourcingCardTitle,
     sourcingCardTitleAr: data.sourcingCardTitleAr,
     sourcingCardDesc: data.sourcingCardDesc,
@@ -779,7 +791,7 @@ export async function getQualityPageContent(): Promise<QualityPageContent> {
     inspectionEyebrowAr: data.inspectionEyebrowAr,
     inspectionTitle: data.inspectionTitle,
     inspectionTitleAr: data.inspectionTitleAr,
-    inspectionImageUrl: data.inspectionImage ? urlForImage(data.inspectionImage) : undefined,
+    inspectionImageUrl: urlForImage(data.inspectionImage),
     inspectionBadgeTitle: data.inspectionBadgeTitle,
     inspectionBadgeTitleAr: data.inspectionBadgeTitleAr,
     inspectionBadgeDesc: data.inspectionBadgeDesc,
@@ -853,7 +865,7 @@ export interface PartnersPageContent {
   localTitleAr: string;
   localNarrative: string;
   localNarrativeAr: string;
-  localPartnerImageUrl?: string;
+  localPartnerImageUrl: string;
   localBadge?: string;
   localBadgeAr?: string;
   localTag1: string;
@@ -889,7 +901,11 @@ interface SanitySourcingCountry {
 }
 
 export async function getPartnersPageContent(): Promise<PartnersPageContent> {
-  const data = await fetchDocument<SanityDocument>('partnersPage', PARTNERS_PAGE_QUERY, {}, ['partnersPage']);
+  const data = requireFields(
+    'partnersPage',
+    await fetchDocument<SanityDocument>('partnersPage', PARTNERS_PAGE_QUERY, {}, ['partnersPage']),
+    ['localPartnerImage'],
+  );
   return {
     bannerTitle: data.bannerTitle,
     bannerTitleAr: data.bannerTitleAr,
@@ -913,7 +929,7 @@ export async function getPartnersPageContent(): Promise<PartnersPageContent> {
     localTitleAr: data.localTitleAr,
     localNarrative: data.localNarrative,
     localNarrativeAr: data.localNarrativeAr,
-    localPartnerImageUrl: data.localPartnerImage ? urlForImage(data.localPartnerImage) : undefined,
+    localPartnerImageUrl: urlForImage(data.localPartnerImage),
     localBadge: data.localBadge,
     localBadgeAr: data.localBadgeAr,
     localTag1: data.localTag1,

@@ -28,10 +28,10 @@ interface MetricCard {
 }
 
 interface WhoWeAreProps {
-  content?: HomePageContent;
+  content: HomePageContent;
 }
 
-export function WhoWeAre({ content }: WhoWeAreProps = {}) {
+export function WhoWeAre({ content }: WhoWeAreProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const statRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const { locale } = useLocale();
@@ -39,12 +39,12 @@ export function WhoWeAre({ content }: WhoWeAreProps = {}) {
   const isAr = locale === 'ar';
 
   const eyebrow = isAr
-    ? (content?.whoWeAreEyebrowAr || 'من نحن')
-    : (content?.whoWeAreEyebrow || 'WHO WE ARE');
+    ? content.whoWeAreEyebrowAr
+    : content.whoWeAreEyebrow;
 
   const renderHeadline = () => {
     if (!isAr) {
-      const text = content?.whoWeAreTitle || 'Fresh Fruit and Vegetables. Strong Supply. Trusted Across Qatar.';
+      const text = content.whoWeAreTitle;
       if (text.includes('Trusted Across Qatar.')) {
         return (
           <>
@@ -56,7 +56,7 @@ export function WhoWeAre({ content }: WhoWeAreProps = {}) {
       }
       return text;
     } else {
-      const text = content?.whoWeAreTitleAr || 'منتجات طازجة. إمداد قوي. موثوق في جميع أنحاء قطر.';
+      const text = content.whoWeAreTitleAr;
       if (text.includes('موثوق في جميع أنحاء قطر.')) {
         return (
           <>
@@ -71,10 +71,10 @@ export function WhoWeAre({ content }: WhoWeAreProps = {}) {
   };
 
   const narrative = isAr
-    ? (content?.whoWeAreNarrativeAr?.replace(/نيرات فود/g, 'نيرات الغذائية') || 'نيرات الغذائية هي واحدة من الشركات الرائدة في توريد المنتجات الطازجة في قطر، حيث تستورد الفواكه والخضروات الطازجة المتميزة من مناطق زراعية موثوقة حول العالم وتوصلها إلى تجار التجزئة وتجار الجملة وشركات الخدمات الغذائية والمنازل في جميع أنحاء قطر.')
-    : (content?.whoWeAreNarrative || 'Nairat Food is one of Qatar’s leading fresh fruit and vegetable suppliers, sourcing premium fresh fruit and vegetables from trusted growing regions worldwide and delivering them to retailers, wholesalers, food-service businesses and homes across Qatar.');
+    ? (content.whoWeAreNarrativeAr?.replace(/نيرات فود/g, 'نيرات الغذائية') || 'نيرات الغذائية هي واحدة من الشركات الرائدة في توريد المنتجات الطازجة في قطر، حيث تستورد الفواكه والخضروات الطازجة المتميزة من مناطق زراعية موثوقة حول العالم وتوصلها إلى تجار التجزئة وتجار الجملة وشركات الخدمات الغذائية والمنازل في جميع أنحاء قطر.')
+    : content.whoWeAreNarrative;
 
-  const stats: StatItem[] = (content?.whoWeAreStats ?? []).map((item) => {
+  const stats: StatItem[] = (content.whoWeAreStats ?? []).map((item) => {
     const prefix = item.prefix || '';
     const suffix = item.suffix || '';
     const suffixAr = item.suffixAr ?? suffix;
@@ -98,33 +98,33 @@ export function WhoWeAre({ content }: WhoWeAreProps = {}) {
       number: '01',
       badgeClass: 'bg-[#F2BD1D] text-[#111814]',
       title: isAr
-        ? (content?.whoWeArePillar1TitleAr || 'التوريد العالمي')
-        : (content?.whoWeArePillar1Title || 'Global Sourcing'),
+        ? content.whoWeArePillar1TitleAr
+        : content.whoWeArePillar1Title,
       description: isAr
-        ? (content?.whoWeArePillar1DescAr || 'توريد موثوق من مناطق زراعية متعددة حول العالم.')
-        : (content?.whoWeArePillar1Desc || 'Reliable sourcing from multiple growing regions across the world.'),
+        ? content.whoWeArePillar1DescAr
+        : content.whoWeArePillar1Desc,
       isDark: true,
     },
     {
       number: '02',
       badgeClass: 'bg-[#168849]/10 text-[#168849]',
       title: isAr
-        ? (content?.whoWeArePillar2TitleAr || 'إمداد طوال العام')
-        : (content?.whoWeArePillar2Title || 'Year-Round Supply'),
+        ? content.whoWeArePillar2TitleAr
+        : content.whoWeArePillar2Title,
       description: isAr
-        ? (content?.whoWeArePillar2DescAr || 'يساعد التوريد الموسمي في الحفاظ على توفر ثابت طوال العام.')
-        : (content?.whoWeArePillar2Desc || 'Seasonal sourcing helps maintain consistent availability throughout the year.'),
+        ? content.whoWeArePillar2DescAr
+        : content.whoWeArePillar2Desc,
       isDark: false,
     },
     {
       number: '03',
       badgeClass: 'bg-[#168849]/10 text-[#168849]',
       title: isAr
-        ? (content?.whoWeArePillar3TitleAr || 'صُممت لقطر')
-        : (content?.whoWeArePillar3Title || 'Built for Qatar'),
+        ? content.whoWeArePillar3TitleAr
+        : content.whoWeArePillar3Title,
       description: isAr
-        ? (content?.whoWeArePillar3DescAr || 'توزيع موثوق، وخدمات لوجستية لسلسلة التبريد، وتوصيل يومي في جميع أنحاء قطر.')
-        : (content?.whoWeArePillar3Desc || 'Trusted distribution, cold-chain logistics and daily delivery across Qatar.'),
+        ? content.whoWeArePillar3DescAr
+        : content.whoWeArePillar3Desc,
       isDark: false,
     },
   ];

@@ -9,17 +9,17 @@ import type { HomePageContent } from '@/sanity/lib/data';
 
 interface PartnersProps {
   partners?: PartnerItem[];
-  content?: HomePageContent;
+  content: HomePageContent;
 }
 
-export function Partners({ partners, content }: PartnersProps = {}) {
+export function Partners({ partners, content }: PartnersProps) {
   const { locale } = useLocale();
   const isAr = locale === 'ar';
   const activeLogos = partners && partners.length > 0 ? partners : partnerLogos;
   const defaultHeading = isAr ? 'شريك موثوق لكبرى المتاجر والشركات في قطر' : 'TRUSTED BY QATAR’S LEADING PARTNERS';
   const heading = isAr
-    ? content?.partnersHeadingAr || defaultHeading
-    : content?.partnersHeading || defaultHeading;
+    ? content.partnersHeadingAr || defaultHeading
+    : content.partnersHeading || defaultHeading;
 
   return (
     <Logos3

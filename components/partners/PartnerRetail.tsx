@@ -31,11 +31,11 @@ function logoBoxClass(partner: { id?: string; name?: string }): string {
 
 interface PartnerRetailProps {
   partners?: PartnerItem[];
-  content?: PartnersPageContent;
+  content: PartnersPageContent;
 }
 
-export function PartnerRetail({ partners, content }: PartnerRetailProps = {}): React.ReactNode {
-  const activePartners = (content?.retailPartners && content.retailPartners.length > 0)
+export function PartnerRetail({ partners, content }: PartnerRetailProps): React.ReactNode {
+  const activePartners = (content.retailPartners && content.retailPartners.length > 0)
     ? content.retailPartners
     : (partners && partners.length > 0
       ? partners.filter((p) => p.id !== 'mahaseel')
@@ -46,11 +46,11 @@ export function PartnerRetail({ partners, content }: PartnerRetailProps = {}): R
   const isAr = locale === 'ar';
 
   const eyebrow = isAr
-    ? (content?.retailEyebrowAr || 'شركاؤنا في التجزئة')
-    : (content?.retailEyebrow || 'OUR RETAIL PARTNERS');
+    ? content.retailEyebrowAr
+    : content.retailEyebrow;
   const renderHeadline = () => {
     if (!isAr) {
-      const text = content?.retailTitle || "Trusted Daily Supplier to Qatar's Leading Retail Groups";
+      const text = content.retailTitle;
       if (text.includes("Qatar's Leading Retail Groups") || text.includes("Qatar’s Leading Retail Groups")) {
         return (
           <>
@@ -61,7 +61,7 @@ export function PartnerRetail({ partners, content }: PartnerRetailProps = {}): R
       }
       return text;
     } else {
-      const text = content?.retailTitleAr || 'المورد اليومي الموثوق به لمجموعات التجزئة الرائدة في قطر';
+      const text = content.retailTitleAr;
       if (text.includes('لمجموعات التجزئة الرائدة في قطر')) {
         return (
           <>

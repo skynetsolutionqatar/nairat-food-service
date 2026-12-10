@@ -10,21 +10,21 @@ import type { CompanyPageContent } from '@/sanity/lib/data';
 import { companyCertificates, companyImageAlts } from '@/data/pageImageAlts';
 
 interface CompanyQualityProps {
-  content?: CompanyPageContent;
+  content: CompanyPageContent;
 }
 
-export function CompanyQuality({ content }: CompanyQualityProps = {}) {
+export function CompanyQuality({ content }: CompanyQualityProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const { locale } = useLocale();
   const isAr = locale === 'ar';
 
   const eyebrow = isAr
-    ? (content?.qualityEyebrowAr || 'الجودة وسلامة الغذاء')
-    : (content?.qualityEyebrow || 'Quality & Food Safety');
+    ? content.qualityEyebrowAr
+    : content.qualityEyebrow;
 
   const title = isAr
-    ? (content?.qualityTitleAr || 'جودة يمكنك الوثوق بها: بروتوكولات صارمة من المصدر إلى الوصول')
-    : (content?.qualityTitle || 'Quality You Can Trust: Rigorous Protocols from Source to Arrival');
+    ? content.qualityTitleAr
+    : content.qualityTitle;
 
   const defaultParagraphs = isAr
     ? [
@@ -36,24 +36,24 @@ export function CompanyQuality({ content }: CompanyQualityProps = {}) {
       'Our fresh fruit and vegetables are then handled through controlled cold-chain processes designed to maintain freshness and quality until delivery.',
     ];
 
-  const narrativeText = isAr ? content?.qualityNarrativeAr : content?.qualityNarrative;
+  const narrativeText = isAr ? content.qualityNarrativeAr : content.qualityNarrative;
   const paragraphs = narrativeText?.includes('\n')
     ? narrativeText.split(/\n\s*\n|\n/).filter(Boolean)
     : narrativeText
       ? [narrativeText]
       : defaultParagraphs;
 
-  const imageUrl = content?.qualityImageUrl || '/whychooseus/temperature-controlled.jpg';
+  const imageUrl = content.qualityImageUrl;
 
   const badgeText = isAr
-    ? (content?.qualityBadgeTextAr || 'معتمد بشهادة HACCP و ISO')
-    : (content?.qualityBadgeText || 'HACCP & ISO Certified');
+    ? content.qualityBadgeTextAr
+    : content.qualityBadgeText;
 
   const badgeSubtext = isAr
-    ? (content?.qualityBadgeSubtextAr || 'معتمد في قطر')
-    : (content?.qualityBadgeSubtext || 'Qatar Verified');
+    ? content.qualityBadgeSubtextAr
+    : content.qualityBadgeSubtext;
 
-  const certificates = content?.qualityCertificates ?? companyCertificates;
+  const certificates = content.qualityCertificates ?? companyCertificates;
 
   useGSAP(() => {
     const section = sectionRef.current;
@@ -91,7 +91,7 @@ export function CompanyQuality({ content }: CompanyQualityProps = {}) {
               <div className="relative rounded-2xl overflow-hidden shadow-md aspect-[4/3] bg-neutral-100 border border-neutral-200/80">
                 <Image
                   src={imageUrl}
-                  alt={(content?.qualityImageAlt ?? companyImageAlts.quality)[locale]}
+                  alt={(content.qualityImageAlt ?? companyImageAlts.quality)[locale]}
                   fill
                   className="object-cover"
                   sizes="(max-width: 1024px) 100vw, 450px"

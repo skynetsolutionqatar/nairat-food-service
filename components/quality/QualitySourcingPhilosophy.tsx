@@ -17,21 +17,21 @@ const METRIC_ICONS: Record<string, React.ComponentType<{ className?: string }>> 
 };
 
 interface QualitySourcingPhilosophyProps {
-  content?: QualityPageContent;
+  content: QualityPageContent;
 }
 
-export function QualitySourcingPhilosophy({ content }: QualitySourcingPhilosophyProps = {}): React.ReactNode {
+export function QualitySourcingPhilosophy({ content }: QualitySourcingPhilosophyProps): React.ReactNode {
   const sectionRef = useRef<HTMLElement>(null);
   const { locale } = useLocale();
   const isAr = locale === 'ar';
 
   const eyebrow = isAr
-    ? (content?.philosophyEyebrowAr || 'فلسفة التوريد لدينا')
-    : (content?.philosophyEyebrow || 'OUR SOURCING PHILOSOPHY');
+    ? content.philosophyEyebrowAr
+    : content.philosophyEyebrow;
 
   const renderHeadline = () => {
     if (!isAr) {
-      const text = content?.philosophyTitle || 'Fresh Fruit and Vegetables, Sourced Responsibly.';
+      const text = content.philosophyTitle;
       if (text.includes('Sourced Responsibly.')) {
         return (
           <>
@@ -42,7 +42,7 @@ export function QualitySourcingPhilosophy({ content }: QualitySourcingPhilosophy
       }
       return text;
     } else {
-      const text = content?.philosophyTitleAr || 'منتجات طازجة، تم توريدها بمسؤولية.';
+      const text = content.philosophyTitleAr;
       if (text.includes('تم توريدها بمسؤولية.')) {
         return (
           <>
@@ -55,38 +55,38 @@ export function QualitySourcingPhilosophy({ content }: QualitySourcingPhilosophy
     }
   };
   const narrative = isAr
-    ? (content?.philosophyNarrativeAr || 'نحن نعمل مع مزارعين وموردين موثوقين في جميع أنحاء العالم، ونجمع بين الشراكات العالمية القوية والخبرة المحلية لجلب أفضل المنتجات الطازجة إلى قطر.')
-    : (content?.philosophyNarrative || 'We work with trusted growers and suppliers across the world, combining strong global partnerships with local expertise to bring the best fresh fruit and vegetables to Qatar.');
+    ? content.philosophyNarrativeAr
+    : content.philosophyNarrative;
 
-  const metrics = content?.sourcingMetrics ?? [];
+  const metrics = content.sourcingMetrics ?? [];
 
   const pillars = [
     {
       icon: <Globe className="w-5 h-5 text-[#168849]" aria-hidden="true" />,
       title: isAr
-        ? (content?.philosophyPillar1TitleAr || 'شبكة عالمية')
-        : (content?.philosophyPillar1Title || 'Global Network'),
+        ? content.philosophyPillar1TitleAr
+        : content.philosophyPillar1Title,
       description: isAr
-        ? (content?.philosophyPillar1DescAr || 'شركاء موثوقون في أكثر من 60 دولة')
-        : (content?.philosophyPillar1Desc || 'Trusted partners across 60+ countries'),
+        ? content.philosophyPillar1DescAr
+        : content.philosophyPillar1Desc,
     },
     {
       icon: <ShieldCheck className="w-5 h-5 text-[#168849]" aria-hidden="true" />,
       title: isAr
-        ? (content?.philosophyPillar2TitleAr || 'الجودة أولاً')
-        : (content?.philosophyPillar2Title || 'Quality First'),
+        ? content.philosophyPillar2TitleAr
+        : content.philosophyPillar2Title,
       description: isAr
-        ? (content?.philosophyPillar2DescAr || 'فحص صارم في كل مرحلة')
-        : (content?.philosophyPillar2Desc || 'Strict inspection at every stage'),
+        ? content.philosophyPillar2DescAr
+        : content.philosophyPillar2Desc,
     },
     {
       icon: <Sprout className="w-5 h-5 text-[#168849]" aria-hidden="true" />,
       title: isAr
-        ? (content?.philosophyPillar3TitleAr || 'توريد مستدام')
-        : (content?.philosophyPillar3Title || 'Sustainable Sourcing'),
+        ? content.philosophyPillar3TitleAr
+        : content.philosophyPillar3Title,
       description: isAr
-        ? (content?.philosophyPillar3DescAr || 'دعم ممارسات الزراعة المسؤولة')
-        : (content?.philosophyPillar3Desc || 'Supporting responsible farming practices'),
+        ? content.philosophyPillar3DescAr
+        : content.philosophyPillar3Desc,
     },
   ];
 
@@ -164,7 +164,7 @@ export function QualitySourcingPhilosophy({ content }: QualitySourcingPhilosophy
               <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 sm:gap-6 items-center">
                 <div className="sm:col-span-6 relative aspect-[4/3] rounded-2xl overflow-hidden bg-neutral-100 border border-neutral-200/80 shadow-xs">
                   <Image
-                    src={content?.sourcingCardImageUrl || '/quality/cargo-ship.jpg'}
+                    src={content.sourcingCardImageUrl}
                     alt={isAr ? 'شحنات استيراد بحري للمحاصيل الزراعية' : 'International Sourcing Cargo Container Ship'}
                     fill
                     className="object-cover"
@@ -175,13 +175,13 @@ export function QualitySourcingPhilosophy({ content }: QualitySourcingPhilosophy
                 <div className="sm:col-span-6 space-y-3 text-start">
                   <h3 className="font-display font-bold text-lg sm:text-xl text-[#111814] leading-snug">
                     {isAr
-                      ? (content?.sourcingCardTitleAr || 'التوريد من جميع أنحاء العالم')
-                      : (content?.sourcingCardTitle || 'Sourcing from Around the World')}
+                      ? content.sourcingCardTitleAr
+                      : content.sourcingCardTitle}
                   </h3>
                   <p className="font-sans text-xs sm:text-[13px] text-[#6B7280] leading-[1.6]">
                     {isAr
-                      ? (content?.sourcingCardDescAr || 'نحن نورد منتجات طازجة من مناطق الزراعة الرائدة عبر الشرق الأوسط وإفريقيا وآسيا وأوروبا، مما يضمن إمداداً متسقاً وتوافراً على مدار العام.')
-                      : (content?.sourcingCardDesc || 'We source fresh fruit and vegetables from leading growing regions across the Middle East, Africa, Asia and Europe, ensuring consistent supply and year-round availability.')}
+                      ? content.sourcingCardDescAr
+                      : content.sourcingCardDesc}
                   </p>
                   <div className="pt-1">
                     <CtaButton

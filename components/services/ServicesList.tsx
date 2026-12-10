@@ -23,10 +23,10 @@ interface ServiceItem {
 
 interface ServicesListProps {
   services?: ServiceData[];
-  content?: ServicesPageContent;
+  content: ServicesPageContent;
 }
 
-export function ServicesList({ services }: ServicesListProps = {}): React.ReactNode {
+export function ServicesList({ services }: ServicesListProps): React.ReactNode {
   const sectionRef = useRef<HTMLElement>(null);
   const { locale, dict } = useLocale();
   const prefix = locale === 'ar' ? '/ar' : '';

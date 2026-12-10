@@ -9,21 +9,21 @@ import { useLocale } from '@/context/LocaleContext';
 import type { CompanyPageContent } from '@/sanity/lib/data';
 
 interface CompanyCeoMessageProps {
-  content?: CompanyPageContent;
+  content: CompanyPageContent;
 }
 
-export function CompanyCeoMessage({ content }: CompanyCeoMessageProps = {}) {
+export function CompanyCeoMessage({ content }: CompanyCeoMessageProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const { locale } = useLocale();
   const isAr = locale === 'ar';
 
   const eyebrow = isAr
-    ? (content?.ceoEyebrowAr || 'رسالة القيادة')
-    : (content?.ceoEyebrow || 'LEADERSHIP MESSAGE');
+    ? content.ceoEyebrowAr
+    : content.ceoEyebrow;
 
   const renderHeading = () => {
     if (!isAr) {
-      const text = content?.ceoHeading || 'Committed to Freshness. Driven by Qatar’s Vision.';
+      const text = content.ceoHeading;
       if (text.includes('Driven by Qatar’s Vision.')) {
         const parts = text.split('Driven by Qatar’s Vision.');
         return (
@@ -36,7 +36,7 @@ export function CompanyCeoMessage({ content }: CompanyCeoMessageProps = {}) {
       }
       return text;
     } else {
-      const text = content?.ceoHeadingAr || 'ملتزمون بالنضارة. مدفوعون برؤية قطر.';
+      const text = content.ceoHeadingAr;
       if (text.includes('مدفوعون برؤية قطر.')) {
         const parts = text.split('مدفوعون برؤية قطر.');
         return (
@@ -52,18 +52,16 @@ export function CompanyCeoMessage({ content }: CompanyCeoMessageProps = {}) {
   };
 
   const ceoName = isAr
-    ? (content?.ceoNameAr || 'حيدر علي غلام حسين حيدري')
-    : (content?.ceoName || 'Haidar Ali Ghulamhussain Haidari');
+    ? content.ceoNameAr
+    : content.ceoName;
 
   const ceoTitle = isAr
-    ? (content?.ceoTitleAr || 'الرئيس التنفيذي، نيرات للأغذية')
-    : (content?.ceoTitle || 'Chief Executive Officer, Nairat Food');
+    ? content.ceoTitleAr
+    : content.ceoTitle;
 
   const quote = isAr
-    ? (content?.ceoQuoteAr ||
-        'رسالتنا تتجاوز مجرد توريد المنتجات، بل تتمحور حول تعزيز منظومة الأمن الغذائي في قطر بموثوقية لا تهاون فيها وتميز مستمد من أصالة المزارع.')
-    : (content?.ceoQuote ||
-        'Our mission goes beyond delivering fresh fruit and vegetables; it is about strengthening Qatar’s food ecosystem with uncompromising reliability and farm-fresh excellence.');
+    ? content.ceoQuoteAr
+    : content.ceoQuote;
 
   const defaultParagraphs = isAr
     ? [
@@ -77,14 +75,14 @@ export function CompanyCeoMessage({ content }: CompanyCeoMessageProps = {}) {
         'As Qatar continues to grow, we remain proud to play our role in supporting national food security and elevating the standard of fresh fruit and vegetables across the country.',
       ];
 
-  const narrativeText = isAr ? content?.ceoMessageAr : content?.ceoMessage;
+  const narrativeText = isAr ? content.ceoMessageAr : content.ceoMessage;
   const paragraphs = narrativeText?.includes('\n')
     ? narrativeText.split(/\n\s*\n|\n/).filter(Boolean)
     : narrativeText
     ? [narrativeText]
     : defaultParagraphs;
 
-  const imageUrl = content?.ceoImageUrl || '/team/ceo.jpg';
+  const imageUrl = content.ceoImageUrl;
 
   useGSAP(() => {
     const section = sectionRef.current;
@@ -183,7 +181,7 @@ export function CompanyCeoMessage({ content }: CompanyCeoMessageProps = {}) {
               </div>
               <div className="h-8 w-px bg-neutral-200" aria-hidden="true" />
               <div className="font-display font-semibold text-xs tracking-wider text-[#168849] uppercase">
-                {isAr ? (content?.ceoCompanyLabelAr || 'نيرات للأغذية') : (content?.ceoCompanyLabel || 'Nairat Food')}
+                {isAr ? content.ceoCompanyLabelAr : content.ceoCompanyLabel}
               </div>
             </div>
           </div>

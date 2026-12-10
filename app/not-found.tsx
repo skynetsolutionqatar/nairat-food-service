@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { Cta } from '@/components/modules/Cta';
+import { getHomePageContent } from '@/sanity/lib/data';
 
 export const metadata: Metadata = {
   title: 'Page Not Found — Nairat Food Services Qatar',
@@ -10,7 +11,8 @@ export const metadata: Metadata = {
     'The requested page could not be found. Return to Nairat Food Services home or explore our fresh fruit and vegetable lines.',
 };
 
-export default function NotFound(): React.ReactNode {
+export default async function NotFound(): Promise<React.ReactNode> {
+  const homeContent = await getHomePageContent();
   return (
     <div className="flex flex-col min-h-screen bg-white">
       {/* 404 Hero Section matching reference */}
@@ -63,7 +65,7 @@ export default function NotFound(): React.ReactNode {
       </section>
 
       {/* Global CTA Banner directly below */}
-      <Cta />
+      <Cta content={homeContent} />
     </div>
   );
 }

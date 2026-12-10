@@ -9,34 +9,34 @@ import type { HomePageContent } from '@/sanity/lib/data';
 import { ctaImageAlts } from '@/data/pageImageAlts';
 
 interface CtaProps {
-  content?: HomePageContent;
+  content: HomePageContent;
 }
 
-export function Cta({ content }: CtaProps = {}) {
+export function Cta({ content }: CtaProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const { locale, dict } = useLocale();
   const prefix = locale === 'ar' ? '/ar' : '';
   const isAr = locale === 'ar';
 
   const line1 = isAr
-    ? content?.ctaLine1Ar || 'فواكه وخضروات طازجة من'
-    : content?.ctaLine1 || 'Fresh Fruit and Vegetables from';
+    ? content.ctaLine1Ar
+    : content.ctaLine1;
 
   const line2 = isAr
-    ? content?.ctaLine2Ar || 'جميع أنحاء العالم'
-    : content?.ctaLine2 || 'Around the World';
+    ? content.ctaLine2Ar
+    : content.ctaLine2;
 
   const subtext1 = isAr
-    ? content?.ctaSubtext1Ar || 'تم التوريد من جميع أنحاء العالم.'
-    : content?.ctaSubtext1 || 'Sourced Around the World.';
+    ? content.ctaSubtext1Ar
+    : content.ctaSubtext1;
 
   const subtext2 = isAr
-    ? content?.ctaSubtext2Ar || 'تُسلَّم عبر أرجاء قطر.'
-    : content?.ctaSubtext2 || 'Delivered Across Qatar.';
+    ? content.ctaSubtext2Ar
+    : content.ctaSubtext2;
 
   const buttonText = isAr
-    ? content?.ctaButtonTextAr || dict.common.contactUs
-    : content?.ctaButtonText || dict.common.contactUs;
+    ? content.ctaButtonTextAr || dict.common.contactUs
+    : content.ctaButtonText || dict.common.contactUs;
 
   useGSAP(() => {
     const container = containerRef.current;
@@ -69,8 +69,8 @@ export function Cta({ content }: CtaProps = {}) {
       {/* Full-Bleed Background Image */}
       <div className="absolute inset-0 w-full h-full pointer-events-none">
         <Image
-          src={content?.ctaBackgroundImageUrl || '/cta/ctaft-bac.webp'}
-          alt={(content?.ctaBackgroundImageAlt ?? ctaImageAlts.background)[locale]}
+          src={content.ctaBackgroundImageUrl}
+          alt={(content.ctaBackgroundImageAlt ?? ctaImageAlts.background)[locale]}
           fill
           className="object-cover object-center"
           sizes="100vw"
@@ -96,8 +96,8 @@ export function Cta({ content }: CtaProps = {}) {
           <div className="cta-header-item flex items-center gap-2.5 sm:gap-3">
             <div className="relative shrink-0">
               <Image
-                src={content?.ctaFlagsImageUrl || '/cta/ctacontry.webp'}
-                alt={(content?.ctaFlagsImageAlt ?? ctaImageAlts.flags)[locale]}
+                src={content.ctaFlagsImageUrl}
+                alt={(content.ctaFlagsImageAlt ?? ctaImageAlts.flags)[locale]}
                 width={155}
                 height={44}
                 className="h-6 min-[380px]:h-7 sm:h-8 md:h-9 w-auto object-contain"

@@ -5,7 +5,7 @@ import { PartnerRetail } from '@/components/partners/PartnerRetail';
 import { PartnerLocalGrid } from '@/components/partners/PartnerLocalGrid';
 import { PartnerCountryGrid } from '@/components/partners/PartnerCountryGrid';
 import { Cta } from '@/components/modules/Cta';
-import { getPartners, getPartnersPageContent } from '@/sanity/lib/data';
+import { getPartners, getPartnersPageContent, getHomePageContent } from '@/sanity/lib/data';
 
 export const revalidate = 60;
 
@@ -25,6 +25,7 @@ export const metadata: Metadata = {
 };
 
 export default async function ArabicPartnersPage(): Promise<React.ReactNode> {
+  const homeContent = await getHomePageContent();
   const [partners, partnersContent] = await Promise.all([
     getPartners(),
     getPartnersPageContent(),
@@ -51,7 +52,7 @@ export default async function ArabicPartnersPage(): Promise<React.ReactNode> {
       <PartnerCountryGrid content={partnersContent} />
 
       {/* 5. Global Contact & Enquiry Module */}
-      <Cta />
+      <Cta content={homeContent} />
     </div>
   );
 }

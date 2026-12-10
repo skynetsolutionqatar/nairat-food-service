@@ -11,17 +11,17 @@ import type { CompanyPageContent } from '@/sanity/lib/data';
 import { companyImageAlts } from '@/data/pageImageAlts';
 
 interface CompanyDeliveringProps {
-  content?: CompanyPageContent;
+  content: CompanyPageContent;
 }
 
-export function CompanyDelivering({ content }: CompanyDeliveringProps = {}) {
+export function CompanyDelivering({ content }: CompanyDeliveringProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const { locale } = useLocale();
   const isAr = locale === 'ar';
 
   const eyebrow = isAr
-    ? (content?.deliveringEyebrowAr || 'توصيل النضارة')
-    : (content?.deliveringEyebrow || 'Delivering Freshness');
+    ? content.deliveringEyebrowAr
+    : content.deliveringEyebrow;
 
   const defaultParagraphs = isAr
     ? [
@@ -35,7 +35,7 @@ export function CompanyDelivering({ content }: CompanyDeliveringProps = {}) {
       'From farms across the Middle East, Africa, Asia and Europe, our fresh fruit and vegetables travel through an integrated supply chain designed to preserve freshness from source to customer.',
     ];
 
-  const narrativeText = isAr ? content?.deliveringNarrativeAr : content?.deliveringNarrative;
+  const narrativeText = isAr ? content.deliveringNarrativeAr : content.deliveringNarrative;
   const paragraphs = narrativeText?.includes('\n')
     ? narrativeText.split(/\n\s*\n|\n/).filter(Boolean)
     : narrativeText
@@ -43,23 +43,23 @@ export function CompanyDelivering({ content }: CompanyDeliveringProps = {}) {
       : defaultParagraphs;
 
   const commitmentTitle = isAr
-    ? (content?.deliveringCommitmentTitleAr || 'التزامنا الأساسي')
-    : (content?.deliveringCommitmentTitle || 'Our Core Commitment');
+    ? content.deliveringCommitmentTitleAr
+    : content.deliveringCommitmentTitle;
   const commitmentBody = isAr
-    ? (content?.deliveringCommitmentBodyAr || 'تقديم منتجات طازجة عالية الجودة بأمان، وكفاءة، وبشكل متسق. تم التوريد بعناية. تم التعامل بدقة. تم التسليم بكل ثقة.')
-    : (content?.deliveringCommitmentBody || 'To deliver high-quality fresh fruit and vegetables safely, efficiently and consistently. Sourced with care. Handled with precision. Delivered with confidence.');
+    ? content.deliveringCommitmentBodyAr
+    : content.deliveringCommitmentBody;
 
-  const deliveringImageUrl = content?.deliveringImageUrl || '/whychooseus/delivering.jpg';
+  const deliveringImageUrl = content.deliveringImageUrl;
   const badgeEst = isAr
-    ? (content?.deliveringBadgeEstAr || 'تأسست 2020')
-    : (content?.deliveringBadgeEst || 'Est. 2020');
+    ? content.deliveringBadgeEstAr
+    : content.deliveringBadgeEst;
   const badgeLocation = isAr
-    ? (content?.deliveringBadgeLocationAr || 'شارع 37، المنطقة الصناعية')
-    : (content?.deliveringBadgeLocation || 'Street 37, Industrial Area');
+    ? content.deliveringBadgeLocationAr
+    : content.deliveringBadgeLocation;
 
   const renderTitle = () => {
     if (!isAr) {
-      const text = content?.deliveringTitle;
+      const text = content.deliveringTitle;
       const highlight = text?.match(/for Qatar, every day\./i)?.[0];
       if (text && highlight) {
         const parts = text.split(highlight);
@@ -79,7 +79,7 @@ export function CompanyDelivering({ content }: CompanyDeliveringProps = {}) {
         </>
       );
     } else {
-      const text = content?.deliveringTitleAr;
+      const text = content.deliveringTitleAr;
       if (text && text.includes('لقطر، كل يوم.')) {
         const parts = text.split('لقطر، كل يوم.');
         return (
@@ -143,7 +143,7 @@ export function CompanyDelivering({ content }: CompanyDeliveringProps = {}) {
             <div className="relative rounded-3xl overflow-hidden shadow-xl border border-neutral-200/80 aspect-[4/3] sm:aspect-[4/4] lg:aspect-[4/4.5]">
               <Image
                 src={deliveringImageUrl}
-                alt={(content?.deliveringImageAlt ?? companyImageAlts.delivering)[locale]}
+                alt={(content.deliveringImageAlt ?? companyImageAlts.delivering)[locale]}
                 fill
                 loading="eager"
                 className="object-cover transition-transform duration-700 hover:scale-105"

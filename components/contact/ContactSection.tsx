@@ -12,7 +12,7 @@ import type { ContactPageContent } from '@/sanity/lib/data';
 
 interface ContactSectionProps {
   company?: CompanyProfile;
-  content?: ContactPageContent;
+  content: ContactPageContent;
 }
 
 const CAREERS_MESSAGE = 'I am interested in career opportunities at Nairat Food Services.';
@@ -25,49 +25,49 @@ function readMessagePrefill(): string {
   return subject?.toLowerCase() === 'careers' ? CAREERS_MESSAGE : '';
 }
 
-export function ContactSection({ company, content }: ContactSectionProps = {}): React.ReactNode {
+export function ContactSection({ company, content }: ContactSectionProps): React.ReactNode {
   const sectionRef = useRef<HTMLElement>(null);
   const { locale, dict } = useLocale();
   const isAr = locale === 'ar';
   const profile = company || defaultCompany;
 
   const eyebrow = isAr
-    ? (content?.inquiryEyebrowAr || 'تواصل معنا')
-    : (content?.inquiryEyebrow || 'CONTACT US');
+    ? content.inquiryEyebrowAr
+    : content.inquiryEyebrow;
   const headline = isAr
-    ? (content?.inquiryTitleAr || 'تواصل معنا')
-    : (content?.inquiryTitle || 'Get in Touch with Us');
-  const subtitle = isAr ? content?.inquirySubtitleAr : content?.inquirySubtitle;
+    ? content.inquiryTitleAr
+    : content.inquiryTitle;
+  const subtitle = isAr ? content.inquirySubtitleAr : content.inquirySubtitle;
   const addressLabel = isAr
-    ? (content?.addressLabelAr || 'العنوان:')
-    : (content?.addressLabel || 'Address:');
+    ? content.addressLabelAr
+    : content.addressLabel;
   const addressText = isAr
-    ? (content?.addressTextAr || profile.contact?.address || 'المنطقة الصناعية، شارع 37، الدوحة، قطر.')
-    : (content?.addressText || profile.contact?.address || 'Industrial Area, Street 37, Doha, Qatar.');
+    ? (content.addressTextAr || profile.contact?.address || 'المنطقة الصناعية، شارع 37، الدوحة، قطر.')
+    : (content.addressText || profile.contact?.address || 'Industrial Area, Street 37, Doha, Qatar.');
   const crNumber = isAr
-    ? (content?.crNumberAr || 'السجل التجاري رقم 144352')
-    : (content?.crNumber || 'CR No. 144352');
+    ? content.crNumberAr
+    : content.crNumber;
 
   const emailLabel = isAr
-    ? (content?.emailLabelAr || 'البريد الإلكتروني:')
-    : (content?.emailLabel || 'Mail ID:');
-  const emailAddress = content?.emailAddress || profile.contact?.email || 'info@nairat.net';
+    ? content.emailLabelAr
+    : content.emailLabel;
+  const emailAddress = content.emailAddress || profile.contact?.email || 'info@nairat.net';
 
   const callLabel = isAr
-    ? (content?.callLabelAr || 'اتصل:')
-    : (content?.callLabel || 'Call:');
-  const phoneTel = content?.phoneTel || '+974 4429 0400 / 4429 0300';
-  const phoneMobile = content?.phoneMobile || '+974 3104 3814';
-  const phoneWhatsApp = content?.phoneWhatsApp || '+974 5032 9385';
+    ? content.callLabelAr
+    : content.callLabel;
+  const phoneTel = content.phoneTel;
+  const phoneMobile = content.phoneMobile;
+  const phoneWhatsApp = content.phoneWhatsApp;
   const cleanWhatsApp = phoneWhatsApp.replace(/[^0-9]/g, '');
   const cleanMobile = phoneMobile.replace(/[^0-9+]/g, '');
 
   const formSubmitText = isAr
-    ? (content?.formSubmitTextAr || 'إرسال')
-    : (content?.formSubmitText || 'Submit');
+    ? content.formSubmitTextAr
+    : content.formSubmitText;
   const formSuccessMessage = isAr
-    ? (content?.formSuccessMessageAr || 'شكراً لك! تم استلام استفسارك. سيتصل بك فريقنا قريباً.')
-    : (content?.formSuccessMessage || 'Thank you! Your enquiry has been received. Our team will contact you promptly.');
+    ? content.formSuccessMessageAr
+    : content.formSuccessMessage;
 
   // message is null until the visitor edits it, so the URL prefill shows until then.
   const [formData, setFormData] = useState<{

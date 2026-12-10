@@ -42,17 +42,17 @@ const pillBase =
   'sourcing-country-pill px-4 py-2.5 rounded-full font-sans text-[13px] leading-none tracking-[0.06em] rtl:tracking-normal';
 
 interface SourcingMapProps {
-  content?: HomePageContent;
+  content: HomePageContent;
 }
 
-export function SourcingMap({ content }: SourcingMapProps = {}): React.ReactNode {
+export function SourcingMap({ content }: SourcingMapProps): React.ReactNode {
   const containerRef = useRef<HTMLElement>(null);
   const { locale } = useLocale();
   const isAr = locale === 'ar';
   const text = copy[locale];
 
-  const eyebrow = (isAr ? content?.sourcingMapEyebrowAr : content?.sourcingMapEyebrow) || text.eyebrow;
-  const title = (isAr ? content?.sourcingMapTitleAr : content?.sourcingMapTitle) || text.title;
+  const eyebrow = (isAr ? content.sourcingMapEyebrowAr : content.sourcingMapEyebrow) || text.eyebrow;
+  const title = (isAr ? content.sourcingMapTitleAr : content.sourcingMapTitle) || text.title;
 
   useSectionReveal(containerRef, ['.sourcing-header-item', '.sourcing-country-pill', '.sourcing-map-item']);
 

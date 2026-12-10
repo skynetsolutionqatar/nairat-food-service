@@ -8,10 +8,10 @@ import type { CompanyPageContent } from '@/sanity/lib/data';
 import { HighlightedTitle } from './HighlightedTitle';
 
 interface CompanyVisionMissionProps {
-  content?: CompanyPageContent;
+  content: CompanyPageContent;
 }
 
-export function CompanyVisionMission({ content }: CompanyVisionMissionProps = {}) {
+export function CompanyVisionMission({ content }: CompanyVisionMissionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const { locale } = useLocale();
   const isAr = locale === 'ar';
@@ -25,8 +25,8 @@ export function CompanyVisionMission({ content }: CompanyVisionMissionProps = {}
       ];
 
   const narrativeText = isAr
-    ? content?.visionMissionNarrativeAr
-    : content?.visionMissionNarrative;
+    ? content.visionMissionNarrativeAr
+    : content.visionMissionNarrative;
   const narrativeParagraphs = narrativeText?.includes('\n')
     ? narrativeText.split(/\n\s*\n|\n/).filter(Boolean)
     : narrativeText
@@ -34,28 +34,28 @@ export function CompanyVisionMission({ content }: CompanyVisionMissionProps = {}
     : defaultNarrativeParagraphs;
 
   const title = isAr
-    ? (content?.visionMissionTitleAr || 'مسيرتنا: تنمية مستقبل أكثر نضارة لقطر.')
-    : (content?.visionMissionTitle || 'Our Journey: Growing a Fresher Future for Qatar.');
+    ? content.visionMissionTitleAr
+    : content.visionMissionTitle;
   // "Our Journey: Growing…" → small eyebrow + display heading; falls back to the whole title
   const colonAt = title.indexOf(':');
   const eyebrow = colonAt > 0 ? title.slice(0, colonAt).trim() : '';
   const headline = colonAt > 0 ? title.slice(colonAt + 1).trim() : title;
   const titlePhrase = isAr ? 'تنمية مستقبل أكثر نضارة' : 'Growing a Fresher Future';
-  const visionBadge = isAr ? (content?.visionBadgeAr || 'رؤيتنا') : (content?.visionBadge || 'Our Vision');
-  const missionBadge = isAr ? (content?.missionBadgeAr || 'رسالتنا') : (content?.missionBadge || 'Our Mission');
+  const visionBadge = isAr ? content.visionBadgeAr : content.visionBadge;
+  const missionBadge = isAr ? content.missionBadgeAr : content.missionBadge;
 
   const visionTitle = isAr
-    ? (content?.visionTitleAr || 'تنمية مستقبل أكثر نضارة لقطر.')
-    : (content?.visionTitle || 'Growing a Fresher Future for Qatar.');
+    ? content.visionTitleAr
+    : content.visionTitle;
   const visionBody = isAr
-    ? (content?.visionBodyAr || 'أن نكون المزود الرائد للفواكه والخضروات الطازجة في قطر، ونقدم جودة استثنائية، وخدمة موثوقة، وتوافراً على مدار العام مع خلق قيمة دائمة لعملائنا، وموردينا، ومجتمعاتنا.')
-    : (content?.visionBody || "To be Qatar's premier provider of fresh fruit and vegetables, offering exceptional quality, dependable service and year-round availability while creating lasting value for our customers, suppliers and communities.");
+    ? content.visionBodyAr
+    : content.visionBody;
   const missionTitle = isAr
-    ? (content?.missionTitleAr || 'الجودة، والسلامة وقيمة أصحاب المصلحة')
-    : (content?.missionTitle || 'Quality, Safety & Stakeholder Value');
+    ? content.missionTitleAr
+    : content.missionTitle;
   const missionBody = isAr
-    ? (content?.missionBodyAr || 'نحن ملتزمون بتوريد منتجات طازجة عالية الجودة وبأسعار معقولة مع الحفاظ على ثقافة قوية لسلامة الغذاء عبر كل جانب من جوانب عملياتنا. نحن نستثمر باستمرار في موظفينا، وعملياتنا، وبنيتنا التحتية لبناء علاقات طويلة الأمد.')
-    : (content?.missionBody || 'We are committed to supplying high-quality and affordable fresh fruit and vegetables while maintaining a strong food-safety culture across every aspect of our operations. We continuously invest in our people, processes and infrastructure to build long-term relationships.');
+    ? content.missionBodyAr
+    : content.missionBody;
 
   useGSAP(() => {
     const section = sectionRef.current;

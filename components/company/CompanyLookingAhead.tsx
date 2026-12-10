@@ -9,21 +9,21 @@ import type { CompanyPageContent } from '@/sanity/lib/data';
 import { companyImageAlts } from '@/data/pageImageAlts';
 
 interface CompanyLookingAheadProps {
-  content?: CompanyPageContent;
+  content: CompanyPageContent;
 }
 
-export function CompanyLookingAhead({ content }: CompanyLookingAheadProps = {}) {
+export function CompanyLookingAhead({ content }: CompanyLookingAheadProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const { locale } = useLocale();
   const isAr = locale === 'ar';
 
   const eyebrow = isAr
-    ? (content?.lookingAheadEyebrowAr || 'التطلع إلى الأمام')
-    : (content?.lookingAheadEyebrow || 'Looking Ahead');
+    ? content.lookingAheadEyebrowAr
+    : content.lookingAheadEyebrow;
 
   const headline = isAr
-    ? (content?.lookingAheadHeadlineAr || 'بناء مستقبل إمداد المنتجات الطازجة')
-    : (content?.lookingAheadHeadline || 'Building the Future of Fresh Fruit and Vegetable Supply');
+    ? content.lookingAheadHeadlineAr
+    : content.lookingAheadHeadline;
 
   const defaultParagraphs = isAr
     ? [
@@ -35,7 +35,7 @@ export function CompanyLookingAhead({ content }: CompanyLookingAheadProps = {}) 
       'Our focus remains on building stronger partnerships, expanding access to quality fresh fruit and vegetables and delivering a dependable supply throughout the year.',
     ];
 
-  const narrativeText = isAr ? content?.lookingAheadNarrativeAr : content?.lookingAheadNarrative;
+  const narrativeText = isAr ? content.lookingAheadNarrativeAr : content.lookingAheadNarrative;
   const paragraphs = narrativeText?.includes('\n')
     ? narrativeText.split(/\n\s*\n|\n/).filter(Boolean)
     : narrativeText
@@ -43,22 +43,22 @@ export function CompanyLookingAhead({ content }: CompanyLookingAheadProps = {}) 
       : defaultParagraphs;
 
   const ambitionLabel = isAr
-    ? (content?.lookingAheadAmbitionLabelAr || 'طموحنا الاستراتيجي')
-    : (content?.lookingAheadAmbitionLabel || 'Our Strategic Ambition');
+    ? content.lookingAheadAmbitionLabelAr
+    : content.lookingAheadAmbitionLabel;
 
   const ambitionQuote = isAr
-    ? (content?.lookingAheadAmbitionQuoteAr || '«أن نصبح شريك المنتجات الطازجة الموثوق به للشركات والمستهلكين في جميع أنحاء قطر.»')
-    : (content?.lookingAheadAmbitionQuote || '“To become the trusted fresh fruit and vegetable partner for businesses and consumers across Qatar.”');
+    ? content.lookingAheadAmbitionQuoteAr
+    : content.lookingAheadAmbitionQuote;
 
-  const imageUrl = content?.lookingAheadImageUrl || '/whychooseus/truck.jpg';
+  const imageUrl = content.lookingAheadImageUrl;
 
   const badgeText = isAr
-    ? (content?.lookingAheadBadgeTextAr || 'شبكة التوصيل المبرد')
-    : (content?.lookingAheadBadgeText || 'Refrigerated Delivery Network');
+    ? content.lookingAheadBadgeTextAr
+    : content.lookingAheadBadgeText;
 
   const badgeSubtext = isAr
-    ? (content?.lookingAheadBadgeSubtextAr || 'نشط 24/7')
-    : (content?.lookingAheadBadgeSubtext || 'Active 24/7');
+    ? content.lookingAheadBadgeSubtextAr
+    : content.lookingAheadBadgeSubtext;
 
   useGSAP(() => {
     const section = sectionRef.current;
@@ -121,7 +121,7 @@ export function CompanyLookingAhead({ content }: CompanyLookingAheadProps = {}) 
               <div className="relative rounded-2xl overflow-hidden shadow-md aspect-[4/3] bg-neutral-100 border border-neutral-200/80">
                 <Image
                   src={imageUrl}
-                  alt={(content?.lookingAheadImageAlt ?? companyImageAlts.lookingAhead)[locale]}
+                  alt={(content.lookingAheadImageAlt ?? companyImageAlts.lookingAhead)[locale]}
                   fill
                   className="object-cover"
                   sizes="(max-width: 1024px) 100vw, 450px"

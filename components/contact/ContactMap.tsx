@@ -10,64 +10,63 @@ import type { ContactPageContent } from '@/sanity/lib/data';
 
 interface ContactMapProps {
   company?: CompanyProfile;
-  content?: ContactPageContent;
+  content: ContactPageContent;
 }
 
-export function ContactMap({ company, content }: ContactMapProps = {}) {
+export function ContactMap({ company, content }: ContactMapProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const { locale } = useLocale();
   const isAr = locale === 'ar';
   const profile = company || defaultCompany;
 
   const eyebrow = isAr
-    ? (content?.facilityEyebrowAr || 'موقع المنشأة')
-    : (content?.facilityEyebrow || 'FACILITY LOCATION');
+    ? content.facilityEyebrowAr
+    : content.facilityEyebrow;
   const headline = isAr
-    ? (content?.facilityTitleAr || 'مستودعنا المركزي والتخزين المبرد في الدوحة')
-    : (content?.facilityTitle || 'Our Doha Central Warehouse & Cold Storage');
+    ? content.facilityTitleAr
+    : content.facilityTitle;
 
   const badge1Label = isAr
-    ? (content?.badgeLocationLabelAr || 'الموقع')
-    : (content?.badgeLocationLabel || 'Location');
+    ? content.badgeLocationLabelAr
+    : content.badgeLocationLabel;
   const badge1Value = isAr
-    ? (content?.badgeLocationValueAr || 'شارع 37، المنطقة الصناعية')
-    : (content?.badgeLocationValue || 'Street 37, Industrial Area');
+    ? content.badgeLocationValueAr
+    : content.badgeLocationValue;
 
   const badge2Label = isAr
-    ? (content?.badgeCapacityLabelAr || 'السعة')
-    : (content?.badgeCapacityLabel || 'Capacity');
+    ? content.badgeCapacityLabelAr
+    : content.badgeCapacityLabel;
   const badge2Value = isAr
-    ? (content?.badgeCapacityValueAr || `${(profile.warehouseArea || '5,000 م²').replace(/m²\b/, 'م²')} • 20 مبرداً`)
-    : (content?.badgeCapacityValue || `${profile.warehouseArea || '5,000 m²'} • 20 Chillers`);
+    ? (content.badgeCapacityValueAr || `${(profile.warehouseArea || '5,000 م²').replace(/m²\b/, 'م²')} • 20 مبرداً`)
+    : (content.badgeCapacityValue || `${profile.warehouseArea || '5,000 m²'} • 20 Chillers`);
 
   const badge3Label = isAr
-    ? (content?.badgeOperationsLabelAr || 'العمليات')
-    : (content?.badgeOperationsLabel || 'Operations');
+    ? content.badgeOperationsLabelAr
+    : content.badgeOperationsLabel;
   const badge3Value = isAr
-    ? (content?.badgeOperationsValueAr || 'الاستلام والإرسال 24/7')
-    : (content?.badgeOperationsValue || '24/7 Receiving & Dispatch');
+    ? content.badgeOperationsValueAr
+    : content.badgeOperationsValue;
 
   const badge4Label = isAr
-    ? (content?.badgeComplianceLabelAr || 'الامتثال')
-    : (content?.badgeComplianceLabel || 'Compliance');
+    ? content.badgeComplianceLabelAr
+    : content.badgeComplianceLabel;
   const badge4Value = isAr
-    ? (content?.badgeComplianceValueAr || 'HACCP • ISO 22000')
-    : (content?.badgeComplianceValue || 'HACCP • ISO 22000');
+    ? content.badgeComplianceValueAr
+    : content.badgeComplianceValue;
 
   const googleMapsEmbedUrl =
-    content?.googleMapsEmbedUrl ||
-    'https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d57763.27363835163!2d51.3660583!3d25.1963217!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e45d10076a23d59%3A0x3ee7f3ae5d1130be!2sNairat%20Food%20-%20Main%20Warehouse!5e0!3m2!1sen!2sqa!4v1790839233998!5m2!1sen!2sqa';
+    content.googleMapsEmbedUrl;
 
   const directionsUrl =
-    content?.directionsUrl || 'https://maps.app.goo.gl/FGEeJiMmQ172UCx3A';
+    content.directionsUrl;
 
   const facilityCardTitle = isAr
-    ? (content?.facilityCardTitleAr || 'شركة نيرات للخدمات الغذائية')
-    : (content?.facilityCardTitle || 'Nairat Food Services');
+    ? content.facilityCardTitleAr
+    : content.facilityCardTitle;
 
   const facilityCardAddress = isAr
-    ? (content?.facilityCardAddressAr || 'شارع 37، المنطقة الصناعية، الدوحة')
-    : (content?.facilityCardAddress || 'Street 37, Industrial Area, Doha');
+    ? content.facilityCardAddressAr
+    : content.facilityCardAddress;
 
   useGSAP(
     () => {

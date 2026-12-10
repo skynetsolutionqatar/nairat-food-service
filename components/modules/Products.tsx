@@ -50,7 +50,7 @@ function SlidePager({ activeIndex, onSelect }: SlidePagerProps) {
   );
 }
 
-export function Products({ content }: { content?: HomePageContent } = {}) {
+export function Products({ content }: { content: HomePageContent }) {
   const containerRef = useRef<HTMLElement>(null);
   const { locale } = useLocale();
   const isAr = locale === 'ar';
@@ -67,9 +67,9 @@ export function Products({ content }: { content?: HomePageContent } = {}) {
     goTo((current) => (current + step + slideCount) % slideCount);
   });
 
-  const eyebrow = (isAr ? content?.productsEyebrowAr : content?.productsEyebrow) || (isAr ? 'منتجاتنا' : 'OUR PRODUCTS');
+  const eyebrow = (isAr ? content.productsEyebrowAr : content.productsEyebrow) || (isAr ? 'منتجاتنا' : 'OUR PRODUCTS');
   const title =
-    (isAr ? content?.productsTitleAr : content?.productsTitle) ||
+    (isAr ? content.productsTitleAr : content.productsTitle) ||
     (isAr ? 'نضارة، تم توريدها من جميع أنحاء العالم.' : 'Freshness, Sourced from Around the World.');
 
   useSectionReveal(containerRef, ['.product-header-item', '.product-rail-item']);

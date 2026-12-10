@@ -14,7 +14,7 @@ import type { HomePageContent } from '@/sanity/lib/data';
 
 interface StrengthsProps {
   company?: CompanyProfile;
-  content?: HomePageContent;
+  content: HomePageContent;
 }
 
 const copy = {
@@ -37,7 +37,7 @@ const copy = {
 interface StrengthCardProps {
   strength: StrengthDefinition;
   profile: CompanyProfile;
-  content?: HomePageContent;
+  content: HomePageContent;
 }
 
 function StrengthCard({ strength, profile, content }: StrengthCardProps) {
@@ -58,14 +58,14 @@ function StrengthCard({ strength, profile, content }: StrengthCardProps) {
   );
 }
 
-export function Strengths({ company, content }: StrengthsProps = {}) {
+export function Strengths({ company, content }: StrengthsProps) {
   const containerRef = useRef<HTMLElement>(null);
   const { locale } = useLocale();
   const profile = company || defaultCompany;
   const text = copy[locale];
-  const eyebrow = (locale === 'ar' ? content?.strengthsEyebrowAr : content?.strengthsEyebrow) || text.eyebrow;
-  const lead = (locale === 'ar' ? content?.strengthsLeadAr : content?.strengthsLead) || text.lead;
-  const title = (locale === 'ar' ? content?.strengthsTitleAr : content?.strengthsTitle) || text.title;
+  const eyebrow = (locale === 'ar' ? content.strengthsEyebrowAr : content.strengthsEyebrow) || text.eyebrow;
+  const lead = (locale === 'ar' ? content.strengthsLeadAr : content.strengthsLead) || text.lead;
+  const title = (locale === 'ar' ? content.strengthsTitleAr : content.strengthsTitle) || text.title;
 
   useSectionReveal(containerRef, ['.strength-header-item', '.strength-card-item']);
 
@@ -88,7 +88,7 @@ export function Strengths({ company, content }: StrengthsProps = {}) {
 
         <div className="strength-card-item relative h-[260px] sm:h-[420px] rounded-panel overflow-hidden bg-leaf">
           <Image
-            src={content?.strengthsImageUrl || '/whychooseus/warehouse.jpg'}
+            src={content.strengthsImageUrl}
             alt={text.photoAlt}
             fill
             sizes="(max-width: 1248px) 100vw, 1200px"

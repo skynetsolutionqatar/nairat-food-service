@@ -7,10 +7,10 @@ import type { CompanyPageContent } from '@/sanity/lib/data';
 import { HighlightedTitle } from './HighlightedTitle';
 
 interface CompanySourcingProps {
-  content?: CompanyPageContent;
+  content: CompanyPageContent;
 }
 
-export function CompanySourcing({ content }: CompanySourcingProps = {}) {
+export function CompanySourcing({ content }: CompanySourcingProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const { locale } = useLocale();
   const isAr = locale === 'ar';
@@ -28,10 +28,10 @@ export function CompanySourcing({ content }: CompanySourcingProps = {}) {
       ];
 
   const headline = isAr
-    ? (content?.sourcingHeadlineAr || 'التوريد الاستراتيجي: من البساتين العالمية إلى قطر.')
-    : (content?.sourcingHeadline || 'Strategic Sourcing: From Global Orchards to Qatar.');
+    ? content.sourcingHeadlineAr
+    : content.sourcingHeadline;
 
-  const narrativeText = isAr ? content?.sourcingNarrativeAr : content?.sourcingNarrative;
+  const narrativeText = isAr ? content.sourcingNarrativeAr : content.sourcingNarrative;
   const paragraphs = narrativeText?.includes('\n')
     ? narrativeText.split(/\n\s*\n|\n/).filter(Boolean)
     : narrativeText
@@ -39,28 +39,24 @@ export function CompanySourcing({ content }: CompanySourcingProps = {}) {
     : defaultParagraphs;
 
   const card1Badge = isAr
-    ? (content?.sourcingCard1BadgeAr || 'توريد متنوع')
-    : (content?.sourcingCard1Badge || 'Diversified Sourcing');
+    ? content.sourcingCard1BadgeAr
+    : content.sourcingCard1Badge;
   const card1Title = isAr
-    ? (content?.sourcingCard1TitleAr || 'الشرق الأوسط وإفريقيا وآسيا وأوروبا')
-    : (content?.sourcingCard1Title || 'The Middle East, Africa, Asia & Europe');
+    ? content.sourcingCard1TitleAr
+    : content.sourcingCard1Title;
   const card1Desc = isAr
-    ? (content?.sourcingCard1DescAr ||
-        'علاقات مباشرة مع مزارعين موثوقين عبر الأردن، ولبنان، وسوريا، والمملكة العربية السعودية، ومصر، وجنوب إفريقيا، وتركيا، والهند تضمن وصولاً دون انقطاع للحمضيات، والفواكه ذات النواة الحجرية، والخضروات الورقية، والخضروات الجذرية، وخطوط الطهي الغريبة.')
-    : (content?.sourcingCard1Desc ||
-        'Direct relationships with verified growers across Jordan, Lebanon, Syria, Saudi Arabia, Egypt, South Africa, Turkey, and India ensure uninterrupted arrivals of citrus, stone fruits, leafy greens, root vegetables, and exotic culinary lines.');
+    ? content.sourcingCard1DescAr
+    : content.sourcingCard1Desc;
 
   const card2Badge = isAr
-    ? (content?.sourcingCard2BadgeAr || 'حدود أبو سمرة وضمان الجودة')
-    : (content?.sourcingCard2Badge || 'Abu Samra Border & QA');
+    ? content.sourcingCard2BadgeAr
+    : content.sourcingCard2Badge;
   const card2Title = isAr
-    ? (content?.sourcingCard2TitleAr || 'الحجر الصحي على الحدود والفحص في المنشأ')
-    : (content?.sourcingCard2Title || 'Border Quarantine & Origin Inspection');
+    ? content.sourcingCard2TitleAr
+    : content.sourcingCard2Title;
   const card2Desc = isAr
-    ? (content?.sourcingCard2DescAr ||
-        'تقوم فرق المشتريات لدينا بفحص الشحنات في بلد المنشأ والحفاظ على التحقق الفعال من الجودة في نقاط الدخول الرئيسية، بما في ذلك فحص ضمان الجودة البري عند حدود أبو سمرة البرية، قبل دخول الشحنة إلى مستودعنا الذي يتم التحكم في درجة حرارته في الدوحة.')
-    : (content?.sourcingCard2Desc ||
-        'Our procurement teams inspect consignments at origin and maintain active quality verification at key entry points, including overland QA inspection at the Abu Samra land border, before cargo enters our temperature-controlled warehouse in Doha.');
+    ? content.sourcingCard2DescAr
+    : content.sourcingCard2Desc;
 
   const headlinePhrase = isAr ? 'من البساتين العالمية' : 'From Global Orchards';
 

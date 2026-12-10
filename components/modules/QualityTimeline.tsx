@@ -16,22 +16,22 @@ const pillStyles = ['bg-lime text-ink', 'bg-white text-ink'];
 const highlightPhrases = ['Trust.', 'الوثوق بها.'];
 
 interface QualityTimelineProps {
-  content?: HomePageContent;
+  content: HomePageContent;
 }
 
-export function QualityTimeline({ content }: QualityTimelineProps = {}) {
+export function QualityTimeline({ content }: QualityTimelineProps) {
   const containerRef = useRef<HTMLElement>(null);
   const { locale } = useLocale();
   const isAr = locale === 'ar';
-  const steps = content?.qualitySteps ?? homeQualitySteps;
-  const certificates = content?.qualityCertificates ?? homeQualityCertificates;
-  const note = (isAr ? content?.qualityCertifiedNoteAr : content?.qualityCertifiedNote) || (isAr ? homeQualityText.certifiedNoteAr : homeQualityText.certifiedNote);
-  const ctaText = (isAr ? content?.qualityCtaTextAr : content?.qualityCtaText) || (isAr ? homeQualityText.ctaTextAr : homeQualityText.ctaText);
+  const steps = content.qualitySteps ?? homeQualitySteps;
+  const certificates = content.qualityCertificates ?? homeQualityCertificates;
+  const note = (isAr ? content.qualityCertifiedNoteAr : content.qualityCertifiedNote) || (isAr ? homeQualityText.certifiedNoteAr : homeQualityText.certifiedNote);
+  const ctaText = (isAr ? content.qualityCtaTextAr : content.qualityCtaText) || (isAr ? homeQualityText.ctaTextAr : homeQualityText.ctaText);
 
   const eyebrow =
-    (isAr ? content?.qualityEyebrowAr : content?.qualityEyebrow) || (isAr ? 'الشهادات والجودة' : 'CERTIFICATIONS & QUALITY');
+    (isAr ? content.qualityEyebrowAr : content.qualityEyebrow) || (isAr ? 'الشهادات والجودة' : 'CERTIFICATIONS & QUALITY');
   const title =
-    (isAr ? content?.qualityTitleAr : content?.qualityTitle) || (isAr ? 'جودة يمكنك الوثوق بها.' : 'Quality You Can Trust.');
+    (isAr ? content.qualityTitleAr : content.qualityTitle) || (isAr ? 'جودة يمكنك الوثوق بها.' : 'Quality You Can Trust.');
 
   useSectionReveal(containerRef, ['.quality-header-item', '.quality-card-item']);
 

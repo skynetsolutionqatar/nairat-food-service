@@ -10,32 +10,32 @@ import { useLocale } from '@/context/LocaleContext';
 import type { QualityPageContent } from '@/sanity/lib/data';
 
 interface QualityTeamInspectionProps {
-  content?: QualityPageContent;
+  content: QualityPageContent;
 }
 
-export function QualityTeamInspection({ content }: QualityTeamInspectionProps = {}): React.ReactNode {
+export function QualityTeamInspection({ content }: QualityTeamInspectionProps): React.ReactNode {
   const sectionRef = useRef<HTMLElement>(null);
   const { locale } = useLocale();
   const isAr = locale === 'ar';
 
   const eyebrow = isAr
-    ? (content?.inspectionEyebrowAr || 'الفحص والرقابة الصحية')
-    : (content?.inspectionEyebrow || 'INSPECTION & HYGIENE');
+    ? content.inspectionEyebrowAr
+    : content.inspectionEyebrow;
   const headline = isAr
-    ? (content?.inspectionTitleAr || 'فريق سلامة الغذاء لدينا')
-    : (content?.inspectionTitle || 'Our Food Safety Team');
+    ? content.inspectionTitleAr
+    : content.inspectionTitle;
   const pillar1Title = isAr
-    ? (content?.inspectionPillar1TitleAr || 'فريق متخصص لسلامة الغذاء والنظافة الصحية')
-    : (content?.inspectionPillar1Title || 'A Dedicated Food Safety & Hygiene Team');
+    ? content.inspectionPillar1TitleAr
+    : content.inspectionPillar1Title;
   const pillar1Desc = isAr
-    ? (content?.inspectionPillar1DescAr || 'يضع قسم سلامة الغذاء والنظافة الصحية لدينا السياسات الصارمة، ويدرب كل موظف ويدقق العمليات على أرض الواقع باستمرار. تمتد برامج التدريب بشكل دوري، من أساسيات سلامة الغذاء وحسن الإدارة إلى تدريب المشرفين على إدارة معايير ISO 22000:2018.')
-    : (content?.inspectionPillar1Desc || 'Our food safety and hygiene department sets the policies, trains every employee and audits the floor. Training runs continuously, from basic food safety and housekeeping to ISO 22000:2018 management training for supervisors.');
+    ? content.inspectionPillar1DescAr
+    : content.inspectionPillar1Desc;
   const pillar2Title = isAr
-    ? (content?.inspectionPillar2TitleAr || 'فحص دقيق قبل كل شحنة وتوزيع')
-    : (content?.inspectionPillar2Title || 'Inspected Before It Ships');
+    ? content.inspectionPillar2TitleAr
+    : content.inspectionPillar2Title;
   const pillar2Desc = isAr
-    ? (content?.inspectionPillar2DescAr || 'يتم فحص كل دفعة واردة ومطابقتها لمواصفاتنا المحددة لدرجة الحرارة، ومستوى النضج، والحجم، وخلوها من العيوب. تُرفض المنتجات غير المطابقة أو تُخفض درجتها قبل وصولها لخط التعبئة، وتغادر كل شحنة برقم الدفعة المرجعي لضمان التتبع الكامل.')
-    : (content?.inspectionPillar2Desc || 'Every incoming lot is checked against our specifications for temperature, ripeness, size and defects. Goods that fail are rejected or downgraded before they reach the packing line, and every delivery leaves with its lot reference for full traceability.');
+    ? content.inspectionPillar2DescAr
+    : content.inspectionPillar2Desc;
 
   useGSAP(
     () => {
@@ -76,7 +76,7 @@ export function QualityTeamInspection({ content }: QualityTeamInspectionProps = 
           <div className="team-anim-image lg:col-span-6 relative">
             <div className="relative rounded-3xl overflow-hidden shadow-xl border border-neutral-200/90 aspect-[4/3] sm:aspect-[16/11] lg:aspect-[4/3] bg-neutral-100 group">
               <Image
-                src={content?.inspectionImageUrl || '/quality/qa-team-inspection.jpg'}
+                src={content.inspectionImageUrl}
                 alt={
                   isAr
                     ? 'فريق ضمان الجودة وسلامة الغذاء لشركة نيرات للأغذية أثناء فحص المنتجات الطازجة'
@@ -92,13 +92,13 @@ export function QualityTeamInspection({ content }: QualityTeamInspectionProps = 
               <div className="absolute bottom-4 start-4 end-4 p-4 rounded-2xl bg-black/65 backdrop-blur-md text-white text-xs space-y-1 text-start">
                 <span className="font-semibold text-[#D4F056] block uppercase tracking-wider">
                   {isAr
-                    ? (content?.inspectionBadgeTitleAr || 'صالة فحص الجودة · المنطقة الصناعية، الدوحة')
-                    : (content?.inspectionBadgeTitle || 'QA Inspection Hall · Industrial Area, Doha')}
+                    ? content.inspectionBadgeTitleAr
+                    : content.inspectionBadgeTitle}
                 </span>
                 <span className="text-white/85 block leading-relaxed">
                   {isAr
-                    ? (content?.inspectionBadgeDescAr || 'فحص درجة الحرارة والجودة لكل شحنة عند الوصول.')
-                    : (content?.inspectionBadgeDesc || 'Temperature and quality checks on every lot at arrival.')}
+                    ? content.inspectionBadgeDescAr
+                    : content.inspectionBadgeDesc}
                 </span>
               </div>
             </div>

@@ -69,21 +69,21 @@ const countryPartners: CountryPartner[] = [
 import type { PartnersPageContent } from '@/sanity/lib/data';
 
 interface PartnerCountryGridProps {
-  content?: PartnersPageContent;
+  content: PartnersPageContent;
 }
 
-export function PartnerCountryGrid({ content }: PartnerCountryGridProps = {}): React.ReactNode {
+export function PartnerCountryGrid({ content }: PartnerCountryGridProps): React.ReactNode {
   const sectionRef = useRef<HTMLElement>(null);
   const { locale } = useLocale();
   const isAr = locale === 'ar';
 
   const eyebrow = isAr
-    ? (content?.globalEyebrowAr || 'شراكات التوريد العالمية')
-    : (content?.globalEyebrow || 'GLOBAL SOURCING PARTNERSHIPS');
+    ? content.globalEyebrowAr
+    : content.globalEyebrow;
 
   const renderHeadline = () => {
     if (!isAr) {
-      const text = content?.globalTitle || 'Long-Standing Partnerships with Growers & Export Houses';
+      const text = content.globalTitle;
       if (text.includes('Growers & Export Houses') || text.includes('Growers &amp; Export Houses')) {
         return (
           <>
@@ -94,7 +94,7 @@ export function PartnerCountryGrid({ content }: PartnerCountryGridProps = {}): R
       }
       return text;
     } else {
-      const text = content?.globalTitleAr || 'شراكات طويلة الأمد مع المزارعين وبيوت التصدير';
+      const text = content.globalTitleAr;
       if (text.includes('المزارعين وبيوت التصدير')) {
         return (
           <>
@@ -149,16 +149,16 @@ export function PartnerCountryGrid({ content }: PartnerCountryGridProps = {}): R
             {renderHeadline()}
           </h2>
 
-          {((isAr ? content?.globalSubtitleAr : content?.globalSubtitle)) && (
+          {((isAr ? content.globalSubtitleAr : content.globalSubtitle)) && (
             <p className="font-sans text-xs sm:text-[14px] 2xl:text-[15px] text-[#6B7280] leading-[1.6] max-w-2xl">
-              {isAr ? content?.globalSubtitleAr : content?.globalSubtitle}
+              {isAr ? content.globalSubtitleAr : content.globalSubtitle}
             </p>
           )}
         </div>
 
         {/* Country Logo / Flag Grid */}
         <div className="country-grid-container grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
-          {((content?.globalCountries && content.globalCountries.length > 0)
+          {((content.globalCountries && content.globalCountries.length > 0)
             ? content.globalCountries
             : countryPartners
           ).map((country, index) => {

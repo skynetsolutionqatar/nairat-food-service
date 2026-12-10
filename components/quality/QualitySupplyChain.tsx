@@ -16,23 +16,23 @@ interface StepItem {
 }
 
 interface QualitySupplyChainProps {
-  content?: QualityPageContent;
+  content: QualityPageContent;
 }
 
-export function QualitySupplyChain({ content }: QualitySupplyChainProps = {}): React.ReactNode {
+export function QualitySupplyChain({ content }: QualitySupplyChainProps): React.ReactNode {
   const sectionRef = useRef<HTMLElement>(null);
   const { locale } = useLocale();
   const isAr = locale === 'ar';
 
   const eyebrow = isAr
-    ? (content?.supplyChainEyebrowAr || 'من الاستلام إلى التسليم')
-    : (content?.supplyChainEyebrow || 'FROM ARRIVAL TO DELIVERY');
+    ? content.supplyChainEyebrowAr
+    : content.supplyChainEyebrow;
   const headline = isAr
-    ? (content?.supplyChainTitleAr || 'ضوابط رقابية صارمة في كل خطوة')
-    : (content?.supplyChainTitle || 'Controls at Every Step');
+    ? content.supplyChainTitleAr
+    : content.supplyChainTitle;
   const subtitle = isAr
-    ? (content?.supplyChainSubtitleAr || 'من استلام الشحنات إلى باب العميل، تحمي بروتوكولات التحقق الصارمة سلامة المنتجات وتحافظ على سلسلة تبريد غير منقطعة مع التتبع الكامل.')
-    : (content?.supplyChainSubtitle || 'From arrival to the customer’s door, strict verification protocols protect product integrity and maintain an unbroken cold chain.');
+    ? content.supplyChainSubtitleAr
+    : content.supplyChainSubtitle;
 
   const stepIcons = [ClipboardCheck, Filter, PackageCheck, Snowflake, Truck];
 
@@ -74,7 +74,7 @@ export function QualitySupplyChain({ content }: QualitySupplyChainProps = {}): R
     },
   ];
 
-  const rawSteps = content?.supplyChainSteps && content.supplyChainSteps.length > 0
+  const rawSteps = content.supplyChainSteps && content.supplyChainSteps.length > 0
     ? content.supplyChainSteps
     : defaultRawSteps;
 

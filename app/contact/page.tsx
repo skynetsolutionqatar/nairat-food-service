@@ -4,7 +4,7 @@ import { PageBanner } from '@/components/ui/PageBanner';
 import { ContactSection } from '@/components/contact/ContactSection';
 import { ContactMap } from '@/components/contact/ContactMap';
 import { Cta } from '@/components/modules/Cta';
-import { getCompanyProfile, getContactPageContent } from '@/sanity/lib/data';
+import { getCompanyProfile, getContactPageContent, getHomePageContent } from '@/sanity/lib/data';
 
 export const revalidate = 60;
 
@@ -24,6 +24,7 @@ export const metadata: Metadata = {
 };
 
 export default async function ContactPage(): Promise<React.ReactNode> {
+  const homeContent = await getHomePageContent();
   const [company, contactContent] = await Promise.all([
     getCompanyProfile(),
     getContactPageContent(),
@@ -47,7 +48,7 @@ export default async function ContactPage(): Promise<React.ReactNode> {
       <ContactMap company={company} content={contactContent} />
 
       {/* 4. Global Contact & Enquiry Module */}
-      <Cta />
+      <Cta content={homeContent} />
     </div>
   );
 }

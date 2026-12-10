@@ -11,35 +11,33 @@ import type { CompanyPageContent } from '@/sanity/lib/data';
 import { companyImageAlts } from '@/data/pageImageAlts';
 
 interface CompanyInfrastructureProps {
-  content?: CompanyPageContent;
+  content: CompanyPageContent;
 }
 
-export function CompanyInfrastructure({ content }: CompanyInfrastructureProps = {}) {
+export function CompanyInfrastructure({ content }: CompanyInfrastructureProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const { locale } = useLocale();
   const isAr = locale === 'ar';
 
   const infraTitle = isAr
-    ? (content?.infraTitleAr || 'صُممت حول النضارة: بنية تحتية مصممة للنمو والتوسع')
-    : (content?.infraTitle || 'Built Around Freshness: Infrastructure Designed for Scale');
+    ? content.infraTitleAr
+    : content.infraTitle;
 
   const infraNarrative = isAr
-    ? (content?.infraNarrativeAr ||
-      'تشكل منشأة سلسلة التبريد المصممة خصيصاً لدينا في المنطقة الصناعية بالدوحة قلب عمليات التوزيع لدينا. مع غرف التبريد المخصصة، وبنية تحتية فعالة للتحميل، والنقل المبرد، تم تصميم منشأتنا لنقل المنتجات الطازجة بسرعة وأمان من الوصول إلى التسليم.')
-    : (content?.infraNarrative ||
-      "Our purpose-built cold-chain facility in Doha's Industrial Area forms the heart of our distribution operation. With dedicated chiller rooms, efficient loading infrastructure and refrigerated transportation, our facility is designed to move fresh fruit and vegetables quickly and safely from arrival to delivery.");
+    ? content.infraNarrativeAr
+    : content.infraNarrative;
 
-  const infraImageUrl = content?.infraImageUrl || '/whychooseus/chiller-warehouse.jpg';
+  const infraImageUrl = content.infraImageUrl;
 
   const hubBadgeTitle = isAr
-    ? (content?.infraHubBadgeTitleAr || 'مركز المنطقة الصناعية · الدوحة')
-    : (content?.infraHubBadgeTitle || 'Industrial Area Hub · Doha');
+    ? content.infraHubBadgeTitleAr
+    : content.infraHubBadgeTitle;
 
   const hubBadgeDesc = isAr
-    ? (content?.infraHubBadgeDescAr || 'بنية تحتية لسلسلة تبريد غير منقطعة تعمل على مدار الساعة طوال أيام الأسبوع في جميع أنحاء قطر.')
-    : (content?.infraHubBadgeDesc || 'Unbroken cold-chain infrastructure operating 24/7 across Qatar.');
+    ? content.infraHubBadgeDescAr
+    : content.infraHubBadgeDesc;
 
-  const metrics = content?.infraMetrics?.length ? content.infraMetrics : DEFAULT_INFRA_METRICS;
+  const metrics = content.infraMetrics?.length ? content.infraMetrics : DEFAULT_INFRA_METRICS;
 
   const renderTitle = () => {
     if (infraTitle.includes(':')) {
@@ -126,7 +124,7 @@ export function CompanyInfrastructure({ content }: CompanyInfrastructureProps = 
             <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-white/20 aspect-[4/3] sm:aspect-[4/4] lg:aspect-[4/5]">
               <Image
                 src={infraImageUrl}
-                alt={(content?.infraImageAlt ?? companyImageAlts.infra)[locale]}
+                alt={(content.infraImageAlt ?? companyImageAlts.infra)[locale]}
                 fill
                 className="object-cover transition-transform duration-700 hover:scale-105"
                 sizes="(max-width: 1024px) 100vw, 500px"

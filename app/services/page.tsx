@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { PageBanner } from '@/components/ui/PageBanner';
 import { ServicesList } from '@/components/services/ServicesList';
 import { Cta } from '@/components/modules/Cta';
-import { getServices, getServicesPageContent } from '@/sanity/lib/data';
+import { getServices, getServicesPageContent, getHomePageContent } from '@/sanity/lib/data';
 
 export const revalidate = 60;
 
@@ -23,6 +23,7 @@ export const metadata: Metadata = {
 };
 
 export default async function ServicesPage(): Promise<React.ReactNode> {
+  const homeContent = await getHomePageContent();
   const [services, servicesContent] = await Promise.all([
     getServices(),
     getServicesPageContent(),
@@ -43,7 +44,7 @@ export default async function ServicesPage(): Promise<React.ReactNode> {
       <ServicesList services={services} content={servicesContent} />
 
       {/* 3. Global CTA Module */}
-      <Cta />
+      <Cta content={homeContent} />
     </div>
   );
 }

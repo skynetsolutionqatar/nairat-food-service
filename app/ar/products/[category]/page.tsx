@@ -5,7 +5,7 @@ import { PageBanner } from '@/components/ui/PageBanner';
 import { ProductGrid } from '@/components/products/ProductGrid';
 import { Cta } from '@/components/modules/Cta';
 import { productCategoriesData } from '@/data/products';
-import { getProducts, getCategorySection } from '@/sanity/lib/data';
+import { getProducts, getCategorySection, getHomePageContent } from '@/sanity/lib/data';
 
 interface PageProps {
   params: Promise<{ category: string }>;
@@ -57,6 +57,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 export default async function ArabicProductCategoryPage({ params }: PageProps): Promise<React.ReactNode> {
+  const homeContent = await getHomePageContent();
   const { category } = await params;
   const data = productCategoriesData[category];
 
@@ -94,7 +95,7 @@ export default async function ArabicProductCategoryPage({ params }: PageProps): 
       <ProductGrid category={categoryData} />
 
       {/* 3. Final Sourcing & Partner CTA */}
-      <Cta />
+      <Cta content={homeContent} />
     </div>
   );
 }

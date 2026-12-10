@@ -14,7 +14,7 @@ import { homeServiceCards, type HomeServiceCard } from '@/data/homeServiceCards'
 const accentPhrases = ['Every Scale.', 'كل المستويات.'];
 
 interface ServicesProps {
-  content?: HomePageContent;
+  content: HomePageContent;
 }
 
 function ServiceCardLink({ service, href }: { service: HomeServiceCard; href: string }) {
@@ -43,18 +43,18 @@ function ServiceCardLink({ service, href }: { service: HomeServiceCard; href: st
   );
 }
 
-export function Services({ content }: ServicesProps = {}) {
+export function Services({ content }: ServicesProps) {
   const containerRef = useRef<HTMLElement>(null);
   const { locale, dict } = useLocale();
   const isAr = locale === 'ar';
   const servicesHref = isAr ? '/ar/services' : '/services';
 
-  const eyebrow = (isAr ? content?.servicesEyebrowAr : content?.servicesEyebrow) || (isAr ? 'ما نقوم به' : 'WHAT WE DO');
+  const eyebrow = (isAr ? content.servicesEyebrowAr : content.servicesEyebrow) || (isAr ? 'ما نقوم به' : 'WHAT WE DO');
   const title =
-    (isAr ? content?.servicesTitleAr : content?.servicesTitle) ||
+    (isAr ? content.servicesTitleAr : content.servicesTitle) ||
     (isAr ? 'إمداد المنتجات الطازجة على كل المستويات.' : 'Fresh Fruit and Vegetable Supply at Every Scale.');
 
-  const cards = content?.servicesCards ?? homeServiceCards;
+  const cards = content.servicesCards ?? homeServiceCards;
 
   useSectionReveal(containerRef, ['.service-header-item', '.service-card-item']);
 
@@ -66,7 +66,7 @@ export function Services({ content }: ServicesProps = {}) {
           title={<MarkedText text={title} phrase={accentPhrases} as={Accent} />}
           action={
             <CtaButton href={servicesHref} variant="light">
-              {(isAr ? content?.servicesCtaTextAr : content?.servicesCtaText) || dict.common.allServices}
+              {(isAr ? content.servicesCtaTextAr : content.servicesCtaText) || dict.common.allServices}
             </CtaButton>
           }
           itemClassName="service-header-item"

@@ -10,32 +10,32 @@ import { useLocale } from '@/context/LocaleContext';
 import type { PartnersPageContent } from '@/sanity/lib/data';
 
 interface PartnerLocalGridProps {
-  content?: PartnersPageContent;
+  content: PartnersPageContent;
 }
 
-export function PartnerLocalGrid({ content }: PartnerLocalGridProps = {}) {
+export function PartnerLocalGrid({ content }: PartnerLocalGridProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const { locale } = useLocale();
   const isAr = locale === 'ar';
 
   const eyebrow = isAr
-    ? (content?.localEyebrowAr || 'تحالف زراعي محلي')
-    : (content?.localEyebrow || 'LOCAL AGRICULTURAL ALLIANCE');
+    ? content.localEyebrowAr
+    : content.localEyebrow;
   const headline = isAr
-    ? (content?.localTitleAr || 'ربط المزارع القطرية بالسوق')
-    : (content?.localTitle || 'Connecting Qatari Farms to the Market');
+    ? content.localTitleAr
+    : content.localTitle;
   const narrative = isAr
-    ? (content?.localNarrativeAr || 'شراكات محلية استراتيجية مع محاصيل، لربط المزارع القطرية بالسوق مع إمداد موسمي مزروع في قطر. نحن نجمع المنتجات الطازجة مباشرة من البيوت المحمية والمزارع المحلية، ونوفر توزيعاً عبر سلسلة التبريد إلى السوبرماركت التجارية في جميع أنحاء قطر.')
-    : (content?.localNarrative || 'Strategic local partnerships with Mahaseel, connecting Qatari farms to the market with Qatari-grown seasonal supply. We aggregate fresh fruit and vegetables directly from local greenhouses and farms, providing cold-chain distribution into commercial supermarkets across Qatar.');
+    ? content.localNarrativeAr
+    : content.localNarrative;
   const tag1 = isAr
-    ? (content?.localTag1Ar || 'إمداد موسمي مزروع في قطر')
-    : (content?.localTag1 || 'Qatari-Grown Seasonal Supply');
+    ? content.localTag1Ar
+    : content.localTag1;
   const tag2 = isAr
-    ? (content?.localTag2Ar || 'توزيع مباشر من المزرعة إلى الرف')
-    : (content?.localTag2 || 'Direct Farm-to-Shelf Distribution');
+    ? content.localTag2Ar
+    : content.localTag2;
   const tag3 = isAr
-    ? (content?.localTag3Ar || 'دعم الأمن الغذائي الوطني')
-    : (content?.localTag3 || 'Supporting National Food Security');
+    ? content.localTag3Ar
+    : content.localTag3;
 
   useGSAP(
     () => {
@@ -72,7 +72,7 @@ export function PartnerLocalGrid({ content }: PartnerLocalGridProps = {}) {
             <div className="lg:col-span-4 flex flex-col items-center justify-center p-6 sm:p-8 rounded-2xl bg-[#F8FAF8] border border-neutral-200/80">
               <div className="relative h-16 sm:h-20 w-44 sm:w-52 flex items-center justify-center">
                 <Image
-                  src={content?.localPartnerImageUrl || '/partners/mahaseel.png'}
+                  src={content.localPartnerImageUrl}
                   alt={isAr ? 'شركة محاصيل للخدمات الزراعية قطر' : 'Mahaseel Agricultural Services Company Qatar'}
                   fill
                   className="object-contain"
@@ -81,8 +81,8 @@ export function PartnerLocalGrid({ content }: PartnerLocalGridProps = {}) {
               </div>
               <span className="font-mono text-xs font-bold text-[#168849] uppercase tracking-wider mt-3">
                 {isAr
-                  ? (content?.localBadgeAr || 'شريك محلي استراتيجي')
-                  : (content?.localBadge || 'Strategic Local Partner')}
+                  ? content.localBadgeAr
+                  : content.localBadge}
               </span>
             </div>
 
