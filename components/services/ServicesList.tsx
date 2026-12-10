@@ -141,12 +141,12 @@ export function ServicesList({ services }: ServicesListProps = {}): React.ReactN
         locale === 'ar'
           ? [
               'منشأة تبريد حديثة بمساحة 5,000 م² بالمنطقة الصناعية مع غرف متعددة الحرارة',
-              'رفوف طبليات، ورافعات شوكية متطورة، وانتقاء دقيق للشحنات والطلبات',
+              'تخزين على طبليات، وتجهيز الطلبات، والتحميل',
               'أسطول يضم أكثر من 40 شاحنة مبردة تعمل يومياً في جميع أنحاء قطر',
             ]
           : [
               '5,000 m² modern cold facility in Industrial Area with multi-zone chillers',
-              'Pallet racking, reach truck forklifts, and precision order picking',
+              'Pallet storage, order picking and loading',
               '40+ refrigerated fleet vehicles operating daily across all Qatar zones',
             ],
       actionText: locale === 'ar' ? 'احجز التخزين واللوجستيات' : 'Book Storage & Logistics',

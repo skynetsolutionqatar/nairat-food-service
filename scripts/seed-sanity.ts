@@ -268,8 +268,8 @@ const servicesSeedData = [
         ar: 'منشأة تبريد حديثة بمساحة 5,000 م² بالمنطقة الصناعية مع غرف متعددة الحرارة',
       },
       {
-        en: 'Pallet racking, reach truck forklifts, and precision order picking',
-        ar: 'رفوف طبليات، ورافعات شوكية متطورة، وانتقاء دقيق للشحنات والطلبات',
+        en: 'Pallet storage, order picking and loading',
+        ar: 'تخزين على طبليات، وتجهيز الطلبات، والتحميل',
       },
       {
         en: '40+ refrigerated fleet vehicles operating daily across all Qatar zones',
