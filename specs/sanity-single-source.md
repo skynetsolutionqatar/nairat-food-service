@@ -78,8 +78,19 @@ for `lib/sanityParity.ts` pass.
 
 ### Step 1b: Inventory of fallbacks inside code
 
-List every `resolveX` helper, `||` string default and fallback object. Output: a table of
-field, file, and whether Sanity has a value. Re-seed anything missing.
+`pnpm inventory:fallbacks` scans `components/` and `app/` for `object.field || 'text'` (and `??`)
+fallbacks and checks each field against the published documents. `lib/fallbackInventory.ts` holds
+the logic (unit tested); `scripts/inventory-fallbacks.ts` prints the report. `--all` also lists
+fallbacks whose text differs from Sanity (Sanity wins today).
+
+Result on 2026-12-10, production dataset: 250 fallbacks. 226 match Sanity, 5 differ (Sanity wins),
+19 have no Sanity field of that name. Of the 19, 16 are image URLs the data layer builds from Sanity
+images (all 15 page images and every product, partner and service image exist in Sanity) and 3 are
+email server settings in the contact route (to move to environment variables, not Sanity).
+
+Limits: only literal fallbacks are found. Text written directly in JSX, text built in template
+strings (for example the "20 Chillers" badge), `data/*`, `lib/config/*`, the dictionaries and the
+`resolveX` helpers in `lib` need a manual pass in Step 4.
 
 ### Step 2: Failing tests for the new behaviour
 

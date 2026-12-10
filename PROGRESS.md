@@ -376,7 +376,7 @@ Spec: [specs/sanity-single-source.md](specs/sanity-single-source.md)
 
 - [x] Spec written and committed
 - [x] Step 1: parity check (`pnpm verify:parity`): `lib/sanityParity.ts` (unit tested), `scripts/verify-sanity-parity.ts`, and `--emit` on `scripts/seed-sanity.ts`. Production result: 60 seed documents, 1,062 values, 0 missing, 0 differing
-- [ ] Step 1b: inventory of fallbacks inside code (components, `resolveX` helpers, `sanity/lib/data.ts` defaults)
+- [x] Step 1b: `pnpm inventory:fallbacks`. 250 literal fallbacks in components: 226 match Sanity, 5 differ, 19 not in Sanity (16 image URLs that exist in Sanity, 3 email settings). Text in JSX, `data/*`, `lib/config/*`, dictionaries and `resolveX` helpers still need a manual pass in Step 4
 - [ ] Steps 2–8: failing tests, `data.ts` refactor, delete local content, required fields, pre-render and cache, revalidation webhook, backup
 
 Findings from Step 1: the site was reading a stray second `companyProfile` document (old "15+" origins and "40" vehicles) instead of the singleton Studio edits. Backed up to `~/Desktop/nairat-backups/`, deleted on 2026-12-10, and `duplicate-document` now fails the parity check. Privacy, terms and four category pages exist in Sanity but are not covered by the seed.
