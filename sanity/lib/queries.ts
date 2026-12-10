@@ -117,6 +117,8 @@ export const COMPANY_PROFILE_QUERY = defineQuery(`
     _id,
     name,
     whatsapp,
+    addressAr,
+    poBoxAr,
     legalName,
     establishedYear,
     productLinesCount,
@@ -619,3 +621,24 @@ export const TERMS_PAGE_QUERY = defineQuery(`
 
 
 
+
+export const SITE_SETTINGS_QUERY = defineQuery(`
+  *[_id == "siteSettings-singleton"][0] {
+    navigation[]{ label, labelAr, path, "children": children[]{ label, labelAr, path } },
+    headerCtaLabel, headerCtaLabelAr,
+    footerHeadline, footerHeadlineAr,
+    footerCtaLabel, footerCtaLabelAr, footerCtaPath,
+    footerNavigation[]{ label, labelAr, path },
+    socialLinks[]{ platform, url, label, labelAr },
+    copyrightText, copyrightTextAr,
+    privacyLabel, privacyLabelAr,
+    termsLabel, termsLabelAr,
+    designCredit, designCreditAr,
+    breadcrumbHomeLabel, breadcrumbHomeLabelAr,
+    breadcrumbProductsLabel, breadcrumbProductsLabelAr,
+    whatsappLabel, whatsappLabelAr,
+    languageToggleLabel, languageToggleLabelAr,
+    menuToggleLabel, menuToggleLabelAr,
+    productsMenuToggleLabel, productsMenuToggleLabelAr
+  }
+`);

@@ -4,6 +4,7 @@ import { partner } from './documents/partner';
 import { service } from './documents/service';
 import { qualityCert } from './documents/qualityCert';
 import { companyProfile } from './documents/companyProfile';
+import { siteSettings } from './documents/siteSettings';
 import { homePage } from './pages/homePage';
 import { companyPage } from './pages/companyPage';
 import { qualityPage } from './pages/qualityPage';
@@ -20,6 +21,7 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   service,
   qualityCert,
   companyProfile,
+  siteSettings,
   homePage,
   companyPage,
   categoryPage,

@@ -16,6 +16,7 @@ const TAGS_BY_DOCUMENT_TYPE: Record<string, string[]> = {
   service: ['services'],
   qualityCert: ['quality'],
   companyProfile: ['company'],
+  siteSettings: ['siteSettings'],
   homePage: ['homePage'],
   companyPage: ['companyPage'],
   qualityPage: ['qualityPage'],

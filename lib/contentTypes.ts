@@ -46,6 +46,44 @@ export interface InfraMetric {
   labelAr?: string;
 }
 
+export interface NavLink {
+  label: LocalizedText;
+  path: string;
+}
+
+export interface NavItem {
+  label: LocalizedText;
+  /** Absent for a dropdown heading that only opens its children. */
+  path?: string;
+  children: NavLink[];
+}
+
+export interface SocialLink {
+  platform: 'instagram' | 'linkedin';
+  url: string;
+  label: LocalizedText;
+}
+
+export interface SiteSettings {
+  navigation: NavItem[];
+  headerCtaLabel: LocalizedText;
+  footer: {
+    headline: LocalizedText;
+    ctaLabel: LocalizedText;
+    ctaPath: string;
+    navigation: NavLink[];
+    socialLinks: SocialLink[];
+    /** Contains `{year}`; fill it with renderCopyright. */
+    copyright: LocalizedText;
+    privacyLabel: LocalizedText;
+    termsLabel: LocalizedText;
+    designCredit: LocalizedText | null;
+  };
+  breadcrumbs: { home: LocalizedText; products: LocalizedText };
+  whatsappLabel: LocalizedText;
+  accessibility: { languageToggle: LocalizedText; menuToggle: LocalizedText; productsMenuToggle: LocalizedText };
+}
+
 export interface CompanyProfile {
   name: string;
   legalName: string;
@@ -64,7 +102,9 @@ export interface CompanyProfile {
   whatsapp: string;
   contact: {
     address: string;
+    addressAr: string;
     poBox: string;
+    poBoxAr: string;
     phone: string;
     email: string;
   };

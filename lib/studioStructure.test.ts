@@ -117,6 +117,10 @@ test('each page keeps its own lists next to its page document', () => {
   }
 });
 
+test('site-wide settings are one click from the top of Studio', () => {
+  assert.deepEqual(documentsIn(section('Site Settings')), ['siteSettings-singleton']);
+});
+
 test('each product category has its banner document and its own product list', () => {
   const products = section('Our Products');
   for (const slug of PRODUCT_CATEGORY_SLUGS) {

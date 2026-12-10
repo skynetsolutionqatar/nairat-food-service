@@ -156,3 +156,26 @@ test('the partners page no longer carries its own copy of the retail partners', 
   const pageContent = (await content.getPartnersPageContent()) as unknown as Record<string, unknown>;
   assert.equal('retailPartners' in pageContent, false);
 });
+
+test('company profile carries the address and P.O. Box in both languages', async () => {
+  stubFetch({
+    name: 'Nairat',
+    phone: '+974 1',
+    email: 'a@b.c',
+    address: 'Street 37',
+    addressAr: 'شارع 37',
+    poBox: 'P.O. Box 1',
+    poBoxAr: 'ص.ب 1',
+    warehouseArea: '5,000 m²',
+    whatsapp: '+974 2',
+  });
+  const profile = await content.getCompanyProfile();
+  assert.deepEqual(profile.contact, {
+    address: 'Street 37',
+    addressAr: 'شارع 37',
+    poBox: 'P.O. Box 1',
+    poBoxAr: 'ص.ب 1',
+    phone: '+974 1',
+    email: 'a@b.c',
+  });
+});

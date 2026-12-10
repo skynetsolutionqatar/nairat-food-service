@@ -83,6 +83,7 @@ export const structure: StructureResolver = (S) =>
         singleton(S, 'contactPage', 'Page Sections'),
         singleton(S, 'companyProfile', 'Phone, Email & Address (Company Profile)'),
       ]),
+      singleton(S, 'siteSettings', 'Site Settings', 'Site Settings: menu, footer and shared labels'),
       S.divider(),
       singleton(S, 'privacyPage', 'Privacy Policy'),
       singleton(S, 'termsPage', 'Terms & Conditions'),

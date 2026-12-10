@@ -122,10 +122,22 @@ export const companyProfile = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
+      name: 'addressAr',
+      title: 'Physical Address (AR)',
+      type: 'string',
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
       name: 'poBox',
       title: 'Postal Address',
       type: 'string',
       initialValue: 'P.O. Box 64040, Doha, Qatar',
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: 'poBoxAr',
+      title: 'P.O. Box (AR)',
+      type: 'string',
       validation: (rule) => rule.required(),
     }),
   ],

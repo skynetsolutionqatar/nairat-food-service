@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { schemaTypes } from '../sanity/schemaTypes';
 import { client } from '../sanity/lib/client';
 import * as content from '../sanity/lib/data';
+import { getSiteSettings } from '../sanity/lib/siteSettings';
 import { PRODUCT_CATEGORY_SLUGS } from './productCategories';
 import { getTagsForDocument } from './revalidationTags';
 
@@ -39,6 +40,7 @@ async function collectTagsUsedByTheSite(): Promise<Set<string>> {
     () => content.getContactPageContent(),
     () => content.getPrivacyPageContent(),
     () => content.getTermsPageContent(),
+    () => getSiteSettings(),
     ...PRODUCT_CATEGORY_SLUGS.map((slug) => () => content.getCategorySection(slug)),
   ];
   for (const getter of getters) await getter().catch(() => undefined);

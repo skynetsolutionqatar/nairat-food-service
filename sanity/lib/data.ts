@@ -167,7 +167,14 @@ export async function getCompanyProfile(): Promise<CompanyProfile> {
     certifications: data.certifications ?? [],
     certifiedScope: data.certifiedScope,
     whatsapp: data.whatsapp,
-    contact: { address: data.address, poBox: data.poBox, phone: data.phone, email: data.email },
+    contact: {
+      address: data.address,
+      addressAr: data.addressAr,
+      poBox: data.poBox,
+      poBoxAr: data.poBoxAr,
+      phone: data.phone,
+      email: data.email,
+    },
   };
 }
 
