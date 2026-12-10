@@ -36,8 +36,8 @@ export const DEFAULT_INFRA_METRICS: InfraMetric[] = [
   {
     value: companyProfile.warehouseArea,
     valueAr: '5,000 م²',
-    label: 'new temperature-controlled warehouse',
-    labelAr: 'مستودع جديد يتم التحكم في درجة حرارته',
+    label: 'temperature-controlled warehouse',
+    labelAr: 'مستودع مضبوط الحرارة',
   },
   {
     value: companyProfile.fleetVehiclesCount,
