@@ -37,7 +37,6 @@ async function collectTagsUsedByTheSite(): Promise<Set<string>> {
     () => content.getServicesPageContent(),
     () => content.getPartnersPageContent(),
     () => content.getContactPageContent(),
-    () => content.getProductsPageContent(),
     () => content.getPrivacyPageContent(),
     () => content.getTermsPageContent(),
     ...PRODUCT_CATEGORY_SLUGS.map((slug) => () => content.getCategorySection(slug)),
@@ -75,8 +74,8 @@ test('a product edit also refreshes the home page, which shows products in its t
   assert.ok(tags.includes('homePage'));
 });
 
-test('privacy, terms, products and category pages are covered', () => {
-  for (const type of ['privacyPage', 'termsPage', 'productsPage', 'categoryPage']) {
+test('privacy, terms and category pages are covered', () => {
+  for (const type of ['privacyPage', 'termsPage', 'categoryPage']) {
     assert.ok(getTagsForDocument({ _type: type }).includes(type), `${type} does not refresh its own tag`);
   }
 });

@@ -22,8 +22,7 @@ const TAGS_BY_DOCUMENT_TYPE: Record<string, string[]> = {
   servicesPage: ['servicesPage'],
   partnersPage: ['partnersPage'],
   contactPage: ['contactPage'],
-  productsPage: ['productsPage'],
-  categoryPage: ['categoryPage', 'productsPage'],
+  categoryPage: ['categoryPage'],
   privacyPage: ['privacyPage'],
   termsPage: ['termsPage'],
 };

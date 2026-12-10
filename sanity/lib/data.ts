@@ -17,7 +17,6 @@ import {
   SERVICES_PAGE_QUERY,
   PARTNERS_PAGE_QUERY,
   CONTACT_PAGE_QUERY,
-  PRODUCTS_PAGE_QUERY,
   CATEGORY_PAGE_QUERY,
   PRIVACY_PAGE_QUERY,
   TERMS_PAGE_QUERY,
@@ -1070,92 +1069,6 @@ export interface CategorySectionItem {
   heroImageUrl?: string;
 }
 
-export interface ProductsPageContent {
-  bannerTitle: string;
-  bannerTitleAr: string;
-  bannerSubtitle: string;
-  bannerSubtitleAr: string;
-  categorySections: CategorySectionItem[];
-  vegTitle: string;
-  vegTitleAr: string;
-  vegSubtitle: string;
-  vegSubtitleAr: string;
-  vegDescription: string;
-  vegDescriptionAr: string;
-  fruitsTitle: string;
-  fruitsTitleAr: string;
-  fruitsSubtitle: string;
-  fruitsSubtitleAr: string;
-  fruitsDescription: string;
-  fruitsDescriptionAr: string;
-  leafyTitle: string;
-  leafyTitleAr: string;
-  leafySubtitle: string;
-  leafySubtitleAr: string;
-  leafyDescription: string;
-  leafyDescriptionAr: string;
-  specialtyTitle: string;
-  specialtyTitleAr: string;
-  specialtySubtitle: string;
-  specialtySubtitleAr: string;
-  specialtyDescription: string;
-  specialtyDescriptionAr: string;
-}
-
-export async function getProductsPageContent(): Promise<ProductsPageContent> {
-  const data = await fetchDocument<SanityDocument>('productsPage', PRODUCTS_PAGE_QUERY, {}, ['productsPage']);
-  const rawCategories = Array.isArray(data.categorySections) ? data.categorySections : [];
-  const categorySections: CategorySectionItem[] = rawCategories.map(
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    (item: any): CategorySectionItem => ({
-      _key: item._key || item.slug,
-      slug: item.slug,
-      title: item.title || '',
-      titleAr: item.titleAr || item.title || '',
-      subtitle: item.subtitle || '',
-      subtitleAr: item.subtitleAr || '',
-      description: item.description || '',
-      descriptionAr: item.descriptionAr || '',
-      badge: item.badge || 'OUR FRESH FRUIT AND VEGETABLES',
-      badgeAr: item.badgeAr || 'منتجاتنا',
-      heroImageUrl: item.heroImage ? urlForImage(item.heroImage) : undefined,
-    })
-  );
-
-  return {
-    bannerTitle: data.bannerTitle,
-    bannerTitleAr: data.bannerTitleAr,
-    bannerSubtitle: data.bannerSubtitle,
-    bannerSubtitleAr: data.bannerSubtitleAr,
-    categorySections:
-      categorySections,
-    vegTitle: data.vegTitle,
-    vegTitleAr: data.vegTitleAr,
-    vegSubtitle: data.vegSubtitle,
-    vegSubtitleAr: data.vegSubtitleAr,
-    vegDescription: data.vegDescription,
-    vegDescriptionAr: data.vegDescriptionAr,
-    fruitsTitle: data.fruitsTitle,
-    fruitsTitleAr: data.fruitsTitleAr,
-    fruitsSubtitle: data.fruitsSubtitle,
-    fruitsSubtitleAr: data.fruitsSubtitleAr,
-    fruitsDescription: data.fruitsDescription,
-    fruitsDescriptionAr: data.fruitsDescriptionAr,
-    leafyTitle: data.leafyTitle,
-    leafyTitleAr: data.leafyTitleAr,
-    leafySubtitle: data.leafySubtitle,
-    leafySubtitleAr: data.leafySubtitleAr,
-    leafyDescription: data.leafyDescription,
-    leafyDescriptionAr: data.leafyDescriptionAr,
-    specialtyTitle: data.specialtyTitle,
-    specialtyTitleAr: data.specialtyTitleAr,
-    specialtySubtitle: data.specialtySubtitle,
-    specialtySubtitleAr: data.specialtySubtitleAr,
-    specialtyDescription: data.specialtyDescription,
-    specialtyDescriptionAr: data.specialtyDescriptionAr,
-  };
-}
-
 export async function getCategorySection(categorySlug: string): Promise<CategorySectionItem> {
   const catDoc = requireFields(
     'categoryPage',
@@ -1163,7 +1076,7 @@ export async function getCategorySection(categorySlug: string): Promise<Category
       'categoryPage',
       CATEGORY_PAGE_QUERY,
       { id: `categoryPage-${categorySlug}`, slug: categorySlug },
-      ['categoryPage', 'productsPage', `category-${categorySlug}`],
+      ['categoryPage', `category-${categorySlug}`],
     ),
     requiredFieldsFor('categoryPage'),
   );

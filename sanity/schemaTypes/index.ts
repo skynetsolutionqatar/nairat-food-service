@@ -10,7 +10,6 @@ import { qualityPage } from './pages/qualityPage';
 import { servicesPage } from './pages/servicesPage';
 import { partnersPage } from './pages/partnersPage';
 import { contactPage } from './pages/contactPage';
-import { productsPage } from './pages/productsPage';
 import { categoryPage } from './pages/categoryPage';
 import { privacyPage } from './pages/privacyPage';
 import { termsPage } from './pages/termsPage';
@@ -23,7 +22,6 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   companyProfile,
   homePage,
   companyPage,
-  productsPage,
   categoryPage,
   qualityPage,
   servicesPage,

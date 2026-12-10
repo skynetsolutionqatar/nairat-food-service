@@ -74,7 +74,6 @@ const documentGetters: Array<[string, () => Promise<unknown>]> = [
   ['getServicesPageContent', () => content.getServicesPageContent()],
   ['getPartnersPageContent', () => content.getPartnersPageContent()],
   ['getContactPageContent', () => content.getContactPageContent()],
-  ['getProductsPageContent', () => content.getProductsPageContent()],
   ['getCategorySection', () => content.getCategorySection('fruits')],
   ['getPrivacyPageContent', () => content.getPrivacyPageContent()],
   ['getTermsPageContent', () => content.getTermsPageContent()],

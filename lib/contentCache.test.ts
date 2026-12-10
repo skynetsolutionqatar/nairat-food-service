@@ -15,8 +15,8 @@ test('the safety-net timer is one hour', () => {
 
 test('production fetches carry the tags and the shared timer', () => {
   setEnvironment('production');
-  assert.deepEqual(contentFetchOptions(['products', 'productsPage']), {
-    next: { tags: ['products', 'productsPage'], revalidate: CONTENT_REVALIDATE_SECONDS },
+  assert.deepEqual(contentFetchOptions(['products', 'homePage']), {
+    next: { tags: ['products', 'homePage'], revalidate: CONTENT_REVALIDATE_SECONDS },
   });
 });
 

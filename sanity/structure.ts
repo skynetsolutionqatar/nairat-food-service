@@ -1,216 +1,89 @@
-import type { StructureResolver } from 'sanity/structure';
+import type { ListItemBuilder, StructureBuilder, StructureResolver } from 'sanity/structure';
 import { apiVersion } from './env';
+
+/**
+ * Studio navigation: one section per website page. Each section holds the page's own document
+ * and every list that page shows (products, services, certificates, partners), so an editor never
+ * has to know where a piece of content is stored.
+ */
+
+const PRODUCT_CATEGORIES = [
+  { slug: 'vegetables', title: 'Fresh Vegetables' },
+  { slug: 'fruits', title: 'Fresh Fruits' },
+  { slug: 'leafy-herbs', title: 'Leafy & Herbs' },
+  { slug: 'specialty-gourmet', title: 'Specialty & Gourmet' },
+] as const;
+
+function singleton(S: StructureBuilder, type: string, title: string, documentTitle = title): ListItemBuilder {
+  return S.listItem()
+    .title(title)
+    .child(S.document().schemaType(type).documentId(`${type}-singleton`).title(documentTitle));
+}
+
+function documentsOfType(S: StructureBuilder, type: string, title: string, filter?: string): ListItemBuilder {
+  return S.listItem()
+    .title(title)
+    .schemaType(type)
+    .child(
+      S.documentList()
+        .title(title)
+        .apiVersion(apiVersion)
+        .filter(filter ?? `_type == "${type}"`),
+    );
+}
+
+function pageSection(S: StructureBuilder, title: string, items: ListItemBuilder[]): ListItemBuilder {
+  return S.listItem().title(title).child(S.list().title(title).items(items));
+}
+
+function productCategory(S: StructureBuilder, slug: string, title: string): ListItemBuilder {
+  return pageSection(S, title, [
+    S.listItem()
+      .title('Banner & Headings')
+      .child(
+        S.document()
+          .schemaType('categoryPage')
+          .documentId(`categoryPage-${slug}`)
+          .title(`${title}: Banner & Headings`),
+      ),
+    documentsOfType(S, 'product', 'Products', `_type == "product" && category == "${slug}"`),
+  ]);
+}
 
 export const structure: StructureResolver = (S) =>
   S.list()
     .title('Nairat Food Services CMS')
     .items([
-      // 1. Pages (Section-Wise Content)
-      S.listItem()
-        .title('Pages & Section Content')
-        .child(
-          S.list()
-            .title('Pages & Section Content')
-            .items([
-              S.listItem()
-                .title('Home Page')
-                .child(
-                  S.document()
-                    .schemaType('homePage')
-                    .documentId('homePage-singleton')
-                    .title('Home Page Sections')
-                ),
-              S.listItem()
-                .title('Company Page')
-                .child(
-                  S.document()
-                    .schemaType('companyPage')
-                    .documentId('companyPage-singleton')
-                    .title('Company Page Sections')
-                ),
-              // Our Products with subcategory pages (Fresh Vegetables, Fresh Fruits, Leafy & Herbs, Specialty & Gourmet)
-              S.listItem()
-                .title('Our Products')
-                .child(
-                  S.list()
-                    .title('Product Category Pages')
-                    .items([
-                      S.listItem()
-                        .title('Fresh Vegetables')
-                        .child(
-                          S.list()
-                            .title('Fresh Vegetables Page')
-                            .items([
-                              S.listItem()
-                                .title('Page Banner & Heading')
-                                .child(
-                                  S.document()
-                                    .schemaType('categoryPage')
-                                    .documentId('categoryPage-vegetables')
-                                    .title('Fresh Vegetables — Banner & Headings')
-                                ),
-                              S.listItem()
-                                .title('Products (11)')
-                                .schemaType('product')
-                                .child(
-                                  S.documentList()
-                                    .title('Fresh Vegetables Products')
-                                    .apiVersion(apiVersion)
-                                    .filter('_type == "product" && category == "vegetables"')
-                                ),
-                            ])
-                        ),
-                      S.listItem()
-                        .title('Fresh Fruits')
-                        .child(
-                          S.list()
-                            .title('Fresh Fruits Page')
-                            .items([
-                              S.listItem()
-                                .title('Page Banner & Heading')
-                                .child(
-                                  S.document()
-                                    .schemaType('categoryPage')
-                                    .documentId('categoryPage-fruits')
-                                    .title('Fresh Fruits — Banner & Headings')
-                                ),
-                              S.listItem()
-                                .title('Products (8)')
-                                .schemaType('product')
-                                .child(
-                                  S.documentList()
-                                    .title('Fresh Fruits Products')
-                                    .apiVersion(apiVersion)
-                                    .filter('_type == "product" && category == "fruits"')
-                                ),
-                            ])
-                        ),
-                      S.listItem()
-                        .title('Leafy & Herbs')
-                        .child(
-                          S.list()
-                            .title('Leafy & Herbs Page')
-                            .items([
-                              S.listItem()
-                                .title('Page Banner & Heading')
-                                .child(
-                                  S.document()
-                                    .schemaType('categoryPage')
-                                    .documentId('categoryPage-leafy-herbs')
-                                    .title('Leafy & Herbs — Banner & Headings')
-                                ),
-                              S.listItem()
-                                .title('Products (8)')
-                                .schemaType('product')
-                                .child(
-                                  S.documentList()
-                                    .title('Leafy & Herbs Products')
-                                    .apiVersion(apiVersion)
-                                    .filter('_type == "product" && category == "leafy-herbs"')
-                                ),
-                            ])
-                        ),
-                      S.listItem()
-                        .title('Specialty & Gourmet')
-                        .child(
-                          S.list()
-                            .title('Specialty & Gourmet Page')
-                            .items([
-                              S.listItem()
-                                .title('Page Banner & Heading')
-                                .child(
-                                  S.document()
-                                    .schemaType('categoryPage')
-                                    .documentId('categoryPage-specialty-gourmet')
-                                    .title('Specialty & Gourmet — Banner & Headings')
-                                ),
-                              S.listItem()
-                                .title('Products (7)')
-                                .schemaType('product')
-                                .child(
-                                  S.documentList()
-                                    .title('Specialty & Gourmet Products')
-                                    .apiVersion(apiVersion)
-                                    .filter('_type == "product" && category == "specialty-gourmet"')
-                                ),
-                            ])
-                        ),
-                    ])
-                ),
-              S.listItem()
-                .title('Sourcing & Quality Page')
-                .child(
-                  S.document()
-                    .schemaType('qualityPage')
-                    .documentId('qualityPage-singleton')
-                    .title('Sourcing & Quality Sections')
-                ),
-              S.listItem()
-                .title('Services Page')
-                .child(
-                  S.document()
-                    .schemaType('servicesPage')
-                    .documentId('servicesPage-singleton')
-                    .title('Services Page Sections')
-                ),
-              S.listItem()
-                .title('Partners Page')
-                .child(
-                  S.document()
-                    .schemaType('partnersPage')
-                    .documentId('partnersPage-singleton')
-                    .title('Partners Page Sections')
-                ),
-              S.listItem()
-                .title('Contact Us Page')
-                .child(
-                  S.document()
-                    .schemaType('contactPage')
-                    .documentId('contactPage-singleton')
-                    .title('Contact Us Page Sections')
-                ),
-              S.listItem()
-                .title('Privacy Policy Page')
-                .child(
-                  S.document()
-                    .schemaType('privacyPage')
-                    .documentId('privacyPage-singleton')
-                    .title('Privacy Policy Content & Sections')
-                ),
-              S.listItem()
-                .title('Terms & Conditions Page')
-                .child(
-                  S.document()
-                    .schemaType('termsPage')
-                    .documentId('termsPage-singleton')
-                    .title('Terms & Conditions Content & Sections')
-                ),
-            ])
-        ),
-
+      pageSection(S, 'Home', [
+        singleton(S, 'homePage', 'Page Sections'),
+        documentsOfType(S, 'partner', 'Partner Logos'),
+      ]),
+      pageSection(S, 'Company', [
+        singleton(S, 'companyPage', 'Page Sections'),
+        singleton(S, 'companyProfile', 'Company Profile & Numbers'),
+      ]),
+      pageSection(
+        S,
+        'Our Products',
+        PRODUCT_CATEGORIES.map(({ slug, title }) => productCategory(S, slug, title)),
+      ),
+      pageSection(S, 'Sourcing & Quality', [
+        singleton(S, 'qualityPage', 'Page Sections'),
+        documentsOfType(S, 'qualityCert', 'Quality Certificates'),
+      ]),
+      pageSection(S, 'Services', [
+        singleton(S, 'servicesPage', 'Page Banner'),
+        documentsOfType(S, 'service', 'Service Cards'),
+      ]),
+      pageSection(S, 'Partners', [
+        singleton(S, 'partnersPage', 'Page Sections'),
+        documentsOfType(S, 'partner', 'Partner Organisations'),
+      ]),
+      pageSection(S, 'Contact Us', [
+        singleton(S, 'contactPage', 'Page Sections'),
+        singleton(S, 'companyProfile', 'Phone, Email & Address (Company Profile)'),
+      ]),
       S.divider(),
-
-      // 2. Catalogs & Collections
-      S.listItem()
-        .title('Catalogs & Collections')
-        .child(
-          S.list()
-            .title('Catalogs & Collections')
-            .items([
-              S.documentTypeListItem('service').title('Commercial Services (6)'),
-              S.documentTypeListItem('qualityCert').title('Quality Accreditations (2)'),
-            ])
-        ),
-
-      S.divider(),
-
-      // 3. Master Corporate Information
-      S.listItem()
-        .title('Company Profile & Metrics')
-        .child(
-          S.document()
-            .schemaType('companyProfile')
-            .documentId('companyProfile-singleton')
-            .title('Corporate Profile & Metrics')
-        ),
+      singleton(S, 'privacyPage', 'Privacy Policy'),
+      singleton(S, 'termsPage', 'Terms & Conditions'),
     ]);
