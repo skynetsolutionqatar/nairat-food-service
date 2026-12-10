@@ -1,4 +1,9 @@
-import { homeQualityCertificates, homeQualitySteps, type HomeQualityStep } from '../data/homeQuality';
+export interface HomeQualityStep {
+  title: string;
+  titleAr: string;
+  description: string;
+  descriptionAr: string;
+}
 
 type RawStep = Partial<HomeQualityStep> | null | undefined;
 
@@ -12,14 +17,12 @@ function toStep(raw: RawStep): HomeQualityStep | null {
   };
 }
 
-/** Maps Sanity rows to quality steps, falling back to the local steps. */
+/** Maps Sanity rows to quality steps. Rows without a title are skipped. */
 export function resolveQualitySteps(rows: RawStep[] | null | undefined): HomeQualityStep[] {
-  const steps = (rows ?? []).map(toStep).filter((step): step is HomeQualityStep => step !== null);
-  return steps.length > 0 ? steps : homeQualitySteps;
+  return (rows ?? []).map(toStep).filter((step): step is HomeQualityStep => step !== null);
 }
 
-/** Keeps non-empty certificate labels, falling back to the local labels. */
+/** Keeps non-empty certificate labels. */
 export function resolveQualityCertificates(labels: (string | null)[] | null | undefined): string[] {
-  const kept = (labels ?? []).map((label) => label?.trim() ?? '').filter(Boolean);
-  return kept.length > 0 ? kept : homeQualityCertificates;
+  return (labels ?? []).map((label) => label?.trim() ?? '').filter(Boolean);
 }

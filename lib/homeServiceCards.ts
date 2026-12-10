@@ -1,21 +1,25 @@
-import { homeServiceCards, type HomeServiceCard } from '../data/homeServiceCards';
+export interface HomeServiceCard {
+  title: string;
+  titleAr: string;
+  description: string;
+  descriptionAr: string;
+  imageUrl: string;
+}
 
 type RawCard = Partial<HomeServiceCard> | null | undefined;
 
-function toCard(raw: RawCard, index: number): HomeServiceCard | null {
-  if (!raw?.title) return null;
-  const fallback = homeServiceCards[index];
+function toCard(raw: RawCard): HomeServiceCard | null {
+  if (!raw?.title || !raw.imageUrl) return null;
   return {
     title: raw.title,
     titleAr: raw.titleAr || raw.title,
     description: raw.description || '',
     descriptionAr: raw.descriptionAr || raw.description || '',
-    imageUrl: raw.imageUrl || fallback?.imageUrl || homeServiceCards[0].imageUrl,
+    imageUrl: raw.imageUrl,
   };
 }
 
-/** Maps Sanity rows to home service cards, falling back to the local cards. */
+/** Maps Sanity rows to home service cards. Rows without a title or image are skipped. */
 export function resolveHomeServiceCards(rows: RawCard[] | null | undefined): HomeServiceCard[] {
-  const cards = (rows ?? []).map(toCard).filter((card): card is HomeServiceCard => card !== null);
-  return cards.length > 0 ? cards : homeServiceCards;
+  return (rows ?? []).map(toCard).filter((card): card is HomeServiceCard => card !== null);
 }

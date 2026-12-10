@@ -8,12 +8,12 @@ import { MarkedText } from '@/components/ui/Highlight';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { useLocale } from '@/context/LocaleContext';
 import { strengthDefinitions, StrengthDefinition } from '@/data/strengths';
-import { CompanyProfile, companyProfile as defaultCompany } from '@/lib/config/company';
+import type { CompanyProfile } from '@/lib/contentTypes';
 import { useSectionReveal } from '@/lib/useSectionReveal';
 import type { HomePageContent } from '@/sanity/lib/data';
 
 interface StrengthsProps {
-  company?: CompanyProfile;
+  company: CompanyProfile;
   content: HomePageContent;
 }
 
@@ -61,7 +61,7 @@ function StrengthCard({ strength, profile, content }: StrengthCardProps) {
 export function Strengths({ company, content }: StrengthsProps) {
   const containerRef = useRef<HTMLElement>(null);
   const { locale } = useLocale();
-  const profile = company || defaultCompany;
+  const profile = company;
   const text = copy[locale];
   const eyebrow = (locale === 'ar' ? content.strengthsEyebrowAr : content.strengthsEyebrow) || text.eyebrow;
   const lead = (locale === 'ar' ? content.strengthsLeadAr : content.strengthsLead) || text.lead;

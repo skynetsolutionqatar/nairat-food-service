@@ -34,7 +34,7 @@ export default async function ArabicContactPage(): Promise<React.ReactNode> {
     <div className="flex flex-col min-h-screen bg-white">
       {/* 1. Header Banner */}
       <PageBanner
-        title={contactContent.bannerTitleAr || 'اتصل بنا'}
+        title={contactContent.bannerTitleAr}
         breadcrumbs={[
           { label: 'الرئيسية', href: '/ar' },
           { label: 'اتصل بنا' },

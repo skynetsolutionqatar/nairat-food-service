@@ -7,7 +7,6 @@ import { gsap, useGSAP } from '@/lib/gsap';
 import { SectionEyebrow } from '@/components/ui/SectionEyebrow';
 import { useLocale } from '@/context/LocaleContext';
 import type { CompanyPageContent } from '@/sanity/lib/data';
-import { companyCertificates, companyImageAlts } from '@/data/pageImageAlts';
 
 interface CompanyQualityProps {
   content: CompanyPageContent;
@@ -53,7 +52,7 @@ export function CompanyQuality({ content }: CompanyQualityProps) {
     ? content.qualityBadgeSubtextAr
     : content.qualityBadgeSubtext;
 
-  const certificates = content.qualityCertificates ?? companyCertificates;
+  const certificates = content.qualityCertificates ?? [];
 
   useGSAP(() => {
     const section = sectionRef.current;
@@ -91,7 +90,7 @@ export function CompanyQuality({ content }: CompanyQualityProps) {
               <div className="relative rounded-2xl overflow-hidden shadow-md aspect-[4/3] bg-neutral-100 border border-neutral-200/80">
                 <Image
                   src={imageUrl}
-                  alt={(content.qualityImageAlt ?? companyImageAlts.quality)[locale]}
+                  alt={content.qualityImageAlt[locale]}
                   fill
                   className="object-cover"
                   sizes="(max-width: 1024px) 100vw, 450px"

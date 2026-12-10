@@ -21,15 +21,12 @@ import {
   PRIVACY_PAGE_QUERY,
   TERMS_PAGE_QUERY,
 } from './queries';
-import type { ProductItem } from '@/data/products';
-import type { PartnerItem } from '@/data/partners';
-import type { HomeServiceCard } from '@/data/homeServiceCards';
+import type { CompanyProfile, InfraMetric, PartnerItem, ProductItem } from '@/lib/contentTypes';
+import type { HomeServiceCard } from '@/lib/homeServiceCards';
 import { resolveHomeServiceCards } from '@/lib/homeServiceCards';
 import { resolveImageAlt, type LocalizedText } from '@/lib/imageAlt';
-import type { HomeQualityStep } from '@/data/homeQuality';
+import type { HomeQualityStep } from '@/lib/homeQuality';
 import { resolveQualityCertificates, resolveQualitySteps } from '@/lib/homeQuality';
-import { CompanyProfile, companyProfile } from '@/lib/config/company';
-import type { InfraMetric } from '@/lib/config/infrastructure';
 
 export interface ServiceData {
   id: string;
@@ -107,34 +104,29 @@ function toPartnerItem(doc: SanityDocument): PartnerItem {
   };
 }
 
-/** Fetch the company profile. Local config still supplies fields Sanity does not model. */
+/** Fetch the company profile. */
 export async function getCompanyProfile(): Promise<CompanyProfile> {
   const data = requireFields(
     'companyProfile',
     await fetchDocument<SanityDocument>('companyProfile', COMPANY_PROFILE_QUERY, {}, ['company']),
-    ['name'],
+    ['name', 'phone', 'email', 'address', 'poBox', 'warehouseArea'],
   );
   return {
-    ...companyProfile,
-    name: data.name || companyProfile.name,
-    legalName: data.legalName || companyProfile.legalName,
-    productLinesCount: data.productLinesCount || companyProfile.productLinesCount,
-    originCountriesCore: data.originCountriesCore || companyProfile.originCountriesCore,
-    dailyVolumeTonnes: data.dailyVolumeTonnes || companyProfile.dailyVolumeTonnes,
-    retailBranchesSupplied: data.retailBranchesSupplied || companyProfile.retailBranchesSupplied,
-    warehouseArea: data.warehouseArea || companyProfile.warehouseArea,
-    warehouseLocation: data.warehouseLocation || companyProfile.warehouseLocation,
-    fleetVehiclesCount: data.fleetVehiclesCount || companyProfile.fleetVehiclesCount,
-    teamSize: data.teamSize || companyProfile.teamSize,
-    certifications: data.certifications || companyProfile.certifications,
-    certifiedScope: data.certifiedScope || companyProfile.certifiedScope,
-    contact: {
-      ...companyProfile.contact,
-      phone: data.phone || companyProfile.contact.phone,
-      email: data.email || companyProfile.contact.email,
-      address: data.address || companyProfile.contact.address,
-      poBox: data.poBox || companyProfile.contact.poBox,
-    },
+    name: data.name,
+    legalName: data.legalName,
+    establishedYear: data.establishedYear,
+    productLinesCount: data.productLinesCount,
+    dailyVolumeTonnes: data.dailyVolumeTonnes,
+    retailBranchesSupplied: data.retailBranchesSupplied,
+    warehouseArea: data.warehouseArea,
+    warehouseLocation: data.warehouseLocation,
+    fleetVehiclesCount: data.fleetVehiclesCount,
+    teamSize: data.teamSize,
+    originCountriesCore: data.originCountriesCore,
+    originCountriesGlobal: data.originCountriesGlobal,
+    certifications: data.certifications ?? [],
+    certifiedScope: data.certifiedScope,
+    contact: { address: data.address, poBox: data.poBox, phone: data.phone, email: data.email },
   };
 }
 

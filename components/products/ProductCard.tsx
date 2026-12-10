@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Image from 'next/image';
-import { ProductItem } from '@/data/products';
+import { ProductItem } from '@/lib/contentTypes';
 import { useLocale } from '@/context/LocaleContext';
 
 interface ProductCardProps {

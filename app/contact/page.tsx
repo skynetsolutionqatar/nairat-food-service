@@ -34,7 +34,7 @@ export default async function ContactPage(): Promise<React.ReactNode> {
     <div className="flex flex-col min-h-screen bg-white">
       {/* 1. Header Banner */}
       <PageBanner
-        title={contactContent.bannerTitle || 'Contact Us'}
+        title={contactContent.bannerTitle}
         breadcrumbs={[
           { label: 'Home', href: '/' },
           { label: 'Contact Us' },

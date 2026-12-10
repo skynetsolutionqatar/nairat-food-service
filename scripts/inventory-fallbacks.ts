@@ -4,7 +4,7 @@
  *
  * Usage:
  *   pnpm inventory:fallbacks            summary and the fields Sanity lacks
- *   pnpm inventory:fallbacks --all      also list fallbacks that differ from Sanity
+ *   pnpm inventory:fallbacks --all      also list fallbacks that differ from, or equal, Sanity
  */
 import fs from 'fs';
 import path from 'path';
@@ -69,7 +69,10 @@ async function main(): Promise<void> {
     .forEach(([file, total]) => console.log(`  ${missing.get(file) ?? 0} / ${total}  ${file}`));
 
   printItems('NOT IN SANITY: removing the fallback would blank this text', byStatus('not-in-sanity'));
-  if (process.argv.includes('--all')) printItems('DIFFERS from Sanity: Sanity wins today', byStatus('differs'));
+  if (process.argv.includes('--all')) {
+    printItems('DIFFERS from Sanity: Sanity wins today', byStatus('differs'));
+    printItems('SAME as Sanity: safe to delete', byStatus('same'));
+  }
 }
 
 main().catch((error) => {

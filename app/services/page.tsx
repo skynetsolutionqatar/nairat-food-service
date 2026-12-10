@@ -33,7 +33,7 @@ export default async function ServicesPage(): Promise<React.ReactNode> {
     <div className="flex flex-col min-h-screen bg-white">
       {/* 1. Header Banner */}
       <PageBanner
-        title={servicesContent.bannerTitle || 'Our Services'}
+        title={servicesContent.bannerTitle}
         breadcrumbs={[
           { label: 'Home', href: '/' },
           { label: 'Our Services' },

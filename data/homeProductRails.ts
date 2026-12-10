@@ -1,4 +1,5 @@
-import { productCategoriesData, ProductItem } from '@/data/products';
+import { productCategoriesData } from '@/data/products';
+import type { ProductItem } from '@/lib/contentTypes';
 
 export interface ProductRail {
   slug: 'fruits' | 'vegetables' | 'leafy-herbs' | 'specialty-gourmet';

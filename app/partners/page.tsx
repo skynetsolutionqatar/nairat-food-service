@@ -5,7 +5,7 @@ import { PartnerRetail } from '@/components/partners/PartnerRetail';
 import { PartnerLocalGrid } from '@/components/partners/PartnerLocalGrid';
 import { PartnerCountryGrid } from '@/components/partners/PartnerCountryGrid';
 import { Cta } from '@/components/modules/Cta';
-import { getPartners, getPartnersPageContent, getHomePageContent } from '@/sanity/lib/data';
+import { getPartnersPageContent, getHomePageContent } from '@/sanity/lib/data';
 
 export const revalidate = 60;
 
@@ -26,16 +26,13 @@ export const metadata: Metadata = {
 
 export default async function PartnersPage(): Promise<React.ReactNode> {
   const homeContent = await getHomePageContent();
-  const [partners, partnersContent] = await Promise.all([
-    getPartners(),
-    getPartnersPageContent(),
-  ]);
+  const partnersContent = await getPartnersPageContent();
 
   return (
     <div className="flex flex-col min-h-screen bg-white">
       {/* 1. Header Banner */}
       <PageBanner
-        title={partnersContent.bannerTitle || 'Partners'}
+        title={partnersContent.bannerTitle}
         breadcrumbs={[
           { label: 'Home', href: '/' },
           { label: 'Partners' },
@@ -43,7 +40,7 @@ export default async function PartnersPage(): Promise<React.ReactNode> {
       />
 
       {/* 2. Retail & Online Grocery Groups Logo Grid */}
-      <PartnerRetail partners={partners} content={partnersContent} />
+      <PartnerRetail content={partnersContent} />
 
       {/* 3. Strategic Local Agriculture: Mahaseel Partnership */}
       <PartnerLocalGrid content={partnersContent} />

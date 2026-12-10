@@ -9,7 +9,7 @@ import { SectionHeading } from '@/components/ui/SectionHeading';
 import { useLocale } from '@/context/LocaleContext';
 import { useSectionReveal } from '@/lib/useSectionReveal';
 import type { HomePageContent } from '@/sanity/lib/data';
-import { homeServiceCards, type HomeServiceCard } from '@/data/homeServiceCards';
+import type { HomeServiceCard } from '@/lib/homeServiceCards';
 
 const accentPhrases = ['Every Scale.', 'كل المستويات.'];
 
@@ -54,7 +54,7 @@ export function Services({ content }: ServicesProps) {
     (isAr ? content.servicesTitleAr : content.servicesTitle) ||
     (isAr ? 'إمداد المنتجات الطازجة على كل المستويات.' : 'Fresh Fruit and Vegetable Supply at Every Scale.');
 
-  const cards = content.servicesCards ?? homeServiceCards;
+  const cards = content.servicesCards ?? [];
 
   useSectionReveal(containerRef, ['.service-header-item', '.service-card-item']);
 

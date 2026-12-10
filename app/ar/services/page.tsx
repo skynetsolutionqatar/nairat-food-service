@@ -33,7 +33,7 @@ export default async function ArabicServicesPage(): Promise<React.ReactNode> {
     <div className="flex flex-col min-h-screen bg-white">
       {/* 1. Header Banner */}
       <PageBanner
-        title={servicesContent.bannerTitleAr || 'خدماتنا'}
+        title={servicesContent.bannerTitleAr}
         breadcrumbs={[
           { label: 'الرئيسية', href: '/ar' },
           { label: 'خدماتنا' },

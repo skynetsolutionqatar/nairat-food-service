@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { PageBanner } from '@/components/ui/PageBanner';
 import { ProductGrid } from '@/components/products/ProductGrid';
 import { Cta } from '@/components/modules/Cta';
-import { productCategoriesData } from '@/data/products';
+import { PRODUCT_CATEGORY_SLUGS, isProductCategorySlug } from '@/lib/productCategories';
 import { getProducts, getCategorySection, getHomePageContent } from '@/sanity/lib/data';
 
 interface PageProps {
@@ -14,25 +14,16 @@ interface PageProps {
 export const revalidate = 60;
 
 export function generateStaticParams() {
-  return Object.keys(productCategoriesData).map((slug) => ({
-    category: slug,
-  }));
+  return PRODUCT_CATEGORY_SLUGS.map((category) => ({ category }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { category } = await params;
-  const data = productCategoriesData[category];
-
-  if (!data) {
-    return {
-      title: 'Our Products — Nairat Food Services Qatar',
-      description: 'Explore Nairat Food Services fresh fruit and vegetable lines across Qatar.',
-    };
-  }
+  if (!isProductCategorySlug(category)) notFound();
 
   const categorySection = await getCategorySection(category);
-  const displayTitle = categorySection?.title || data.title;
-  const displayDesc = categorySection?.description || data.description;
+  const displayTitle = categorySection.title;
+  const displayDesc = categorySection.description || undefined;
 
   return {
     title: `${displayTitle} — Nairat Food Services Qatar`,
@@ -40,7 +31,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     openGraph: {
       title: `${displayTitle} — Nairat Food Services Qatar`,
       description: displayDesc,
-      url: `https://nairatfoodservices.com/products/${data.slug}`,
+      url: `https://nairatfoodservices.com/products/${category}`,
       siteName: 'Nairat Food Services',
       locale: 'en_US',
       type: 'website',
@@ -51,19 +42,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function ProductCategoryPage({ params }: PageProps): Promise<React.ReactNode> {
   const homeContent = await getHomePageContent();
   const { category } = await params;
-  const data = productCategoriesData[category];
-
-  if (!data) {
-    notFound();
-  }
+  if (!isProductCategorySlug(category)) notFound();
 
   const [products, categorySection] = await Promise.all([
     getProducts(category),
     getCategorySection(category),
   ]);
 
-  const displayCategoryTitle = categorySection?.title || data.title;
-  const categoryData = { ...data, title: displayCategoryTitle, products };
+  const displayCategoryTitle = categorySection.title;
+  const categoryData = { slug: category, products };
 
   return (
     <div className="flex flex-col min-h-screen bg-white">

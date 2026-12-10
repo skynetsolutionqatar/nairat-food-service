@@ -5,11 +5,11 @@ import { SectionEyebrow } from '@/components/ui/SectionEyebrow';
 import { MapPin, Navigation, Clock, Warehouse, ShieldCheck } from 'lucide-react';
 import { gsap, useGSAP } from '@/lib/gsap';
 import { useLocale } from '@/context/LocaleContext';
-import { CompanyProfile, companyProfile as defaultCompany } from '@/lib/config/company';
+import type { CompanyProfile } from '@/lib/contentTypes';
 import type { ContactPageContent } from '@/sanity/lib/data';
 
 interface ContactMapProps {
-  company?: CompanyProfile;
+  company: CompanyProfile;
   content: ContactPageContent;
 }
 
@@ -17,7 +17,7 @@ export function ContactMap({ company, content }: ContactMapProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const { locale } = useLocale();
   const isAr = locale === 'ar';
-  const profile = company || defaultCompany;
+  const profile = company;
 
   const eyebrow = isAr
     ? content.facilityEyebrowAr

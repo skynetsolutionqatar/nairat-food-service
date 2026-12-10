@@ -1,11 +1,11 @@
 'use client';
 
 import React from 'react';
-import { ProductCategoryData } from '@/data/products';
+import type { ProductItem } from '@/lib/contentTypes';
 import { ProductCard } from './ProductCard';
 
 interface ProductGridProps {
-  category: ProductCategoryData;
+  category: { slug: string; products: ProductItem[] };
 }
 
 export function ProductGrid({ category }: ProductGridProps) {

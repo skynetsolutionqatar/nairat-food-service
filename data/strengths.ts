@@ -1,6 +1,6 @@
 import type { LucideIcon } from 'lucide-react';
 import { Globe, Refrigerator, Truck, Warehouse } from 'lucide-react';
-import type { CompanyProfile } from '@/lib/config/company';
+import type { CompanyProfile } from '@/lib/contentTypes';
 import type { HomePageContent } from '@/sanity/lib/data';
 
 interface Localized {

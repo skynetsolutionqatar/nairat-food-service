@@ -5,7 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import { useLocale } from '@/context/LocaleContext';
-import type { ProductItem } from '@/data/products';
+import type { ProductItem } from '@/lib/contentTypes';
 import type { ProductRail } from '@/data/homeProductRails';
 
 const toneStyles: Record<ProductRail['tone'], string> = {

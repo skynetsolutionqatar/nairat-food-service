@@ -36,7 +36,7 @@ export default async function ArabicCompanyPage() {
     <div className="flex flex-col min-h-screen bg-white">
       {/* 1. Header Banner */}
       <PageBanner
-        title={companyContent.bannerTitleAr || 'الشركة'}
+        title={companyContent.bannerTitleAr}
         breadcrumbs={[
           { label: 'الرئيسية', href: '/ar' },
           { label: 'الشركة' },

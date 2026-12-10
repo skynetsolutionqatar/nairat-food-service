@@ -36,7 +36,7 @@ export default async function ArabicQualityPage(): Promise<React.ReactNode> {
     <div className="flex flex-col min-h-screen bg-white">
       {/* 1. Header Banner */}
       <PageBanner
-        title={qualityContent.bannerTitleAr || 'التوريد والجودة'}
+        title={qualityContent.bannerTitleAr}
         breadcrumbs={[
           { label: 'الرئيسية', href: '/ar' },
           { label: 'التوريد والجودة' },

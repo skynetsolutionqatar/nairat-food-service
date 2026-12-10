@@ -36,7 +36,7 @@ export default async function QualityPage(): Promise<React.ReactNode> {
     <div className="flex flex-col min-h-screen bg-white">
       {/* 1. Header Banner */}
       <PageBanner
-        title={qualityContent.bannerTitle || 'Sourcing & Quality'}
+        title={qualityContent.bannerTitle}
         breadcrumbs={[
           { label: 'Home', href: '/' },
           { label: 'Sourcing & Quality' },

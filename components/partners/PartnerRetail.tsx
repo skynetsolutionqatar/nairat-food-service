@@ -6,11 +6,9 @@ import { gsap, useGSAP } from '@/lib/gsap';
 import { SectionEyebrow } from '@/components/ui/SectionEyebrow';
 import { useLocale } from '@/context/LocaleContext';
 
-import { partnerLogos, PartnerItem } from '@/data/partners';
 
 import type { PartnersPageContent } from '@/sanity/lib/data';
 
-const retailPartners = partnerLogos.filter((partner) => partner.id !== 'mahaseel');
 
 // Logos ship with very different aspect ratios (and some have built-in padding), so a
 // single box makes square/portrait marks look tiny next to wide wordmarks. Each box is
@@ -30,16 +28,11 @@ function logoBoxClass(partner: { id?: string; name?: string }): string {
 }
 
 interface PartnerRetailProps {
-  partners?: PartnerItem[];
   content: PartnersPageContent;
 }
 
-export function PartnerRetail({ partners, content }: PartnerRetailProps): React.ReactNode {
-  const activePartners = (content.retailPartners && content.retailPartners.length > 0)
-    ? content.retailPartners
-    : (partners && partners.length > 0
-      ? partners.filter((p) => p.id !== 'mahaseel')
-      : retailPartners);
+export function PartnerRetail({ content }: PartnerRetailProps): React.ReactNode {
+  const activePartners = content.retailPartners ?? [];
 
   const sectionRef = useRef<HTMLElement>(null);
   const { locale } = useLocale();

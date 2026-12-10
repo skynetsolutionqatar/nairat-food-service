@@ -9,7 +9,6 @@ import { cn } from '@/lib/utils';
 import { useLocale } from '@/context/LocaleContext';
 import { useSectionReveal } from '@/lib/useSectionReveal';
 import type { HomePageContent } from '@/sanity/lib/data';
-import { homeQualityCertificates, homeQualitySteps, homeQualityText } from '@/data/homeQuality';
 
 const pillStyles = ['bg-lime text-ink', 'bg-white text-ink'];
 
@@ -23,10 +22,10 @@ export function QualityTimeline({ content }: QualityTimelineProps) {
   const containerRef = useRef<HTMLElement>(null);
   const { locale } = useLocale();
   const isAr = locale === 'ar';
-  const steps = content.qualitySteps ?? homeQualitySteps;
-  const certificates = content.qualityCertificates ?? homeQualityCertificates;
-  const note = (isAr ? content.qualityCertifiedNoteAr : content.qualityCertifiedNote) || (isAr ? homeQualityText.certifiedNoteAr : homeQualityText.certifiedNote);
-  const ctaText = (isAr ? content.qualityCtaTextAr : content.qualityCtaText) || (isAr ? homeQualityText.ctaTextAr : homeQualityText.ctaText);
+  const steps = content.qualitySteps ?? [];
+  const certificates = content.qualityCertificates ?? [];
+  const note = (isAr ? content.qualityCertifiedNoteAr : content.qualityCertifiedNote);
+  const ctaText = (isAr ? content.qualityCtaTextAr : content.qualityCtaText);
 
   const eyebrow =
     (isAr ? content.qualityEyebrowAr : content.qualityEyebrow) || (isAr ? 'الشهادات والجودة' : 'CERTIFICATIONS & QUALITY');

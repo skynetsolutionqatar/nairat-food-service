@@ -36,7 +36,7 @@ export default async function CompanyPage() {
     <div className="flex flex-col min-h-screen bg-white">
       {/* 1. Header Banner */}
       <PageBanner
-        title={companyContent.bannerTitle || 'Company'}
+        title={companyContent.bannerTitle}
         breadcrumbs={[
           { label: 'Home', href: '/' },
           { label: 'Company' },
