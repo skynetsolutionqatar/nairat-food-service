@@ -381,12 +381,17 @@ Spec: [specs/sanity-single-source.md](specs/sanity-single-source.md)
 - [x] Step 3: `sanity/lib/data.ts` refactor (2,700 to about 1,500 lines). A failed fetch, a missing document or an empty list throws (`ContentFetchError`); Sanity lists replace local ones; every query goes through `fetchDocument` / `fetchList` with tags and one shared timer (`CONTENT_REVALIDATE_SECONDS`, 3600). Local default objects, the product-category helper and the productsPage fallback deleted. Verified: 101 tests green, production build renders all 33 pages, and the visible text and images of all 28 HTML pages are identical to the previous build
 - [x] Step 4a/4b: removed 261 literal text fallbacks, every local image-alt, list, company-profile and category fallback. `content` props are now required; page images are required fields (the read throws if one is missing). `resolveX` helpers keep only normalisation. Product category pages read Sanity only (`lib/productCategories.ts` holds the four route slugs). Visible text, images and meta tags of all 28 pages compared before and after: identical, except the meta description of `/products/vegetables` (see below)
 - [x] Step 4c: home product tiles (`homePage.productRails`, product references), strengths card descriptions and the WhatsApp number (`companyProfile.whatsapp`) moved into Sanity with a one-off migration (backup in `~/Desktop/nairat-backups/`). Deleted `data/`, `lib/config/`, all seed, parity and inventory scripts. The company profile query now reads the singleton by ID. Verified: 85 tests green, and all 28 pages identical in text, images and meta tags before and after
-- [ ] Steps 5–8: required fields in Studio, pre-render and cache, revalidation webhook, backup
+- [x] Step 5: `sanity/lib/requiredFields.ts` lists what each page needs; the data layer refuses to load without it (also per list item), and a test checks the Studio schema marks every one of those fields required. Category pages also require subtitle, badge and banner
+- [x] Step 6: all 33 pages pre-rendered with one shared one-hour timer (`CONTENT_REVALIDATE_SECONDS`); per-page timers removed; server reads never use the Sanity CDN
+- [x] Step 7: `lib/revalidationTags.ts` maps every document type to cache tags (a product edit also refreshes the home page); the webhook route expires tags immediately. Checked on a production server: a publish gives MISS then HIT, other pages stay cached
+- [x] Step 8: `pnpm backup:sanity` (documents, drafts, assets; keeps 14). First backup: 66 published documents, 1 draft, 91 assets, matches the live dataset
+
+Before deploying: set `SANITY_REVALIDATE_SECRET` (it is empty in `.env.local`) in `.env.local`, Vercel and the Sanity webhook. Steps are in `specs/sanity-single-source.md`, section Operations.
 
 Content gap found: `categoryPage-vegetables` has no subtitle, badge or banner image in Sanity. The old code hid this by using local text for the meta description of `/products/vegetables`; that description is now empty until someone fills the document in Studio.
 
 Still open after Step 4: schema `initialValue`s (editor pre-fill text, some stale), the interface dictionaries (`lib/i18n`), the Strengths heading `copy` and highlight phrases, and unused files in `public/`.
 
-Do not deploy between Step 3 and Step 7: data now stays cached for an hour, and the webhook does not yet cover privacy, terms, products and category pages.
+Deploying is safe once the webhook and secret are set up (see Operations in the spec): without them content only refreshes hourly.
 
 Findings from Step 1: the site was reading a stray second `companyProfile` document (old "15+" origins and "40" vehicles) instead of the singleton Studio edits. Backed up to `~/Desktop/nairat-backups/`, deleted on 2026-12-10, and `duplicate-document` now fails the parity check. Privacy, terms and four category pages exist in Sanity but are not covered by the seed.

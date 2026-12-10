@@ -132,3 +132,31 @@ Sanity holds the only copy of the content.
 - Edit a word in Studio, publish, reload the live page: the change shows on the first reload.
 - Delete a test item in Studio: it disappears from the site.
 - Block Sanity (invalid project ID in a local run after a warm cache): pages still load.
+
+## Operations
+
+### Make a publish go live (one-time set-up, done by the site owner)
+
+1. Generate a secret: `openssl rand -base64 32`.
+2. Put it in Vercel: Project, Settings, Environment Variables, `SANITY_REVALIDATE_SECRET` for Production, then redeploy. Put the same value in `.env.local` for local checks.
+3. Create the webhook at sanity.io/manage, project, API, Webhooks, Create webhook:
+
+   | Field | Value |
+   |---|---|
+   | URL | `https://<domain>/api/revalidate` |
+   | Dataset | `production` |
+   | Trigger on | Create, Update, Delete |
+   | Drafts | off |
+   | Filter | empty |
+   | Projection | `{_type, category}` |
+   | HTTP method | POST |
+   | Secret | the value from step 1 |
+
+4. Test: edit a word in Studio, publish, reload the page. The new text shows on the first reload. In the webhook's Attempts log, the delivery returns 200 and lists the refreshed tags.
+
+If the secret is empty the route answers 500 and nothing refreshes (content then updates only after the one-hour safety-net timer).
+
+### Backups and restore
+
+- `pnpm backup:sanity` exports documents, drafts and assets to `~/Desktop/nairat-backups/` and keeps the newest 14. Run it before large edits and weekly.
+- Restore into an empty dataset: `npx sanity datasets import <archive> <dataset>`. Use a new dataset first and compare before replacing production.

@@ -15,7 +15,7 @@ function isRequired(field: SchemaField): boolean {
   const rule: unknown = new Proxy(
     {},
     {
-      get: (_target, method: string) => (..._args: unknown[]) => {
+      get: (_target, method: string) => () => {
         calls.push(method);
         return rule;
       },
