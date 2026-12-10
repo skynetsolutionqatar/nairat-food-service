@@ -134,17 +134,6 @@ export function CompanyCeoMessage({ content }: CompanyCeoMessageProps = {}) {
                 sizes="(max-width: 1024px) 100vw, 480px"
                 className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.02]"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent pointer-events-none" />
-
-              {/* Floating Name & Title Badge Matching Section Floating Cards */}
-              <div className="absolute bottom-4 inset-x-4 p-4 rounded-[16px] bg-white/95 backdrop-blur-md border border-neutral-200/80 shadow-md">
-                <h3 className="font-display font-semibold text-base sm:text-lg text-[#111814]">
-                  {ceoName}
-                </h3>
-                <p className="font-sans text-xs sm:text-[13px] text-[#6B7280] leading-snug">
-                  {ceoTitle}
-                </p>
-              </div>
             </div>
           </div>
 
