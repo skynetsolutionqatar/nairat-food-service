@@ -46,7 +46,7 @@ export default async function ArabicContactPage(): Promise<React.ReactNode> {
       {/* 3. Warehouse Location Map */}
       <ContactMap company={company} content={contactContent} />
 
-      {/* 4. Global Contact & Inquiry Module */}
+      {/* 4. Global Contact & Enquiry Module */}
       <Cta />
     </div>
   );

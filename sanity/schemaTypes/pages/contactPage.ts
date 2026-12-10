@@ -6,7 +6,7 @@ export const contactPage = defineType({
   type: 'document',
   fieldsets: [
     { name: 'banner', title: '1. Page Banner', options: { collapsible: true, collapsed: false } },
-    { name: 'inquiry', title: '2. Contact Details & Inquiry Form', options: { collapsible: true, collapsed: false } },
+    { name: 'inquiry', title: '2. Contact Details & Enquiry Form', options: { collapsible: true, collapsed: false } },
     { name: 'facility', title: '3. Facility Specs & Map Section', options: { collapsible: true, collapsed: false } },
   ],
   fields: [
@@ -29,44 +29,44 @@ export const contactPage = defineType({
     // --- 2. INQUIRY SECTION ---
     defineField({
       name: 'inquiryEyebrow',
-      title: 'Inquiry Eyebrow (EN)',
+      title: 'Enquiry Eyebrow (EN)',
       type: 'string',
       fieldset: 'inquiry',
       initialValue: 'CONTACT US',
     }),
     defineField({
       name: 'inquiryEyebrowAr',
-      title: 'Inquiry Eyebrow (AR)',
+      title: 'Enquiry Eyebrow (AR)',
       type: 'string',
       fieldset: 'inquiry',
       initialValue: 'تواصل معنا',
     }),
     defineField({
       name: 'inquiryTitle',
-      title: 'Inquiry Headline (EN)',
+      title: 'Enquiry Headline (EN)',
       type: 'string',
       fieldset: 'inquiry',
       initialValue: 'Get in Touch with Us',
     }),
     defineField({
       name: 'inquiryTitleAr',
-      title: 'Inquiry Headline (AR)',
+      title: 'Enquiry Headline (AR)',
       type: 'string',
       fieldset: 'inquiry',
       initialValue: 'تواصل معنا',
     }),
     defineField({
       name: 'inquirySubtitle',
-      title: 'Inquiry Subtitle (EN)',
+      title: 'Enquiry Subtitle (EN)',
       type: 'text',
       rows: 2,
       fieldset: 'inquiry',
       initialValue:
-        'Whether inquiring about wholesale contracts, direct farm partnerships, or cold-chain distribution, Tell us what you need, our specialists are ready to assist.',
+        'Whether enquiring about wholesale contracts, direct farm partnerships, or cold-chain distribution, Tell us what you need, our specialists are ready to assist.',
     }),
     defineField({
       name: 'inquirySubtitleAr',
-      title: 'Inquiry Subtitle (AR)',
+      title: 'Enquiry Subtitle (AR)',
       type: 'text',
       rows: 2,
       fieldset: 'inquiry',
@@ -135,7 +135,7 @@ export const contactPage = defineType({
     }),
     defineField({
       name: 'emailAddress',
-      title: 'Primary Inquiries Email',
+      title: 'Primary Enquiries Email',
       type: 'string',
       fieldset: 'inquiry',
       initialValue: 'info@nairat.net',
@@ -199,7 +199,7 @@ export const contactPage = defineType({
       type: 'string',
       fieldset: 'inquiry',
       initialValue:
-        'Thank you! Your inquiry has been received. Our team will contact you promptly.',
+        'Thank you! Your enquiry has been received. Our team will contact you promptly.',
     }),
     defineField({
       name: 'formSuccessMessageAr',

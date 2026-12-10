@@ -1,7 +1,7 @@
 /**
  * Nairat Food Services — Comprehensive Sanity Content Lake Seeding Script
  *
- * Automatically migrates existing local produce lines, partner organizations,
+ * Automatically migrates existing local fresh fruit and vegetable lines, partner organizations,
  * commercial services, quality certifications, and verified company facts
  * into Sanity CMS project (chjf5z1y / production), including automatic asset uploads.
  *
@@ -240,7 +240,7 @@ const servicesSeedData = [
     imageUrl: '/services/quick-commerce-grocery.webp',
     features: [
       {
-        en: 'Agile cross-dock fulfillment engineered for micro-fulfillment & dark stores',
+        en: 'Agile cross-dock fulfilment engineered for micro-fulfilment & dark stores',
         ar: 'عمليات إمداد عبر التوصيل المباشر (Cross-dock) مهيأة للمتاجر المظلمة',
       },
       {
@@ -328,7 +328,7 @@ const certificatesSeedData = [
 async function seed() {
   const operations: IdentifiedSanityDocumentStub[] = [];
 
-  console.log('\n--- 1. Processing Produce Lines (34 items) ---');
+  console.log('\n--- 1. Processing Fresh Fruit and Vegetable Lines (34 items) ---');
   let productOrder = 0;
   for (const [categoryKey, categoryData] of Object.entries(productCategoriesData)) {
     for (const item of categoryData.products) {
@@ -488,9 +488,9 @@ async function seed() {
     partnersHeadingAr: 'شريك موثوق لكبرى المتاجر والشركات في قطر',
     whoWeAreEyebrow: 'WHO WE ARE',
     whoWeAreEyebrowAr: 'من نحن',
-    whoWeAreTitle: 'Fresh Produce. Strong Supply. Trusted Across Qatar.',
+    whoWeAreTitle: 'Fresh Fruit and Vegetables. Strong Supply. Trusted Across Qatar.',
     whoWeAreTitleAr: 'منتجات طازجة. إمداد قوي. موثوق في جميع أنحاء قطر.',
-    whoWeAreNarrative: 'Nairat Food is one of Qatar’s leading fresh-produce suppliers, sourcing premium fresh fruits and vegetables from trusted growing regions worldwide and delivering them to retailers, wholesalers, food-service businesses and homes across Qatar.',
+    whoWeAreNarrative: 'Nairat Food is one of Qatar’s leading fresh fruit and vegetable suppliers, sourcing premium fresh fruit and vegetables from trusted growing regions worldwide and delivering them to retailers, wholesalers, food-service businesses and homes across Qatar.',
     whoWeAreNarrativeAr: 'نيرات الغذائية هي واحدة من الشركات الرائدة في توريد المنتجات الطازجة في قطر، حيث تستورد الفواكه والخضروات الطازجة المتميزة من مناطق زراعية موثوقة حول العالم وتوصلها إلى تجار التجزئة وتجار الجملة وشركات الخدمات الغذائية والمنازل في جميع أنحاء قطر.',
     whoWeArePillar1Title: 'Global Sourcing',
     whoWeArePillar1TitleAr: 'التوريد العالمي',
@@ -505,7 +505,7 @@ async function seed() {
     whoWeArePillar3Desc: 'Trusted distribution, cold-chain logistics and daily delivery across Qatar.',
     whoWeArePillar3DescAr: 'توزيع موثوق، وخدمات لوجستية لسلسلة التبريد، وتوصيل يومي في جميع أنحاء قطر.',
     whoWeAreStats: [
-      { value: 1200, suffix: '+', suffixAr: '+', labelEn: 'Active produce lines', labelAr: 'أصناف منتجات طازجة' },
+      { value: 1200, suffix: '+', suffixAr: '+', labelEn: 'Active fresh fruit and vegetable lines', labelAr: 'أصناف منتجات طازجة' },
       { value: 60, suffix: '+', suffixAr: '+', labelEn: 'Origin countries', labelAr: 'دولة منشأ' },
       { value: 100, suffix: '+', suffixAr: '+', labelEn: 'Retail branches supplied', labelAr: 'فرع تجزئة يتم تزويده' },
       { value: 100, prefix: '~', suffix: 't', suffixAr: ' طن', labelEn: 'Delivered daily', labelAr: 'يتم تسليمها يومياً' },
@@ -530,7 +530,7 @@ async function seed() {
     strengthsOriginFigureAr: 'المنشأ',
     strengthsOriginHighlight: 'Origin',
     strengthsOriginHighlightAr: 'المنشأ',
-    strengthsLead: 'From global sourcing to last-mile delivery, our integrated supply chain is designed to protect quality and deliver fresh produce reliably across Qatar.',
+    strengthsLead: 'From global sourcing to last-mile delivery, our integrated supply chain is designed to protect quality and deliver fresh fruit and vegetables reliably across Qatar.',
     strengthsLeadAr: 'من التوريد العالمي إلى التوصيل في المرحلة الأخيرة، صُممت سلسلة التوريد المتكاملة لدينا لحماية الجودة وتوصيل المنتجات الطازجة بموثوقية في جميع أنحاء قطر.',
     strengthsChillerTitle: 'Dedicated Chiller Rooms',
     strengthsChillerTitleAr: 'غرف تبريد مخصصة',
@@ -542,25 +542,25 @@ async function seed() {
     strengthsOriginTitleAr: 'التوريد من المنشأ',
     servicesEyebrow: 'WHAT WE DO',
     servicesEyebrowAr: 'ما نقوم به',
-    servicesTitle: 'Fresh Produce Supply at Every Scale.',
+    servicesTitle: 'Fresh Fruit and Vegetable Supply at Every Scale.',
     servicesTitleAr: 'إمداد المنتجات الطازجة على كل المستويات.',
     servicesCtaText: en.common.allServices,
     servicesCtaTextAr: ar.common.allServices,
     servicesCards,
     productsEyebrow: 'OUR PRODUCTS',
     productsEyebrowAr: 'منتجاتنا',
-    productsTitle: 'Freshness, Sourced From Around the World.',
+    productsTitle: 'Freshness, Sourced from Around the World.',
     productsTitleAr: 'نضارة، تم توريدها من جميع أنحاء العالم.',
     sourcingMapEyebrow: 'SOURCING COUNTRIES',
     sourcingMapEyebrowAr: 'بلدان التوريد',
-    sourcingMapTitle: 'Connecting Global Harvests With Qatar.',
+    sourcingMapTitle: 'Connecting Global Harvests with Qatar.',
     sourcingMapTitleAr: 'نربط المحاصيل العالمية بقطر.',
     qualityEyebrow: 'CERTIFICATIONS & QUALITY',
     qualityEyebrowAr: 'الشهادات والجودة',
     qualityTitle: 'Quality You Can Trust.',
     qualityTitleAr: 'جودة يمكنك الوثوق بها.',
     ...homeQualitySanityFields(),
-    ctaLine1: 'Fresh Fruits & Vegetables from',
+    ctaLine1: 'Fresh Fruit and Vegetables from',
     ctaLine1Ar: 'فواكه وخضروات طازجة من',
     ctaLine2: 'Around the World',
     ctaLine2Ar: 'جميع أنحاء العالم',
@@ -592,13 +592,13 @@ async function seed() {
     // 2. Delivering Freshness
     deliveringEyebrow: 'Delivering Freshness',
     deliveringEyebrowAr: 'توصيل النضارة',
-    deliveringTitle: 'Fresh fruit and vegetables for Qatar, every day.',
+    deliveringTitle: 'Fresh Fruit and Vegetables for Qatar, Every Day.',
     deliveringTitleAr: 'فواكه وخضروات طازجة لقطر، كل يوم.',
-    deliveringNarrative: "Nairat Food is one of Qatar's leading fresh-produce houses, specializing in the import, distribution and delivery of premium fruits and vegetables.\n\nEstablished in 2020, Nairat Food has grown rapidly by combining global sourcing, strong local market knowledge and dependable logistics. Today, we serve hypermarkets, supermarkets, wholesale buyers, food-service businesses and consumers across Qatar.\n\nFrom farms across the Middle East, Africa, Asia and Europe, our produce travels through an integrated supply chain designed to preserve freshness from source to customer.",
+    deliveringNarrative: "Nairat Food is one of Qatar's leading importers and distributors of fresh fruit and vegetables, specialising in premium quality from import through to delivery.\n\nEstablished in 2020, Nairat Food has grown rapidly by combining global sourcing, strong local market knowledge and dependable logistics. Today, we serve hypermarkets, supermarkets, wholesale buyers, food-service businesses and consumers across Qatar.\n\nFrom farms across the Middle East, Africa, Asia and Europe, our fresh fruit and vegetables travel through an integrated supply chain designed to preserve freshness from source to customer.",
     deliveringNarrativeAr: 'تعد نيرات للأغذية إحدى الشركات الرائدة في مجال المنتجات الطازجة في قطر، وهي متخصصة في استيراد وتوزيع وتسليم الفواكه والخضروات الفاخرة.\n\nتأسست نيرات للأغذية في عام 2020، ونمت بسرعة من خلال الجمع بين التوريد العالمي، والمعرفة القوية بالسوق المحلي، والخدمات اللوجستية الموثوقة. اليوم، نحن نخدم الهايبرماركت، والسوبرماركت، ومشتري الجملة، وشركات الخدمات الغذائية، والمستهلكين في جميع أنحاء قطر.\n\nمن المزارع عبر الشرق الأوسط وإفريقيا وآسيا وأوروبا، تنتقل منتجاتنا عبر سلسلة توريد متكاملة مصممة للحفاظ على النضارة من المصدر إلى العميل.',
     deliveringCommitmentTitle: 'Our Core Commitment',
     deliveringCommitmentTitleAr: 'التزامنا الأساسي',
-    deliveringCommitmentBody: 'To deliver high-quality fresh produce safely, efficiently and consistently. Sourced with care. Handled with precision. Delivered with confidence.',
+    deliveringCommitmentBody: 'To deliver high-quality fresh fruit and vegetables safely, efficiently and consistently. Sourced with care. Handled with precision. Delivered with confidence.',
     deliveringCommitmentBodyAr: 'تقديم منتجات طازجة عالية الجودة بأمان، وكفاءة، وبشكل متسق. تم التوريد بعناية. تم التعامل بدقة. تم التسليم بكل ثقة.',
     ...(deliveringAssetId ? { deliveringImage: { _type: 'image', asset: { _type: 'reference', _ref: deliveringAssetId }, ...toSanityAlt(companyImageAlts.delivering) } } : {}),
     deliveringBadgeEst: 'Est. 2020',
@@ -609,15 +609,15 @@ async function seed() {
     // 3. Vision & Mission
     visionMissionTitle: 'Our Journey: Growing a Fresher Future for Qatar.',
     visionMissionTitleAr: 'مسيرتنا: تنمية مستقبل أكثر نضارة لقطر.',
-    visionMissionNarrative: "Since 2020, Nairat Food has grown its services, warehouse and fleet to keep pace with Qatar's demand for fresh produce.",
+    visionMissionNarrative: "Since 2020, Nairat Food has grown its services, warehouse and fleet to keep pace with Qatar's demand for fresh fruit and vegetables.",
     visionMissionNarrativeAr: 'منذ عام 2020، وسّعت نيرات للأغذية خدماتها ومستودعها وأسطولها لمواكبة طلب قطر المتزايد على المنتجات الطازجة.',
-    visionTitle: 'Growing a fresher future for Qatar.',
+    visionTitle: 'Growing a Fresher Future for Qatar.',
     visionTitleAr: 'تنمية مستقبل أكثر نضارة لقطر.',
-    visionBody: "To be Qatar's premier provider of fresh fruits and vegetables, offering exceptional quality, dependable service and year-round availability while creating lasting value for our customers, suppliers and communities.",
+    visionBody: "To be Qatar's premier provider of fresh fruit and vegetables, offering exceptional quality, dependable service and year-round availability while creating lasting value for our customers, suppliers and communities.",
     visionBodyAr: 'أن نكون المزود الرائد للفواكه والخضروات الطازجة في قطر، ونقدم جودة استثنائية، وخدمة موثوقة، وتوافراً على مدار العام مع خلق قيمة دائمة لعملائنا، وموردينا، ومجتمعاتنا.',
     missionTitle: 'Quality, Safety & Stakeholder Value',
     missionTitleAr: 'الجودة، والسلامة وقيمة أصحاب المصلحة',
-    missionBody: 'We are committed to supplying high-quality and affordable fresh produce while maintaining a strong food-safety culture across every aspect of our operations. We continuously invest in our people, processes and infrastructure to build long-term relationships.',
+    missionBody: 'We are committed to supplying high-quality and affordable fresh fruit and vegetables while maintaining a strong food-safety culture across every aspect of our operations. We continuously invest in our people, processes and infrastructure to build long-term relationships.',
     missionBodyAr: 'نحن ملتزمون بتوريد منتجات طازجة عالية الجودة وبأسعار معقولة مع الحفاظ على ثقافة قوية لسلامة الغذاء عبر كل جانب من جوانب عملياتنا. نحن نستثمر باستمرار في موظفينا، وعملياتنا، وبنيتنا التحتية لبناء علاقات طويلة الأمد.',
     visionBadge: 'Our Vision',
     visionBadgeAr: 'رؤيتنا',
@@ -633,9 +633,9 @@ async function seed() {
     ceoNameAr: 'حيدر علي غلام حسين حيدري',
     ceoTitle: 'Chief Executive Officer, Nairat Food',
     ceoTitleAr: 'الرئيس التنفيذي، نيرات للأغذية',
-    ceoQuote: 'Our mission goes beyond delivering produce; it is about strengthening Qatar’s food ecosystem with uncompromising reliability and farm-fresh excellence.',
+    ceoQuote: 'Our mission goes beyond delivering fresh fruit and vegetables; it is about strengthening Qatar’s food ecosystem with uncompromising reliability and farm-fresh excellence.',
     ceoQuoteAr: 'رسالتنا تتجاوز مجرد توريد المنتجات، بل تتمحور حول تعزيز منظومة الأمن الغذائي في قطر بموثوقية لا تهاون فيها وتميز مستمد من أصالة المزارع.',
-    ceoMessage: 'Since our founding in 2020, Nairat Food has been driven by a relentless focus on food quality, modern cold-chain infrastructure, and trusted partnerships across the world.\n\nEvery day, our dedicated team works tirelessly to bridge international harvest fields directly to hypermarkets, restaurants, and homes across Qatar. We invest in people, advanced chilling logistics, and stringent food safety protocols to ensure our partners receive produce at peak freshness.\n\nAs Qatar continues to grow, we remain proud to play our role in supporting national food security and elevating the standard of fresh produce across the country.',
+    ceoMessage: 'Since our founding in 2020, Nairat Food has been driven by a relentless focus on food quality, modern cold-chain infrastructure, and trusted partnerships across the world.\n\nEvery day, our dedicated team works tirelessly to bridge international harvest fields directly to hypermarkets, restaurants, and homes across Qatar. We invest in people, advanced chilling logistics, and stringent food safety protocols to ensure our partners receive fresh fruit and vegetables at peak freshness.\n\nAs Qatar continues to grow, we remain proud to play our role in supporting national food security and elevating the standard of fresh fruit and vegetables across the country.',
     ceoMessageAr: 'منذ تأسيسنا في عام 2020، انطلقت نيرات للأغذية بتركيز راسخ على جودة الغذاء، وتطوير بنية تحتية حديثة لسلسلة التبريد، وبناء شراكات وثيقة وموثوقة حول العالم.\n\nيعمل فريقنا المتفاني يومياً لربط حقول الحصاد العالمية مباشرة بكبرى المتاجر، والمطاعم، والمنازل في جميع أنحاء قطر. نحن نستثمر باستمرار في كوادرنا، وتقنيات التبريد المتقدمة، وأعلى معايير سلامة الأغذية لضمان وصول المنتجات في أوج نضارتها.\n\nومع استمرار مسيرة النمو في دولة قطر، نفخر بالقيام بدورنا المحوري في دعم الأمن الغذائي الوطني والارتقاء بمعايير المنتجات الطازجة في كافة أنحاء البلاد.',
     ...(ceoAssetId ? { ceoImage: { _type: 'image', asset: { _type: 'reference', _ref: ceoAssetId } } } : {}),
     ceoCompanyLabel: 'Nairat Food',
@@ -644,7 +644,7 @@ async function seed() {
     // 5. Infrastructure & Operational Scale
     infraTitle: 'Built Around Freshness: Infrastructure Designed for Scale',
     infraTitleAr: 'صُممت حول النضارة: بنية تحتية مصممة للنمو والتوسع',
-    infraNarrative: "Our purpose-built cold-chain facility in Doha's Industrial Area forms the heart of our distribution operation. With dedicated chiller rooms, efficient loading infrastructure and refrigerated transportation, our facility is designed to move fresh produce quickly and safely from arrival to delivery.",
+    infraNarrative: "Our purpose-built cold-chain facility in Doha's Industrial Area forms the heart of our distribution operation. With dedicated chiller rooms, efficient loading infrastructure and refrigerated transportation, our facility is designed to move fresh fruit and vegetables quickly and safely from arrival to delivery.",
     infraNarrativeAr: 'تشكل منشأة سلسلة التبريد المصممة خصيصاً لدينا في المنطقة الصناعية بالدوحة قلب عمليات التوزيع لدينا. مع غرف التبريد المخصصة، وبنية تحتية فعالة للتحميل، والنقل المبرد، تم تصميم منشأتنا لنقل المنتجات الطازجة بسرعة وأمان من الوصول إلى التسليم.',
     ...(chillerAssetId ? { infraImage: { _type: 'image', asset: { _type: 'reference', _ref: chillerAssetId }, ...toSanityAlt(companyImageAlts.infra) } } : {}),
     infraHubBadgeTitle: 'Industrial Area Hub · Doha',
@@ -658,7 +658,7 @@ async function seed() {
     sourcingEyebrowAr: 'التوريد الاستراتيجي',
     sourcingHeadline: 'Strategic Sourcing: From Global Orchards to Qatar.',
     sourcingHeadlineAr: 'التوريد الاستراتيجي: من البساتين العالمية إلى قطر.',
-    sourcingNarrative: "Fresh produce is seasonal. Our supply needs to be dependable. Nairat Food works directly with growers and suppliers across major producing regions around the world.\n\nOur sourcing network spans the Middle East, Africa, Asia and Europe, allowing us to plan supply according to seasonal availability and market demand.\n\nBy sourcing from multiple regions simultaneously, we maintain greater consistency in product quality, variety, and availability throughout the entire year.",
+    sourcingNarrative: "Fresh fruit and vegetables are seasonal. Our supply needs to be dependable. Nairat Food works directly with growers and suppliers across major producing regions around the world.\n\nOur sourcing network spans the Middle East, Africa, Asia and Europe, allowing us to plan supply according to seasonal availability and market demand.\n\nBy sourcing from multiple regions simultaneously, we maintain greater consistency in product quality, variety, and availability throughout the entire year.",
     sourcingNarrativeAr: 'المنتجات الطازجة موسمية. وإمدادنا يحتاج إلى أن يكون موثوقاً. تعمل نيرات للأغذية مباشرة مع المزارعين والموردين عبر مناطق الإنتاج الرئيسية حول العالم.\n\nتمتد شبكة التوريد لدينا عبر الشرق الأوسط وإفريقيا وآسيا وأوروبا، مما يسمح لنا بتخطيط الإمداد وفقاً للتوافر الموسمي والطلب في السوق.\n\nمن خلال التوريد من مناطق متعددة في وقت واحد، نحافظ على اتساق أكبر في جودة المنتج وتنوعه وتوافره طوال العام بأكمله.',
     sourcingCard1Badge: 'Diversified Sourcing',
     sourcingCard1BadgeAr: 'توريد متنوع',
@@ -687,7 +687,7 @@ async function seed() {
     qualityEyebrowAr: 'الجودة وسلامة الغذاء',
     qualityTitle: 'Quality You Can Trust: Rigorous Protocols from Source to Arrival',
     qualityTitleAr: 'جودة يمكنك الوثوق بها: بروتوكولات صارمة من المصدر إلى الوصول',
-    qualityNarrative: 'At Nairat Food, food safety and quality are integrated into our daily operations. Incoming consignments are inspected and laboratory testing is carried out in line with Qatar food-safety requirements.\n\nOur produce is then handled through controlled cold-chain processes designed to maintain freshness and quality until delivery.',
+    qualityNarrative: 'At Nairat Food, food safety and quality are integrated into our daily operations. Incoming consignments are inspected and laboratory testing is carried out in line with Qatar food-safety requirements.\n\nOur fresh fruit and vegetables are then handled through controlled cold-chain processes designed to maintain freshness and quality until delivery.',
     qualityNarrativeAr: 'في نيرات للأغذية، تم دمج سلامة الغذاء والجودة في عملياتنا اليومية. يتم فحص الشحنات الواردة وإجراء الاختبارات المخبرية بما يتماشى مع متطلبات سلامة الغذاء في قطر.\n\nيتم بعد ذلك التعامل مع منتجاتنا من خلال عمليات سلسلة التبريد الخاضعة للرقابة والمصممة للحفاظ على النضارة والجودة حتى التسليم.',
     ...(qualityAssetId ? { qualityImage: { _type: 'image', asset: { _type: 'reference', _ref: qualityAssetId }, ...toSanityAlt(companyImageAlts.quality) } } : {}),
     qualityBadgeText: 'HACCP & ISO Certified',
@@ -699,13 +699,13 @@ async function seed() {
     // 8. Looking Ahead
     lookingAheadEyebrow: 'Looking Ahead',
     lookingAheadEyebrowAr: 'التطلع إلى الأمام',
-    lookingAheadHeadline: 'Building the Future of Fresh-Produce Supply',
+    lookingAheadHeadline: 'Building the Future of Fresh Fruit and Vegetable Supply',
     lookingAheadHeadlineAr: 'بناء مستقبل إمداد المنتجات الطازجة',
-    lookingAheadNarrative: "Nairat Food continues to strengthen its sourcing network, operational capabilities and infrastructure to meet the evolving needs of Qatar's food and retail sectors.\n\nOur focus remains on building stronger partnerships, expanding access to quality produce and delivering a dependable fresh-produce supply throughout the year.",
+    lookingAheadNarrative: "Nairat Food continues to strengthen its sourcing network, operational capabilities and infrastructure to meet the evolving needs of Qatar's food and retail sectors.\n\nOur focus remains on building stronger partnerships, expanding access to quality fresh fruit and vegetables and delivering a dependable supply throughout the year.",
     lookingAheadNarrativeAr: 'تواصل نيرات للأغذية تعزيز شبكة التوريد الخاصة بها، وقدراتها التشغيلية، وبنيتها التحتية لتلبية الاحتياجات المتطورة لقطاعي الأغذية والتجزئة في قطر.\n\nيظل تركيزنا منصباً على بناء شراكات أقوى، وتوسيع نطاق الوصول إلى منتجات عالية الجودة، وتقديم إمداد موثوق من المنتجات الطازجة طوال العام.',
     lookingAheadAmbitionLabel: 'Our Strategic Ambition',
     lookingAheadAmbitionLabelAr: 'طموحنا الاستراتيجي',
-    lookingAheadAmbitionQuote: '“To become the trusted fresh-produce partner for businesses and consumers across Qatar.”',
+    lookingAheadAmbitionQuote: '“To become the trusted fresh fruit and vegetable partner for businesses and consumers across Qatar.”',
     lookingAheadAmbitionQuoteAr: '«أن نصبح شريك المنتجات الطازجة الموثوق به للشركات والمستهلكين في جميع أنحاء قطر.»',
     ...(truckAssetId ? { lookingAheadImage: { _type: 'image', asset: { _type: 'reference', _ref: truckAssetId }, ...toSanityAlt(companyImageAlts.lookingAhead) } } : {}),
     lookingAheadBadgeText: 'Refrigerated Delivery Network',
@@ -725,9 +725,9 @@ async function seed() {
     bannerTitleAr: 'التوريد والجودة',
     philosophyEyebrow: 'OUR SOURCING PHILOSOPHY',
     philosophyEyebrowAr: 'فلسفة التوريد لدينا',
-    philosophyTitle: 'Fresh Produce, Sourced Responsibly.',
+    philosophyTitle: 'Fresh Fruit and Vegetables, Sourced Responsibly.',
     philosophyTitleAr: 'منتجات طازجة، تم توريدها بمسؤولية.',
-    philosophyNarrative: 'We work with trusted growers and suppliers across the world, combining strong global partnerships with local expertise to bring the best fresh produce to Qatar.',
+    philosophyNarrative: 'We work with trusted growers and suppliers across the world, combining strong global partnerships with local expertise to bring the best fresh fruit and vegetables to Qatar.',
     philosophyNarrativeAr: 'نحن نعمل مع مزارعين وموردين موثوقين في جميع أنحاء العالم، ونجمع بين الشراكات العالمية القوية والخبرة المحلية لجلب أفضل المنتجات الطازجة إلى قطر.',
     philosophyPillar1Title: 'Global Network',
     philosophyPillar1TitleAr: 'شبكة عالمية',
@@ -744,7 +744,7 @@ async function seed() {
     ...(cargoShipAssetId ? { sourcingCardImage: { _type: 'image', asset: { _type: 'reference', _ref: cargoShipAssetId } } } : {}),
     sourcingCardTitle: 'Sourcing from Around the World',
     sourcingCardTitleAr: 'التوريد من جميع أنحاء العالم',
-    sourcingCardDesc: 'We source fresh produce from leading growing regions across the Middle East, Africa, Asia and Europe, ensuring consistent supply and year-round availability.',
+    sourcingCardDesc: 'We source fresh fruit and vegetables from leading growing regions across the Middle East, Africa, Asia and Europe, ensuring consistent supply and year-round availability.',
     sourcingCardDescAr: 'نحن نورد منتجات طازجة من مناطق الزراعة الرائدة عبر الشرق الأوسط وإفريقيا وآسيا وأوروبا، مما يضمن إمداداً متسقاً وتوافراً على مدار العام.',
     sourcingMetrics: [
     { icon: 'globe', value: '60+', valueAr: '60+', labelEn: 'Core Origins', labelAr: 'أصول رئيسية' },
@@ -755,7 +755,7 @@ async function seed() {
     foodSafetyEyebrowAr: 'الجودة وسلامة الغذاء',
     foodSafetyTitle: 'Food Safety First in Every Process.',
     foodSafetyTitleAr: 'سلامة الغذاء أولاً في كل خطوة وعملية.',
-    foodSafetyNarrative: 'Food safety comes first in every process at Nairat Food. Our facility runs a HACCP-based food safety management system certified to ISO 22000:2018, and our procedures are designed to comply with all Qatari laws and regulations governing food safety. Control measures apply at every stage, from receiving and sorting to packing, storage and distribution, so that produce reaches our customers safe, fresh and traceable.',
+    foodSafetyNarrative: 'Food safety comes first in every process at Nairat Food. Our facility runs a HACCP-based food safety management system certified to ISO 22000:2018, and our procedures are designed to comply with all Qatari laws and regulations governing food safety. Control measures apply at every stage, from receiving and sorting to packing, storage and distribution, so that fresh fruit and vegetables reach our customers safe, fresh and traceable.',
     foodSafetyNarrativeAr: 'تأتي سلامة الغذاء في مقدمة أولوياتنا في كل عملية داخل نيرات للأغذية. تعمل منشأتنا بنظام إدارة سلامة الغذاء القائم على تحليل المخاطر ونقاط التحكم الحرجة (HACCP) والمعتمد وفق معيار ISO 22000:2018، كما أن إجراءاتنا مصممة للامتثال لكافة القوانين واللوائح القطرية المنظمة لسلامة الأغذية. تُطبَّق تدابير الرقابة والتحكم في كل مرحلة، من الاستلام والفرز إلى التعبئة والتخزين والتوزيع، لضمان وصول المنتجات لعملائنا آمنة، طازجة وقابلة للتتبع بالكامل.',
     foodSafetyCtaText: 'Our Quality Process',
     foodSafetyCtaTextAr: 'عملية الجودة لدينا',
@@ -832,7 +832,7 @@ async function seed() {
     _type: 'servicesPage',
     bannerTitle: 'Our Services',
     bannerTitleAr: 'خدماتنا',
-    bannerSubtitle: 'Comprehensive fresh-produce distribution, grower consignment partnerships, and retail store services across Qatar.',
+    bannerSubtitle: 'Comprehensive fresh fruit and vegetable distribution, grower consignment partnerships, and retail store services across Qatar.',
     bannerSubtitleAr: 'توزيع شامل للمنتجات الطازجة، شراكات بيع الأمانة للمزارعين، وخدمات التجزئة في جميع أنحاء قطر.',
   });
 
@@ -901,7 +901,7 @@ async function seed() {
     localEyebrowAr: 'تحالف زراعي محلي',
     localTitle: 'Connecting Qatari Farms to the Market',
     localTitleAr: 'ربط المزارع القطرية بالسوق',
-    localNarrative: 'Strategic local partnerships with Mahaseel, connecting Qatari farms to the market with Qatari-grown seasonal supply. We aggregate fresh produce directly from local greenhouses and farms, providing cold-chain distribution into commercial supermarkets across Qatar.',
+    localNarrative: 'Strategic local partnerships with Mahaseel, connecting Qatari farms to the market with Qatari-grown seasonal supply. We aggregate fresh fruit and vegetables directly from local greenhouses and farms, providing cold-chain distribution into commercial supermarkets across Qatar.',
     localNarrativeAr: 'شراكات محلية استراتيجية مع محاصيل، لربط المزارع القطرية بالسوق مع إمداد موسمي مزروع في قطر. نحن نجمع المنتجات الطازجة مباشرة من البيوت المحمية والمزارع المحلية، ونوفر توزيعاً عبر سلسلة التبريد إلى السوبرماركت التجارية في جميع أنحاء قطر.',
     ...(mahaseelPartnerAssetId ? { localPartnerImage: { _type: 'image', asset: { _type: 'reference', _ref: mahaseelPartnerAssetId } } } : {}),
     localBadge: 'Strategic Local Partner',
@@ -916,7 +916,7 @@ async function seed() {
     globalEyebrowAr: 'شراكات التوريد العالمية',
     globalTitle: 'Long-Standing Partnerships with Growers & Export Houses',
     globalTitleAr: 'شراكات طويلة الأمد مع المزارعين وبيوت التصدير',
-    globalSubtitle: 'Partnering directly with certified agricultural producers across key growing regions to secure year-round availability of premium fresh produce.',
+    globalSubtitle: 'Partnering directly with certified agricultural producers across key growing regions to secure year-round availability of premium fresh fruit and vegetables.',
     globalSubtitleAr: 'شراكات مباشرة مع منتجين زراعيين معتمدين في أبرز المناطق الزراعية لضمان توفر المنتجات الطازجة على مدار العام.',
     globalCountries: globalCountryList,
   });
@@ -932,7 +932,7 @@ async function seed() {
     inquiryTitle: 'Get in Touch with Us',
     inquiryTitleAr: 'تواصل معنا',
     inquirySubtitle:
-      'Whether inquiring about wholesale contracts, direct farm partnerships, or cold-chain distribution, Tell us what you need, our specialists are ready to assist.',
+      'Whether enquiring about wholesale contracts, direct farm partnerships, or cold-chain distribution, Tell us what you need, our specialists are ready to assist.',
     inquirySubtitleAr:
       'سواء كنت تستفسر عن عقود التوريد بالجملة، أو الشراكات المباشرة مع المزارع، أو التوزيع بسلسلة التبريد، أخبرنا بما تحتاجه، فخبراؤنا على استعداد لمساعدتك.',
     addressLabel: 'Address:',
@@ -952,7 +952,7 @@ async function seed() {
     formSubmitText: 'Submit',
     formSubmitTextAr: 'إرسال',
     formSuccessMessage:
-      'Thank you! Your inquiry has been received. Our team will contact you promptly.',
+      'Thank you! Your enquiry has been received. Our team will contact you promptly.',
     formSuccessMessageAr:
       'شكراً لك! تم استلام استفسارك. سيتصل بك فريقنا قريباً.',
     facilityEyebrow: 'FACILITY LOCATION',
@@ -991,7 +991,7 @@ async function seed() {
     bannerTitle: 'Our Products',
     bannerTitleAr: 'منتجاتنا',
     bannerSubtitle:
-      'Explore our high-yield produce lines sourced globally and delivered daily across Qatar.',
+      'Explore our high-yield fresh fruit and vegetable lines sourced globally and delivered daily across Qatar.',
     bannerSubtitleAr:
       'استكشف خطوط منتجاتنا عالية الجودة الموردة عالمياً والموزعة يومياً في قطر.',
     categorySections: [
@@ -1037,7 +1037,7 @@ async function seed() {
         subtitleAr:
           'خس بيوت محمية مقرمش، وخضروات حقلية، وأعشاب طهي عطرية تُسلَّم يومياً.',
         description:
-          "Harvested at dawn and pre-cooled within hours, our leafy and fresh herb programs supply Qatar's leading hotel dining rooms and retail chains with vibrant, unblemished produce.",
+          "Harvested at dawn and pre-cooled within hours, our leafy and fresh herb programmes supply Qatar's leading hotel dining rooms and retail chains with vibrant, unblemished fresh fruit and vegetables.",
         descriptionAr:
           'تُحصد عند الفجر ويتم تبريدها مسبقاً خلال ساعات، حيث تغذي برامجنا للورقيات والأعشاب الطازجة مطاعم الفنادق الرائدة وسلاسل التجزئة في قطر بمنتجات نضرة وخالية من العيوب.',
         badge: 'GREENHOUSE HARVEST',
@@ -1053,7 +1053,7 @@ async function seed() {
         subtitleAr:
           'أصناف استوائية مشحونة جواً، وأوراق صغيرة، وأصناف مميزة للمطاعم الراقية ومحلات التجزئة الفاخرة.',
         description:
-          "Direct air-cargo links with specialty growers in Europe, South America, and Southeast Asia ensure Qatar's culinary leaders have access to the world's most sought-after seasonal produce.",
+          "Direct air-cargo links with specialty growers in Europe, South America, and Southeast Asia ensure Qatar's culinary leaders have access to the world's most sought-after seasonal fresh fruit and vegetables.",
         descriptionAr:
           'تضمن خطوط الشحن الجوي المباشرة مع مزارعين متخصصين في أوروبا وأمريكا الجنوبية وجنوب شرق آسيا وصول قادة الطهي في قطر إلى أرقى المنتجات الموسمية المرغوبة عالمياً.',
         badge: 'AIR FREIGHT EXOTICS',
@@ -1087,7 +1087,7 @@ async function seed() {
     leafySubtitleAr:
       'خس بيوت محمية مقرمش، وخضروات حقلية، وأعشاب طهي عطرية تُسلَّم يومياً.',
     leafyDescription:
-      "Harvested at dawn and pre-cooled within hours, our leafy and fresh herb programs supply Qatar's leading hotel dining rooms and retail chains with vibrant, unblemished produce.",
+      "Harvested at dawn and pre-cooled within hours, our leafy and fresh herb programmes supply Qatar's leading hotel dining rooms and retail chains with vibrant, unblemished fresh fruit and vegetables.",
     leafyDescriptionAr:
       'تُحصد عند الفجر ويتم تبريدها مسبقاً خلال ساعات، حيث تغذي برامجنا للورقيات والأعشاب الطازجة مطاعم الفنادق الرائدة وسلاسل التجزئة في قطر بمنتجات نضرة وخالية من العيوب.',
     specialtyTitle: 'Specialty & Gourmet',
@@ -1097,7 +1097,7 @@ async function seed() {
     specialtySubtitleAr:
       'أصناف استوائية مشحونة جواً، وأوراق صغيرة، وأصناف مميزة للمطاعم الراقية ومحلات التجزئة الفاخرة.',
     specialtyDescription:
-      "Direct air-cargo links with specialty growers in Europe, South America, and Southeast Asia ensure Qatar's culinary leaders have access to the world's most sought-after seasonal produce.",
+      "Direct air-cargo links with specialty growers in Europe, South America, and Southeast Asia ensure Qatar's culinary leaders have access to the world's most sought-after seasonal fresh fruit and vegetables.",
     specialtyDescriptionAr:
       'تضمن خطوط الشحن الجوي المباشرة مع مزارعين متخصصين في أوروبا وأمريكا الجنوبية وجنوب شرق آسيا وصول قادة الطهي في قطر إلى أرقى المنتجات الموسمية المرغوبة عالمياً.',
   });

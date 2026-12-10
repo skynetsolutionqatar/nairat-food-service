@@ -55,7 +55,7 @@ export const productsPage = defineType({
       rows: 2,
       fieldset: 'banner',
       initialValue:
-        'Explore our high-yield produce lines sourced globally and delivered daily across Qatar.',
+        'Explore our high-yield fresh fruit and vegetable lines sourced globally and delivered daily across Qatar.',
     }),
     defineField({
       name: 'bannerSubtitleAr',
@@ -134,7 +134,7 @@ export const productsPage = defineType({
               name: 'badge',
               title: 'Category Eyebrow / Badge (EN)',
               type: 'string',
-              initialValue: 'OUR PRODUCE',
+              initialValue: 'OUR FRESH FRUIT AND VEGETABLES',
             }),
             defineField({
               name: 'badgeAr',
@@ -311,7 +311,7 @@ export const productsPage = defineType({
       rows: 3,
       fieldset: 'leafy',
       initialValue:
-        "Harvested at dawn and pre-cooled within hours, our leafy and fresh herb programs supply Qatar's leading hotel dining rooms and retail chains with vibrant, unblemished produce.",
+        "Harvested at dawn and pre-cooled within hours, our leafy and fresh herb programmes supply Qatar's leading hotel dining rooms and retail chains with vibrant, unblemished fresh fruit and vegetables.",
     }),
     defineField({
       name: 'leafyDescriptionAr',
@@ -363,7 +363,7 @@ export const productsPage = defineType({
       rows: 3,
       fieldset: 'specialty',
       initialValue:
-        "Direct air-cargo links with specialty growers in Europe, South America, and Southeast Asia ensure Qatar's culinary leaders have access to the world's most sought-after seasonal produce.",
+        "Direct air-cargo links with specialty growers in Europe, South America, and Southeast Asia ensure Qatar's culinary leaders have access to the world's most sought-after seasonal fresh fruit and vegetables.",
     }),
     defineField({
       name: 'specialtyDescriptionAr',

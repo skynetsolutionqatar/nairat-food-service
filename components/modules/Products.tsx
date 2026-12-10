@@ -70,7 +70,7 @@ export function Products({ content }: { content?: HomePageContent } = {}) {
   const eyebrow = (isAr ? content?.productsEyebrowAr : content?.productsEyebrow) || (isAr ? 'منتجاتنا' : 'OUR PRODUCTS');
   const title =
     (isAr ? content?.productsTitleAr : content?.productsTitle) ||
-    (isAr ? 'نضارة، تم توريدها من جميع أنحاء العالم.' : 'Freshness, Sourced From Around the World.');
+    (isAr ? 'نضارة، تم توريدها من جميع أنحاء العالم.' : 'Freshness, Sourced from Around the World.');
 
   useSectionReveal(containerRef, ['.product-header-item', '.product-rail-item']);
 

@@ -33,7 +33,7 @@ export function CompanyQuality({ content }: CompanyQualityProps = {}) {
     ]
     : [
       'At Nairat Food, food safety and quality are integrated into our daily operations. Incoming consignments are inspected and laboratory testing is carried out in line with Qatar food-safety requirements.',
-      'Our produce is then handled through controlled cold-chain processes designed to maintain freshness and quality until delivery.',
+      'Our fresh fruit and vegetables are then handled through controlled cold-chain processes designed to maintain freshness and quality until delivery.',
     ];
 
   const narrativeText = isAr ? content?.qualityNarrativeAr : content?.qualityNarrative;

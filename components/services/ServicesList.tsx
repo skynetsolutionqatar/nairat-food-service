@@ -53,7 +53,7 @@ export function ServicesList({ services }: ServicesListProps = {}): React.ReactN
               'Over 1,200 active lines selected for quality, freshness & shelf life',
               'Consolidated port & airport customs clearance and rapid cold intake',
             ],
-      actionText: locale === 'ar' ? 'استفسر عن التوريد العالمي' : 'Inquire About Global Sourcing',
+      actionText: locale === 'ar' ? 'استفسر عن التوريد العالمي' : 'Enquire About Global Sourcing',
       actionHref: `${prefix}/contact?subject=sourcing`,
     },
     {
@@ -77,7 +77,7 @@ export function ServicesList({ services }: ServicesListProps = {}): React.ReactN
               'End-to-end fresh section category management and seasonal range planning',
               'Competitive price architecture and maximum on-shelf fresh availability',
             ],
-      actionText: locale === 'ar' ? 'استفسر عن توريد التجزئة' : 'Inquire for Retail Supply',
+      actionText: locale === 'ar' ? 'استفسر عن توريد التجزئة' : 'Enquire for Retail Supply',
       actionHref: `${prefix}/contact?subject=retail`,
     },
     {
@@ -121,7 +121,7 @@ export function ServicesList({ services }: ServicesListProps = {}): React.ReactN
               'قوائم أسعار أسبوعية، ومهل تسليم قصيرة، وإرسال مبكر في الصباح',
             ]
           : [
-              'Agile cross-dock fulfillment engineered for micro-fulfillment & dark stores',
+              'Agile cross-dock fulfilment engineered for micro-fulfilment & dark stores',
               'Packed to order in each platform\'s product sizes',
               'Weekly price lists, short lead times and early-morning dispatch',
             ],
@@ -173,18 +173,18 @@ export function ServicesList({ services }: ServicesListProps = {}): React.ReactN
               'Direct market distribution channels for Qatari greenhouse & field harvests',
               'Firm commitment to supporting local growers and advancing Qatar\'s food security',
             ],
-      actionText: locale === 'ar' ? 'شارك في الإنتاج المحلي' : 'Partner Local Produce',
+      actionText: locale === 'ar' ? 'شارك في الإنتاج المحلي' : 'Partner with Local Farms',
       actionHref: `${prefix}/contact?subject=local-farms`,
     },
   ];
 
   const actionTextMap: Record<string, { en: string; ar: string }> = {
-    'global-sourcing-import': { en: 'Inquire About Global Sourcing', ar: 'استفسر عن التوريد العالمي' },
-    'retail-supply-management': { en: 'Inquire for Retail Supply', ar: 'استفسر عن توريد التجزئة' },
+    'global-sourcing-import': { en: 'Enquire About Global Sourcing', ar: 'استفسر عن التوريد العالمي' },
+    'retail-supply-management': { en: 'Enquire for Retail Supply', ar: 'استفسر عن توريد التجزئة' },
     'wholesale-foodservice': { en: 'Request Wholesale Rates', ar: 'اطلب أسعار الجملة' },
     'quick-commerce-grocery': { en: 'Connect for Q-Commerce', ar: 'تواصل لخدمات التجارة السريعة' },
     'cold-storage-logistics': { en: 'Book Storage & Logistics', ar: 'احجز التخزين واللوجستيات' },
-    'local-farm-partnerships': { en: 'Partner Local Produce', ar: 'شارك في الإنتاج المحلي' },
+    'local-farm-partnerships': { en: 'Partner with Local Farms', ar: 'شارك في الإنتاج المحلي' },
   };
 
   const actionHrefMap: Record<string, string> = {
@@ -206,7 +206,7 @@ export function ServicesList({ services }: ServicesListProps = {}): React.ReactN
         features: s.features.map((f) => (locale === 'ar' && f.ar ? f.ar : f.en)),
         actionText: actionTextMap[s.id]
           ? (locale === 'ar' ? actionTextMap[s.id].ar : actionTextMap[s.id].en)
-          : (locale === 'ar' ? 'استفسر الآن' : 'Inquire Now'),
+          : (locale === 'ar' ? 'استفسر الآن' : 'Enquire Now'),
         actionHref: actionHrefMap[s.id] || `${prefix}/contact`,
       }))
     : servicesData;

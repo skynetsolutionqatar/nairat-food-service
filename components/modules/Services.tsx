@@ -52,7 +52,7 @@ export function Services({ content }: ServicesProps = {}) {
   const eyebrow = (isAr ? content?.servicesEyebrowAr : content?.servicesEyebrow) || (isAr ? 'ما نقوم به' : 'WHAT WE DO');
   const title =
     (isAr ? content?.servicesTitleAr : content?.servicesTitle) ||
-    (isAr ? 'إمداد المنتجات الطازجة على كل المستويات.' : 'Fresh Produce Supply at Every Scale.');
+    (isAr ? 'إمداد المنتجات الطازجة على كل المستويات.' : 'Fresh Fruit and Vegetable Supply at Every Scale.');
 
   const cards = content?.servicesCards ?? homeServiceCards;
 

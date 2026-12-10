@@ -31,11 +31,11 @@ export function QualitySourcingPhilosophy({ content }: QualitySourcingPhilosophy
 
   const renderHeadline = () => {
     if (!isAr) {
-      const text = content?.philosophyTitle || 'Fresh Produce, Sourced Responsibly.';
+      const text = content?.philosophyTitle || 'Fresh Fruit and Vegetables, Sourced Responsibly.';
       if (text.includes('Sourced Responsibly.')) {
         return (
           <>
-            Fresh Produce, <br className="hidden sm:inline" />
+            Fresh Fruit and Vegetables, <br className="hidden sm:inline" />
             Sourced Responsibly.
           </>
         );
@@ -56,7 +56,7 @@ export function QualitySourcingPhilosophy({ content }: QualitySourcingPhilosophy
   };
   const narrative = isAr
     ? (content?.philosophyNarrativeAr || 'نحن نعمل مع مزارعين وموردين موثوقين في جميع أنحاء العالم، ونجمع بين الشراكات العالمية القوية والخبرة المحلية لجلب أفضل المنتجات الطازجة إلى قطر.')
-    : (content?.philosophyNarrative || 'We work with trusted growers and suppliers across the world, combining strong global partnerships with local expertise to bring the best fresh produce to Qatar.');
+    : (content?.philosophyNarrative || 'We work with trusted growers and suppliers across the world, combining strong global partnerships with local expertise to bring the best fresh fruit and vegetables to Qatar.');
 
   const metrics = content?.sourcingMetrics ?? [];
 
@@ -181,7 +181,7 @@ export function QualitySourcingPhilosophy({ content }: QualitySourcingPhilosophy
                   <p className="font-sans text-xs sm:text-[13px] text-[#6B7280] leading-[1.6]">
                     {isAr
                       ? (content?.sourcingCardDescAr || 'نحن نورد منتجات طازجة من مناطق الزراعة الرائدة عبر الشرق الأوسط وإفريقيا وآسيا وأوروبا، مما يضمن إمداداً متسقاً وتوافراً على مدار العام.')
-                      : (content?.sourcingCardDesc || 'We source fresh produce from leading growing regions across the Middle East, Africa, Asia and Europe, ensuring consistent supply and year-round availability.')}
+                      : (content?.sourcingCardDesc || 'We source fresh fruit and vegetables from leading growing regions across the Middle East, Africa, Asia and Europe, ensuring consistent supply and year-round availability.')}
                   </p>
                   <div className="pt-1">
                     <CtaButton

@@ -67,7 +67,7 @@ export function ContactSection({ company, content }: ContactSectionProps = {}): 
     : (content?.formSubmitText || 'Submit');
   const formSuccessMessage = isAr
     ? (content?.formSuccessMessageAr || 'شكراً لك! تم استلام استفسارك. سيتصل بك فريقنا قريباً.')
-    : (content?.formSuccessMessage || 'Thank you! Your inquiry has been received. Our team will contact you promptly.');
+    : (content?.formSuccessMessage || 'Thank you! Your enquiry has been received. Our team will contact you promptly.');
 
   // message is null until the visitor edits it, so the URL prefill shows until then.
   const [formData, setFormData] = useState<{
@@ -154,7 +154,7 @@ export function ContactSection({ company, content }: ContactSectionProps = {}): 
       } else {
         setSubmitStatus('error');
         setFeedbackMessage(
-          locale === 'ar' ? 'تعذر إرسال الاستفسار. يرجى المحاولة مرة أخرى.' : (result.message || 'Unable to send inquiry. Please try again.')
+          locale === 'ar' ? 'تعذر إرسال الاستفسار. يرجى المحاولة مرة أخرى.' : (result.message || 'Unable to send enquiry. Please try again.')
         );
       }
     } catch (err) {

@@ -21,7 +21,7 @@ const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET || 'production';
 const token = process.env.SANITY_API_WRITE_TOKEN || process.env.SANITY_AUTH_TOKEN;
 
 const fields = {
-  deliveringTitle: 'Fresh fruit and vegetables for Qatar, every day.',
+  deliveringTitle: 'Fresh Fruit and Vegetables for Qatar, Every Day.',
   deliveringTitleAr: 'فواكه وخضروات طازجة لقطر، كل يوم.',
 };
 

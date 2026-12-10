@@ -22,7 +22,7 @@ const copy = {
     eyebrow: 'WHY CHOOSE US',
     title: 'Built for Freshness. Ready to Deliver.',
     highlight: 'Freshness.',
-    lead: 'From global sourcing to last-mile delivery, our integrated supply chain is designed to protect quality and deliver fresh produce reliably across Qatar.',
+    lead: 'From global sourcing to last-mile delivery, our integrated supply chain is designed to protect quality and deliver fresh fruit and vegetables reliably across Qatar.',
     photoAlt: 'Refrigerated delivery truck loading at the Nairat warehouse in Doha',
   },
   ar: {

@@ -63,7 +63,7 @@ export function CompanyCeoMessage({ content }: CompanyCeoMessageProps = {}) {
     ? (content?.ceoQuoteAr ||
         'رسالتنا تتجاوز مجرد توريد المنتجات، بل تتمحور حول تعزيز منظومة الأمن الغذائي في قطر بموثوقية لا تهاون فيها وتميز مستمد من أصالة المزارع.')
     : (content?.ceoQuote ||
-        'Our mission goes beyond delivering produce; it is about strengthening Qatar’s food ecosystem with uncompromising reliability and farm-fresh excellence.');
+        'Our mission goes beyond delivering fresh fruit and vegetables; it is about strengthening Qatar’s food ecosystem with uncompromising reliability and farm-fresh excellence.');
 
   const defaultParagraphs = isAr
     ? [
@@ -73,8 +73,8 @@ export function CompanyCeoMessage({ content }: CompanyCeoMessageProps = {}) {
       ]
     : [
         'Since our founding in 2020, Nairat Food has been driven by a relentless focus on food quality, modern cold-chain infrastructure, and trusted partnerships across the world.',
-        'Every day, our dedicated team works tirelessly to bridge international harvest fields directly to hypermarkets, restaurants, and homes across Qatar. We invest in people, advanced chilling logistics, and stringent food safety protocols to ensure our partners receive produce at peak freshness.',
-        'As Qatar continues to grow, we remain proud to play our role in supporting national food security and elevating the standard of fresh produce across the country.',
+        'Every day, our dedicated team works tirelessly to bridge international harvest fields directly to hypermarkets, restaurants, and homes across Qatar. We invest in people, advanced chilling logistics, and stringent food safety protocols to ensure our partners receive fresh fruit and vegetables at peak freshness.',
+        'As Qatar continues to grow, we remain proud to play our role in supporting national food security and elevating the standard of fresh fruit and vegetables across the country.',
       ];
 
   const narrativeText = isAr ? content?.ceoMessageAr : content?.ceoMessage;

@@ -48,7 +48,7 @@ export const qualityPage = defineType({
       title: 'Philosophy Headline (EN)',
       type: 'string',
       fieldset: 'philosophy',
-      initialValue: 'Fresh Produce, Sourced Responsibly.',
+      initialValue: 'Fresh Fruit and Vegetables, Sourced Responsibly.',
     }),
     defineField({
       name: 'philosophyTitleAr',
@@ -63,7 +63,7 @@ export const qualityPage = defineType({
       type: 'text',
       rows: 4,
       fieldset: 'philosophy',
-      initialValue: 'We work with trusted growers and suppliers across the world, combining strong global partnerships with local expertise to bring the best fresh produce to Qatar.',
+      initialValue: 'We work with trusted growers and suppliers across the world, combining strong global partnerships with local expertise to bring the best fresh fruit and vegetables to Qatar.',
     }),
     defineField({
       name: 'philosophyNarrativeAr',
@@ -186,7 +186,7 @@ export const qualityPage = defineType({
       type: 'text',
       rows: 3,
       fieldset: 'philosophy',
-      initialValue: 'We source fresh produce from leading growing regions across the Middle East, Africa, Asia and Europe, ensuring consistent supply and year-round availability.',
+      initialValue: 'We source fresh fruit and vegetables from leading growing regions across the Middle East, Africa, Asia and Europe, ensuring consistent supply and year-round availability.',
     }),
     defineField({
       name: 'sourcingCardDescAr',
@@ -265,7 +265,7 @@ export const qualityPage = defineType({
       type: 'text',
       rows: 4,
       fieldset: 'foodSafety',
-      initialValue: 'Food safety comes first in every process at Nairat Food. Our facility runs a HACCP-based food safety management system certified to ISO 22000:2018, and our procedures are designed to comply with all Qatari laws and regulations governing food safety. Control measures apply at every stage, from receiving and sorting to packing, storage and distribution, so that produce reaches our customers safe, fresh and traceable.',
+      initialValue: 'Food safety comes first in every process at Nairat Food. Our facility runs a HACCP-based food safety management system certified to ISO 22000:2018, and our procedures are designed to comply with all Qatari laws and regulations governing food safety. Control measures apply at every stage, from receiving and sorting to packing, storage and distribution, so that fresh fruit and vegetables reach our customers safe, fresh and traceable.',
     }),
     defineField({
       name: 'foodSafetyNarrativeAr',

@@ -7,7 +7,7 @@ import { Cta } from '@/components/modules/Cta';
 export const metadata: Metadata = {
   title: 'Page Not Found — Nairat Food Services Qatar',
   description:
-    'The requested page could not be found. Return to Nairat Food Services home or explore our fresh produce lines.',
+    'The requested page could not be found. Return to Nairat Food Services home or explore our fresh fruit and vegetable lines.',
 };
 
 export default function NotFound(): React.ReactNode {

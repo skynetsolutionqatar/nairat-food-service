@@ -14,7 +14,7 @@ export interface InfraMetric {
 export const DEFAULT_INFRA_METRICS: InfraMetric[] = [
   {
     value: companyProfile.productLinesCount,
-    label: 'active fresh produce lines',
+    label: 'active fresh fruit and vegetable lines',
     labelAr: 'خطوط منتجات طازجة نشطة',
   },
   {
@@ -30,7 +30,7 @@ export const DEFAULT_INFRA_METRICS: InfraMetric[] = [
   {
     value: companyProfile.dailyVolumeTonnes,
     valueAr: '~100 طن',
-    label: 'of fresh produce delivered every day',
+    label: 'of fresh fruit and vegetables delivered every day',
     labelAr: 'من المنتجات الطازجة تُسلَّم يومياً',
   },
   {

@@ -29,7 +29,7 @@ export const servicesPage = defineType({
       type: 'text',
       rows: 2,
       fieldset: 'banner',
-      initialValue: 'Comprehensive fresh-produce distribution, grower consignment partnerships, and retail store services across Qatar.',
+      initialValue: 'Comprehensive fresh fruit and vegetable distribution, grower consignment partnerships, and retail store services across Qatar.',
     }),
     defineField({
       name: 'bannerSubtitleAr',

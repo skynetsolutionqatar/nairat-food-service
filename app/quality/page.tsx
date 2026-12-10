@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Sourcing & Quality — Nairat Food Services Qatar',
     description:
-      'Freshness is logistics. Dual-tier origin and Qatar arrival laboratory testing, multi-zone cold chain, HACCP & ISO 22000:2018 certifications, and year-round seasonal produce supply.',
+      'Freshness is logistics. Dual-tier origin and Qatar arrival laboratory testing, multi-zone cold chain, HACCP & ISO 22000:2018 certifications, and year-round seasonal fresh fruit and vegetable supply.',
     url: 'https://nairatfoodservices.com/quality',
     siteName: 'Nairat Food Services',
     locale: 'en_US',
@@ -42,7 +42,7 @@ export default async function QualityPage(): Promise<React.ReactNode> {
         ]}
       />
 
-      {/* 2. Our Sourcing Philosophy (Fresh Produce, Sourced Responsibly & 3 Pillars) */}
+      {/* 2. Our Sourcing Philosophy (Fresh Fruit and Vegetables, Sourced Responsibly & 3 Pillars) */}
       <QualitySourcingPhilosophy content={qualityContent} />
 
       {/* 3. Quality & Food Safety (HACCP & ISO 22000:2018 Certificates) */}
@@ -54,7 +54,7 @@ export default async function QualityPage(): Promise<React.ReactNode> {
       {/* 5. Controls at Every Step (5-Step Operational Controls) */}
       <QualitySupplyChain content={qualityContent} />
 
-      {/* 6. Global Contact & Inquiry Module */}
+      {/* 6. Global Contact & Enquiry Module */}
       <Cta />
     </div>
   );

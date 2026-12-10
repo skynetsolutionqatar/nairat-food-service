@@ -55,7 +55,7 @@ export const companyProfile: CompanyProfile = {
   sourcingRegionsCount: '6',
   certifications: ['HACCP', 'ISO 22000:2018'],
   certifiedScope:
-    'Receiving, storage, sorting, packing and dispatch of fresh fruits and vegetables; receiving, storage and dispatch of dry fruits and nuts.',
+    'Receiving, storage, sorting, packing and dispatch of fresh fruit and vegetables; receiving, storage and dispatch of dry fruits and nuts.',
   contact: {
     address: 'Street 37, Industrial Area, Doha, Qatar',
     poBox: 'P.O. Box 64040, Doha, Qatar',
@@ -88,11 +88,11 @@ export const companyProfile: CompanyProfile = {
     },
   },
   vision: {
-    en: 'To be Qatar’s premier supplier of fresh fruits and vegetables: the partner retailers rely on for range, quality and availability in every season.',
+    en: 'To be Qatar’s premier supplier of fresh fruit and vegetables: the partner retailers rely on for range, quality and availability in every season.',
     ar: 'أن نكون المورد الأول للفواكه والخضروات الطازجة في قطر: الشريك الذي يعتمد عليه تجار التجزئة في التشكيلة والجودة والتوافر في كل موسم.',
   },
   mission: {
-    en: 'To supply high-quality, affordable fresh produce with food safety built into every step, to keep our people safe and growing, and to be a long-term, trusted partner to our customers, suppliers and community.',
+    en: 'To supply high-quality, affordable fresh fruit and vegetables with food safety built into every step, to keep our people safe and growing, and to be a long-term, trusted partner to our customers, suppliers and community.',
     ar: 'توريد منتجات طازجة عالية الجودة وبأسعار معقولة مع دمج سلامة الغذاء في كل خطوة، والحفاظ على سلامة أفرادنا ونموهم، وأن نكون شريكاً موثوقاً طويل الأمد لعملائنا وموردينا ومجتمعنا.',
   },
 };

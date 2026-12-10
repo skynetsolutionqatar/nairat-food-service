@@ -20,7 +20,7 @@ export function Cta({ content }: CtaProps = {}) {
 
   const line1 = isAr
     ? content?.ctaLine1Ar || 'فواكه وخضروات طازجة من'
-    : content?.ctaLine1 || 'Fresh Fruits & Vegetables from';
+    : content?.ctaLine1 || 'Fresh Fruit and Vegetables from';
 
   const line2 = isAr
     ? content?.ctaLine2Ar || 'جميع أنحاء العالم'

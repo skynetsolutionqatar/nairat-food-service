@@ -184,7 +184,7 @@ export const homePage = defineType({
       title: 'Who We Are Headline (EN)',
       type: 'string',
       fieldset: 'whoWeAre',
-      initialValue: 'Fresh Produce. Strong Supply. Trusted Across Qatar.',
+      initialValue: 'Fresh Fruit and Vegetables. Strong Supply. Trusted Across Qatar.',
     }),
     defineField({
       name: 'whoWeAreTitleAr',
@@ -199,7 +199,7 @@ export const homePage = defineType({
       type: 'text',
       rows: 3,
       fieldset: 'whoWeAre',
-      initialValue: 'Nairat Food is one of Qatar’s leading fresh-produce suppliers, sourcing premium fresh fruits and vegetables from trusted growing regions worldwide and delivering them to retailers, wholesalers, food-service businesses and homes across Qatar.',
+      initialValue: 'Nairat Food is one of Qatar’s leading fresh fruit and vegetable suppliers, sourcing premium fresh fruit and vegetables from trusted growing regions worldwide and delivering them to retailers, wholesalers, food-service businesses and homes across Qatar.',
     }),
     defineField({
       name: 'whoWeAreNarrativeAr',
@@ -325,7 +325,7 @@ export const homePage = defineType({
         }),
       ],
       initialValue: [
-        { _type: 'whoWeAreStat', value: 1200, suffix: '+', suffixAr: '+', labelEn: 'Active produce lines', labelAr: 'أصناف منتجات طازجة' },
+        { _type: 'whoWeAreStat', value: 1200, suffix: '+', suffixAr: '+', labelEn: 'Active fresh fruit and vegetable lines', labelAr: 'أصناف منتجات طازجة' },
         { _type: 'whoWeAreStat', value: 60, suffix: '+', suffixAr: '+', labelEn: 'Origin countries', labelAr: 'دولة منشأ' },
         { _type: 'whoWeAreStat', value: 100, suffix: '+', suffixAr: '+', labelEn: 'Retail branches supplied', labelAr: 'فرع تجزئة يتم تزويده' },
         { _type: 'whoWeAreStat', value: 100, prefix: '~', suffix: 't', suffixAr: ' طن', labelEn: 'Delivered daily', labelAr: 'يتم تسليمها يومياً' },
@@ -367,7 +367,7 @@ export const homePage = defineType({
       type: 'text',
       rows: 2,
       fieldset: 'strengths',
-      initialValue: 'From global sourcing to last-mile delivery, our integrated supply chain is designed to protect quality and deliver fresh produce reliably across Qatar.',
+      initialValue: 'From global sourcing to last-mile delivery, our integrated supply chain is designed to protect quality and deliver fresh fruit and vegetables reliably across Qatar.',
     }),
     defineField({
       name: 'strengthsLeadAr',
@@ -576,7 +576,7 @@ export const homePage = defineType({
       title: 'Services Headline (EN)',
       type: 'string',
       fieldset: 'services',
-      initialValue: 'Fresh Produce Supply at Every Scale.',
+      initialValue: 'Fresh Fruit and Vegetable Supply at Every Scale.',
     }),
     defineField({
       name: 'servicesTitleAr',
@@ -640,7 +640,7 @@ export const homePage = defineType({
       title: 'Products Headline (EN)',
       type: 'string',
       fieldset: 'products',
-      initialValue: 'Freshness, Sourced From Around the World.',
+      initialValue: 'Freshness, Sourced from Around the World.',
     }),
     defineField({
       name: 'productsTitleAr',
@@ -670,7 +670,7 @@ export const homePage = defineType({
       title: 'Sourcing Map Headline (EN)',
       type: 'string',
       fieldset: 'sourcing',
-      initialValue: 'Sourced From Around the World',
+      initialValue: 'Sourced from Around the World',
     }),
     defineField({
       name: 'sourcingMapTitleAr',
@@ -770,7 +770,7 @@ export const homePage = defineType({
       title: 'CTA Headline Line 1 (EN)',
       type: 'string',
       fieldset: 'cta',
-      initialValue: 'Fresh Fruits & Vegetables from',
+      initialValue: 'Fresh Fruit and Vegetables from',
     }),
     defineField({
       name: 'ctaLine1Ar',

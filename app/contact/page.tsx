@@ -11,11 +11,11 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: 'Contact Us — Nairat Food Services Qatar',
   description:
-    'Get in touch with Nairat Food Services in Doha, Qatar. Direct communication channels for wholesale produce inquiries, retail partnerships, grower consignment, and facility distribution.',
+    'Get in touch with Nairat Food Services in Doha, Qatar. Direct communication channels for wholesale fresh fruit and vegetable enquiries, retail partnerships, grower consignment, and facility distribution.',
   openGraph: {
     title: 'Contact Us — Nairat Food Services Qatar',
     description:
-      'Connect with our fresh produce distribution network in Qatar. Facility located at Street 37, Industrial Area, Doha.',
+      'Connect with our fresh fruit and vegetable distribution network in Qatar. Facility located at Street 37, Industrial Area, Doha.',
     url: 'https://nairatfoodservices.com/contact',
     siteName: 'Nairat Food Services',
     locale: 'en_US',
@@ -46,7 +46,7 @@ export default async function ContactPage(): Promise<React.ReactNode> {
       {/* 3. Warehouse Location Map */}
       <ContactMap company={company} content={contactContent} />
 
-      {/* 4. Global Contact & Inquiry Module */}
+      {/* 4. Global Contact & Enquiry Module */}
       <Cta />
     </div>
   );

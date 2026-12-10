@@ -2,7 +2,7 @@ export const siteConfig = {
   name: 'Nairat Food Services',
   legalName: 'Nairat Food Services W.L.L',
   description:
-    'Qatar’s leading fresh-produce supplier, importing and distributing premium fresh fruits and vegetables to retailers, wholesalers, food-service businesses, and homes across Qatar.',
+    'Qatar’s leading fresh fruit and vegetable supplier, importing and distributing premium fresh fruit and vegetables to retailers, wholesalers, food-service businesses, and homes across Qatar.',
   url: 'https://nairatfoodservices.com',
   crNumber: '144352',
   contact: {

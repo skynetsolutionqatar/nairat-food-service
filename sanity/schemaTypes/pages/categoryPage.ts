@@ -58,7 +58,7 @@ export const categoryPage = defineType({
       title: 'Banner Eyebrow / Badge (English)',
       type: 'string',
       fieldset: 'banner',
-      initialValue: 'OUR PRODUCE',
+      initialValue: 'OUR FRESH FRUIT AND VEGETABLES',
     }),
     defineField({
       name: 'badgeAr',

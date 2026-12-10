@@ -57,7 +57,7 @@ export const companyPage = defineType({
       title: 'Delivering Headline (EN)',
       type: 'string',
       fieldset: 'delivering',
-      initialValue: 'Fresh fruit and vegetables for Qatar, every day.',
+      initialValue: 'Fresh Fruit and Vegetables for Qatar, Every Day.',
     }),
     defineField({
       name: 'deliveringTitleAr',
@@ -72,7 +72,7 @@ export const companyPage = defineType({
       type: 'text',
       rows: 4,
       fieldset: 'delivering',
-      initialValue: "Nairat Food is one of Qatar's leading fresh-produce houses, specializing in the import, distribution and delivery of premium fruits and vegetables.\n\nEstablished in 2020, Nairat Food has grown rapidly by combining global sourcing, strong local market knowledge and dependable logistics. Today, we serve hypermarkets, supermarkets, wholesale buyers, food-service businesses and consumers across Qatar.\n\nFrom farms across the Middle East, Africa, Asia and Europe, our produce travels through an integrated supply chain designed to preserve freshness from source to customer.",
+      initialValue: "Nairat Food is one of Qatar's leading importers and distributors of fresh fruit and vegetables, specialising in premium quality from import through to delivery.\n\nEstablished in 2020, Nairat Food has grown rapidly by combining global sourcing, strong local market knowledge and dependable logistics. Today, we serve hypermarkets, supermarkets, wholesale buyers, food-service businesses and consumers across Qatar.\n\nFrom farms across the Middle East, Africa, Asia and Europe, our fresh fruit and vegetables travel through an integrated supply chain designed to preserve freshness from source to customer.",
     }),
     defineField({
       name: 'deliveringNarrativeAr',
@@ -102,7 +102,7 @@ export const companyPage = defineType({
       type: 'text',
       rows: 2,
       fieldset: 'delivering',
-      initialValue: 'To deliver high-quality fresh produce safely, efficiently and consistently. Sourced with care. Handled with precision. Delivered with confidence.',
+      initialValue: 'To deliver high-quality fresh fruit and vegetables safely, efficiently and consistently. Sourced with care. Handled with precision. Delivered with confidence.',
     }),
     defineField({
       name: 'deliveringCommitmentBodyAr',
@@ -172,7 +172,7 @@ export const companyPage = defineType({
       type: 'text',
       rows: 3,
       fieldset: 'visionMission',
-      initialValue: "Since 2020, Nairat Food has grown its services, warehouse and fleet to keep pace with Qatar's demand for fresh produce.",
+      initialValue: "Since 2020, Nairat Food has grown its services, warehouse and fleet to keep pace with Qatar's demand for fresh fruit and vegetables.",
     }),
     defineField({
       name: 'visionMissionNarrativeAr',
@@ -187,7 +187,7 @@ export const companyPage = defineType({
       title: 'Vision Title (EN)',
       type: 'string',
       fieldset: 'visionMission',
-      initialValue: 'Growing a fresher future for Qatar.',
+      initialValue: 'Growing a Fresher Future for Qatar.',
     }),
     defineField({
       name: 'visionTitleAr',
@@ -202,7 +202,7 @@ export const companyPage = defineType({
       type: 'text',
       rows: 3,
       fieldset: 'visionMission',
-      initialValue: "To be Qatar's premier provider of fresh fruits and vegetables, offering exceptional quality, dependable service and year-round availability while creating lasting value for our customers, suppliers and communities.",
+      initialValue: "To be Qatar's premier provider of fresh fruit and vegetables, offering exceptional quality, dependable service and year-round availability while creating lasting value for our customers, suppliers and communities.",
     }),
     defineField({
       name: 'visionBodyAr',
@@ -232,7 +232,7 @@ export const companyPage = defineType({
       type: 'text',
       rows: 3,
       fieldset: 'visionMission',
-      initialValue: 'We are committed to supplying high-quality and affordable fresh produce while maintaining a strong food-safety culture across every aspect of our operations. We continuously invest in our people, processes and infrastructure to build long-term relationships.',
+      initialValue: 'We are committed to supplying high-quality and affordable fresh fruit and vegetables while maintaining a strong food-safety culture across every aspect of our operations. We continuously invest in our people, processes and infrastructure to build long-term relationships.',
     }),
     defineField({
       name: 'missionBodyAr',
@@ -336,7 +336,7 @@ export const companyPage = defineType({
       type: 'text',
       rows: 2,
       fieldset: 'ceo',
-      initialValue: 'Our mission goes beyond delivering produce; it is about strengthening Qatar’s food ecosystem with uncompromising reliability and farm-fresh excellence.',
+      initialValue: 'Our mission goes beyond delivering fresh fruit and vegetables; it is about strengthening Qatar’s food ecosystem with uncompromising reliability and farm-fresh excellence.',
     }),
     defineField({
       name: 'ceoQuoteAr',
@@ -352,7 +352,7 @@ export const companyPage = defineType({
       type: 'text',
       rows: 4,
       fieldset: 'ceo',
-      initialValue: 'Since our founding in 2020, Nairat Food has been driven by a relentless focus on food quality, modern cold-chain infrastructure, and trusted partnerships across the world.\n\nEvery day, our dedicated team works tirelessly to bridge international harvest fields directly to hypermarkets, restaurants, and homes across Qatar. We invest in people, advanced chilling logistics, and stringent food safety protocols to ensure our partners receive produce at peak freshness.\n\nAs Qatar continues to grow, we remain proud to play our role in supporting national food security and elevating the standard of fresh produce across the country.',
+      initialValue: 'Since our founding in 2020, Nairat Food has been driven by a relentless focus on food quality, modern cold-chain infrastructure, and trusted partnerships across the world.\n\nEvery day, our dedicated team works tirelessly to bridge international harvest fields directly to hypermarkets, restaurants, and homes across Qatar. We invest in people, advanced chilling logistics, and stringent food safety protocols to ensure our partners receive fresh fruit and vegetables at peak freshness.\n\nAs Qatar continues to grow, we remain proud to play our role in supporting national food security and elevating the standard of fresh fruit and vegetables across the country.',
     }),
     defineField({
       name: 'ceoMessageAr',
@@ -407,7 +407,7 @@ export const companyPage = defineType({
       type: 'text',
       rows: 3,
       fieldset: 'infrastructure',
-      initialValue: "Our purpose-built cold-chain facility in Doha's Industrial Area forms the heart of our distribution operation. With dedicated chiller rooms, efficient loading infrastructure and refrigerated transportation, our facility is designed to move fresh produce quickly and safely from arrival to delivery.",
+      initialValue: "Our purpose-built cold-chain facility in Doha's Industrial Area forms the heart of our distribution operation. With dedicated chiller rooms, efficient loading infrastructure and refrigerated transportation, our facility is designed to move fresh fruit and vegetables quickly and safely from arrival to delivery.",
     }),
     defineField({
       name: 'infraNarrativeAr',
@@ -510,7 +510,7 @@ export const companyPage = defineType({
       type: 'text',
       rows: 4,
       fieldset: 'sourcing',
-      initialValue: "Fresh produce is seasonal. Our supply needs to be dependable. Nairat Food works directly with growers and suppliers across major producing regions around the world.\n\nOur sourcing network spans the Middle East, Africa, Asia and Europe, allowing us to plan supply according to seasonal availability and market demand.\n\nBy sourcing from multiple regions simultaneously, we maintain greater consistency in product quality, variety, and availability throughout the entire year.",
+      initialValue: "Fresh fruit and vegetables are seasonal. Our supply needs to be dependable. Nairat Food works directly with growers and suppliers across major producing regions around the world.\n\nOur sourcing network spans the Middle East, Africa, Asia and Europe, allowing us to plan supply according to seasonal availability and market demand.\n\nBy sourcing from multiple regions simultaneously, we maintain greater consistency in product quality, variety, and availability throughout the entire year.",
     }),
     defineField({
       name: 'sourcingNarrativeAr',
@@ -705,7 +705,7 @@ export const companyPage = defineType({
       type: 'text',
       rows: 4,
       fieldset: 'quality',
-      initialValue: 'At Nairat Food, food safety and quality are integrated into our daily operations. Incoming consignments are inspected and laboratory testing is carried out in line with Qatar food-safety requirements.\n\nOur produce is then handled through controlled cold-chain processes designed to maintain freshness and quality until delivery.',
+      initialValue: 'At Nairat Food, food safety and quality are integrated into our daily operations. Incoming consignments are inspected and laboratory testing is carried out in line with Qatar food-safety requirements.\n\nOur fresh fruit and vegetables are then handled through controlled cold-chain processes designed to maintain freshness and quality until delivery.',
     }),
     defineField({
       name: 'qualityNarrativeAr',
@@ -791,7 +791,7 @@ export const companyPage = defineType({
       title: 'Looking Ahead Headline (EN)',
       type: 'string',
       fieldset: 'lookingAhead',
-      initialValue: 'Building the Future of Fresh-Produce Supply',
+      initialValue: 'Building the Future of Fresh Fruit and Vegetable Supply',
     }),
     defineField({
       name: 'lookingAheadHeadlineAr',
@@ -806,7 +806,7 @@ export const companyPage = defineType({
       type: 'text',
       rows: 4,
       fieldset: 'lookingAhead',
-      initialValue: "Nairat Food continues to strengthen its sourcing network, operational capabilities and infrastructure to meet the evolving needs of Qatar's food and retail sectors.\n\nOur focus remains on building stronger partnerships, expanding access to quality produce and delivering a dependable fresh-produce supply throughout the year.",
+      initialValue: "Nairat Food continues to strengthen its sourcing network, operational capabilities and infrastructure to meet the evolving needs of Qatar's food and retail sectors.\n\nOur focus remains on building stronger partnerships, expanding access to quality fresh fruit and vegetables and delivering a dependable supply throughout the year.",
     }),
     defineField({
       name: 'lookingAheadNarrativeAr',
@@ -835,7 +835,7 @@ export const companyPage = defineType({
       title: 'Ambition Quote (EN)',
       type: 'string',
       fieldset: 'lookingAhead',
-      initialValue: '“To become the trusted fresh-produce partner for businesses and consumers across Qatar.”',
+      initialValue: '“To become the trusted fresh fruit and vegetable partner for businesses and consumers across Qatar.”',
     }),
     defineField({
       name: 'lookingAheadAmbitionQuoteAr',

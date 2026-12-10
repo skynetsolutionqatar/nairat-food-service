@@ -23,7 +23,7 @@ export function CompanyLookingAhead({ content }: CompanyLookingAheadProps = {}) 
 
   const headline = isAr
     ? (content?.lookingAheadHeadlineAr || 'بناء مستقبل إمداد المنتجات الطازجة')
-    : (content?.lookingAheadHeadline || 'Building the Future of Fresh-Produce Supply');
+    : (content?.lookingAheadHeadline || 'Building the Future of Fresh Fruit and Vegetable Supply');
 
   const defaultParagraphs = isAr
     ? [
@@ -32,7 +32,7 @@ export function CompanyLookingAhead({ content }: CompanyLookingAheadProps = {}) 
     ]
     : [
       "Nairat Food continues to strengthen its sourcing network, operational capabilities and infrastructure to meet the evolving needs of Qatar's food and retail sectors.",
-      'Our focus remains on building stronger partnerships, expanding access to quality produce and delivering a dependable fresh-produce supply throughout the year.',
+      'Our focus remains on building stronger partnerships, expanding access to quality fresh fruit and vegetables and delivering a dependable supply throughout the year.',
     ];
 
   const narrativeText = isAr ? content?.lookingAheadNarrativeAr : content?.lookingAheadNarrative;
@@ -48,7 +48,7 @@ export function CompanyLookingAhead({ content }: CompanyLookingAheadProps = {}) 
 
   const ambitionQuote = isAr
     ? (content?.lookingAheadAmbitionQuoteAr || '«أن نصبح شريك المنتجات الطازجة الموثوق به للشركات والمستهلكين في جميع أنحاء قطر.»')
-    : (content?.lookingAheadAmbitionQuote || '“To become the trusted fresh-produce partner for businesses and consumers across Qatar.”');
+    : (content?.lookingAheadAmbitionQuote || '“To become the trusted fresh fruit and vegetable partner for businesses and consumers across Qatar.”');
 
   const imageUrl = content?.lookingAheadImageUrl || '/whychooseus/truck.jpg';
 

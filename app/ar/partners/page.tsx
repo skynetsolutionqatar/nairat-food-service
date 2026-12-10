@@ -50,7 +50,7 @@ export default async function ArabicPartnersPage(): Promise<React.ReactNode> {
       {/* 4. Global Sourcing Countries */}
       <PartnerCountryGrid content={partnersContent} />
 
-      {/* 5. Global Contact & Inquiry Module */}
+      {/* 5. Global Contact & Enquiry Module */}
       <Cta />
     </div>
   );

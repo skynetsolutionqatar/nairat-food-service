@@ -24,7 +24,7 @@ const sourcingCountries: { en: string; ar: string }[] = [
 const copy = {
   en: {
     eyebrow: 'SOURCING COUNTRIES',
-    title: 'Connecting Global Harvests With Qatar.',
+    title: 'Connecting Global Harvests with Qatar.',
     beyond: 'AND BEYOND',
     mapAlt: 'World map showing the regions Nairat sources from',
   },

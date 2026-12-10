@@ -21,7 +21,7 @@ export function CompanyVisionMission({ content }: CompanyVisionMissionProps = {}
         'منذ عام 2020، وسّعت نيرات للأغذية خدماتها ومستودعها وأسطولها لمواكبة طلب قطر المتزايد على المنتجات الطازجة.',
       ]
     : [
-        "Since 2020, Nairat Food has grown its services, warehouse and fleet to keep pace with Qatar's demand for fresh produce.",
+        "Since 2020, Nairat Food has grown its services, warehouse and fleet to keep pace with Qatar's demand for fresh fruit and vegetables.",
       ];
 
   const narrativeText = isAr
@@ -46,16 +46,16 @@ export function CompanyVisionMission({ content }: CompanyVisionMissionProps = {}
 
   const visionTitle = isAr
     ? (content?.visionTitleAr || 'تنمية مستقبل أكثر نضارة لقطر.')
-    : (content?.visionTitle || 'Growing a fresher future for Qatar.');
+    : (content?.visionTitle || 'Growing a Fresher Future for Qatar.');
   const visionBody = isAr
     ? (content?.visionBodyAr || 'أن نكون المزود الرائد للفواكه والخضروات الطازجة في قطر، ونقدم جودة استثنائية، وخدمة موثوقة، وتوافراً على مدار العام مع خلق قيمة دائمة لعملائنا، وموردينا، ومجتمعاتنا.')
-    : (content?.visionBody || "To be Qatar's premier provider of fresh fruits and vegetables, offering exceptional quality, dependable service and year-round availability while creating lasting value for our customers, suppliers and communities.");
+    : (content?.visionBody || "To be Qatar's premier provider of fresh fruit and vegetables, offering exceptional quality, dependable service and year-round availability while creating lasting value for our customers, suppliers and communities.");
   const missionTitle = isAr
     ? (content?.missionTitleAr || 'الجودة، والسلامة وقيمة أصحاب المصلحة')
     : (content?.missionTitle || 'Quality, Safety & Stakeholder Value');
   const missionBody = isAr
     ? (content?.missionBodyAr || 'نحن ملتزمون بتوريد منتجات طازجة عالية الجودة وبأسعار معقولة مع الحفاظ على ثقافة قوية لسلامة الغذاء عبر كل جانب من جوانب عملياتنا. نحن نستثمر باستمرار في موظفينا، وعملياتنا، وبنيتنا التحتية لبناء علاقات طويلة الأمد.')
-    : (content?.missionBody || 'We are committed to supplying high-quality and affordable fresh produce while maintaining a strong food-safety culture across every aspect of our operations. We continuously invest in our people, processes and infrastructure to build long-term relationships.');
+    : (content?.missionBody || 'We are committed to supplying high-quality and affordable fresh fruit and vegetables while maintaining a strong food-safety culture across every aspect of our operations. We continuously invest in our people, processes and infrastructure to build long-term relationships.');
 
   useGSAP(() => {
     const section = sectionRef.current;

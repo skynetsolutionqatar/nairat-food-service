@@ -80,7 +80,7 @@ export function QualityTeamInspection({ content }: QualityTeamInspectionProps = 
                 alt={
                   isAr
                     ? 'فريق ضمان الجودة وسلامة الغذاء لشركة نيرات للأغذية أثناء فحص المنتجات الطازجة'
-                    : 'Nairat Food Quality Assurance and Food Safety Team Inspecting Fresh Produce'
+                    : 'Nairat Food Quality Assurance and Food Safety Team Inspecting Fresh Fruit and Vegetables'
                 }
                 fill
                 className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"

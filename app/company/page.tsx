@@ -17,11 +17,11 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: 'Company — Nairat Food Services Qatar',
   description:
-    'Discover Nairat Food Services: one of Qatar’s leading fresh-produce partners since 2020. 5,000 m² cold-chain warehouse, 20 chiller rooms, 40+ refrigerated vehicles, and ISO 22000 / HACCP certified food safety.',
+    'Discover Nairat Food Services: one of Qatar’s leading fresh fruit and vegetable partners since 2020. 5,000 m² cold-chain warehouse, 20 chiller rooms, 40+ refrigerated vehicles, and ISO 22000 / HACCP certified food safety.',
   openGraph: {
-    title: 'About Nairat Food Services — Fresh Produce Partner for Qatar',
+    title: 'About Nairat Food Services — Fresh Fruit and Vegetable Partner for Qatar',
     description:
-      'From global sourcing to local cold-chain delivery, Nairat Food connects the world’s finest fresh produce with customers across Qatar.',
+      'From global sourcing to local cold-chain delivery, Nairat Food connects the world’s finest fresh fruit and vegetables with customers across Qatar.',
     url: 'https://nairatfoodservices.com/company',
     siteName: 'Nairat Food Services',
     locale: 'en_US',

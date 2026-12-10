@@ -26,7 +26,7 @@ export function PartnerLocalGrid({ content }: PartnerLocalGridProps = {}) {
     : (content?.localTitle || 'Connecting Qatari Farms to the Market');
   const narrative = isAr
     ? (content?.localNarrativeAr || 'شراكات محلية استراتيجية مع محاصيل، لربط المزارع القطرية بالسوق مع إمداد موسمي مزروع في قطر. نحن نجمع المنتجات الطازجة مباشرة من البيوت المحمية والمزارع المحلية، ونوفر توزيعاً عبر سلسلة التبريد إلى السوبرماركت التجارية في جميع أنحاء قطر.')
-    : (content?.localNarrative || 'Strategic local partnerships with Mahaseel, connecting Qatari farms to the market with Qatari-grown seasonal supply. We aggregate fresh produce directly from local greenhouses and farms, providing cold-chain distribution into commercial supermarkets across Qatar.');
+    : (content?.localNarrative || 'Strategic local partnerships with Mahaseel, connecting Qatari farms to the market with Qatari-grown seasonal supply. We aggregate fresh fruit and vegetables directly from local greenhouses and farms, providing cold-chain distribution into commercial supermarkets across Qatar.');
   const tag1 = isAr
     ? (content?.localTag1Ar || 'إمداد موسمي مزروع في قطر')
     : (content?.localTag1 || 'Qatari-Grown Seasonal Supply');

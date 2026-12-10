@@ -30,9 +30,9 @@ export function CompanyDelivering({ content }: CompanyDeliveringProps = {}) {
       'من المزارع عبر الشرق الأوسط وإفريقيا وآسيا وأوروبا، تنتقل منتجاتنا عبر سلسلة توريد متكاملة مصممة للحفاظ على النضارة من المصدر إلى العميل.',
     ]
     : [
-      "Nairat Food is one of Qatar's leading fresh-produce houses, specializing in the import, distribution and delivery of premium fruits and vegetables.",
+      "Nairat Food is one of Qatar's leading importers and distributors of fresh fruit and vegetables, specialising in premium quality from import through to delivery.",
       'Established in 2020, Nairat Food has grown rapidly by combining global sourcing, strong local market knowledge and dependable logistics. Today, we serve hypermarkets, supermarkets, wholesale buyers, food-service businesses and consumers across Qatar.',
-      'From farms across the Middle East, Africa, Asia and Europe, our produce travels through an integrated supply chain designed to preserve freshness from source to customer.',
+      'From farms across the Middle East, Africa, Asia and Europe, our fresh fruit and vegetables travel through an integrated supply chain designed to preserve freshness from source to customer.',
     ];
 
   const narrativeText = isAr ? content?.deliveringNarrativeAr : content?.deliveringNarrative;
@@ -47,7 +47,7 @@ export function CompanyDelivering({ content }: CompanyDeliveringProps = {}) {
     : (content?.deliveringCommitmentTitle || 'Our Core Commitment');
   const commitmentBody = isAr
     ? (content?.deliveringCommitmentBodyAr || 'تقديم منتجات طازجة عالية الجودة بأمان، وكفاءة، وبشكل متسق. تم التوريد بعناية. تم التعامل بدقة. تم التسليم بكل ثقة.')
-    : (content?.deliveringCommitmentBody || 'To deliver high-quality fresh produce safely, efficiently and consistently. Sourced with care. Handled with precision. Delivered with confidence.');
+    : (content?.deliveringCommitmentBody || 'To deliver high-quality fresh fruit and vegetables safely, efficiently and consistently. Sourced with care. Handled with precision. Delivered with confidence.');
 
   const deliveringImageUrl = content?.deliveringImageUrl || '/whychooseus/delivering.jpg';
   const badgeEst = isAr
@@ -60,12 +60,13 @@ export function CompanyDelivering({ content }: CompanyDeliveringProps = {}) {
   const renderTitle = () => {
     if (!isAr) {
       const text = content?.deliveringTitle;
-      if (text && text.includes('for Qatar, every day.')) {
-        const parts = text.split('for Qatar, every day.');
+      const highlight = text?.match(/for Qatar, every day\./i)?.[0];
+      if (text && highlight) {
+        const parts = text.split(highlight);
         return (
           <>
             {parts[0]} <br className="hidden sm:inline" />
-            <span className="text-[#168849]">for Qatar, every day.</span>
+            <span className="text-[#168849]">{highlight}</span>
             {parts[1]}
           </>
         );
@@ -73,8 +74,8 @@ export function CompanyDelivering({ content }: CompanyDeliveringProps = {}) {
       if (text) return text;
       return (
         <>
-          Fresh fruit and vegetables <br className="hidden sm:inline" />
-          <span className="text-[#168849]">for Qatar, every day.</span>
+          Fresh Fruit and Vegetables <br className="hidden sm:inline" />
+          <span className="text-[#168849]">for Qatar, Every Day.</span>
         </>
       );
     } else {

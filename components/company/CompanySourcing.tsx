@@ -22,7 +22,7 @@ export function CompanySourcing({ content }: CompanySourcingProps = {}) {
         'من خلال التوريد من مناطق متعددة في وقت واحد، نحافظ على اتساق أكبر في جودة المنتج وتنوعه وتوافره طوال العام بأكمله.',
       ]
     : [
-        'Fresh produce is seasonal. Our supply needs to be dependable. Nairat Food works directly with growers and suppliers across major producing regions around the world.',
+        'Fresh fruit and vegetables are seasonal. Our supply needs to be dependable. Nairat Food works directly with growers and suppliers across major producing regions around the world.',
         'Our sourcing network spans the Middle East, Africa, Asia and Europe, allowing us to plan supply according to seasonal availability and market demand.',
         'By sourcing from multiple regions simultaneously, we maintain greater consistency in product quality, variety, and availability throughout the entire year.',
       ];

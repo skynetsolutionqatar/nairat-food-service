@@ -41,9 +41,9 @@ export default async function PrivacyPage(): Promise<React.ReactNode> {
             <span className="font-sans text-xs font-bold uppercase tracking-wider text-[#168849]">
               {content.badge}
             </span>
-            <h1 className="font-display type-h2 font-semibold text-[#111814]">
+            <h2 className="font-display type-h2 font-semibold text-[#111814]">
               {content.title}
-            </h1>
+            </h2>
             <p className="font-sans text-xs sm:text-sm text-[#6B7280]">
               {content.lastUpdated}
             </p>
@@ -52,9 +52,9 @@ export default async function PrivacyPage(): Promise<React.ReactNode> {
           <div className="prose prose-neutral max-w-none space-y-8 font-sans text-sm sm:text-base leading-relaxed text-[#374151]">
             {content.sections.map((sec, idx) => (
               <div key={sec._key || idx} className="space-y-3">
-                <h2 className="font-display text-xl font-semibold text-[#111814]">
+                <h3 className="font-display text-xl font-semibold text-[#111814]">
                   {sec.title}
-                </h2>
+                </h3>
                 {sec.body && <p className="whitespace-pre-line">{sec.body}</p>}
                 {sec.bulletPoints && sec.bulletPoints.length > 0 && (
                   <ul className="list-disc ps-6 space-y-1 text-sm sm:text-base text-[#4B5563]">

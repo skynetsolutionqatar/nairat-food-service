@@ -37,20 +37,20 @@ import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 export const metadata: Metadata = {
   metadataBase: new URL("https://nairatfoodservices.com"),
   title: {
-    default: "Nairat Food Services — Fresh Produce Importer & Distributor Qatar",
+    default: "Nairat Food Services — Fresh Fruit and Vegetable Importer & Distributor Qatar",
     template: "%s | Nairat Food Services",
   },
   description:
-    "One of Qatar’s leading fresh fruits and vegetables importers, distributors, and cold-chain logistics partners for retail, wholesale, and foodservice.",
+    "One of Qatar’s leading fresh fruit and vegetable importers, distributors, and cold-chain logistics partners for retail, wholesale, and foodservice.",
   openGraph: {
     type: "website",
     locale: "en_US",
     alternateLocale: ["ar_QA"],
     url: "https://nairatfoodservices.com",
     siteName: "Nairat Food Services",
-    title: "Nairat Food Services — Fresh Produce Importer & Distributor Qatar",
+    title: "Nairat Food Services — Fresh Fruit and Vegetable Importer & Distributor Qatar",
     description:
-      "One of Qatar’s leading fresh fruits and vegetables importers, distributors, and cold-chain logistics partners for retail, wholesale, and foodservice.",
+      "One of Qatar’s leading fresh fruit and vegetable importers, distributors, and cold-chain logistics partners for retail, wholesale, and foodservice.",
   },
   alternates: {
     canonical: "/",
@@ -61,9 +61,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nairat Food Services — Fresh Produce Importer & Distributor Qatar",
+    title: "Nairat Food Services — Fresh Fruit and Vegetable Importer & Distributor Qatar",
     description:
-      "One of Qatar’s leading fresh fruits and vegetables importers, distributors, and cold-chain logistics partners for retail, wholesale, and foodservice.",
+      "One of Qatar’s leading fresh fruit and vegetable importers, distributors, and cold-chain logistics partners for retail, wholesale, and foodservice.",
   },
 };
 

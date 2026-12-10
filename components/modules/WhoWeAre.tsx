@@ -44,11 +44,11 @@ export function WhoWeAre({ content }: WhoWeAreProps = {}) {
 
   const renderHeadline = () => {
     if (!isAr) {
-      const text = content?.whoWeAreTitle || 'Fresh Produce. Strong Supply. Trusted Across Qatar.';
+      const text = content?.whoWeAreTitle || 'Fresh Fruit and Vegetables. Strong Supply. Trusted Across Qatar.';
       if (text.includes('Trusted Across Qatar.')) {
         return (
           <>
-            Fresh Produce. <br />
+            Fresh Fruit and Vegetables. <br />
             Strong Supply. <br />
             <span className="text-[#168849]">Trusted Across Qatar.</span>
           </>
@@ -72,7 +72,7 @@ export function WhoWeAre({ content }: WhoWeAreProps = {}) {
 
   const narrative = isAr
     ? (content?.whoWeAreNarrativeAr?.replace(/نيرات فود/g, 'نيرات الغذائية') || 'نيرات الغذائية هي واحدة من الشركات الرائدة في توريد المنتجات الطازجة في قطر، حيث تستورد الفواكه والخضروات الطازجة المتميزة من مناطق زراعية موثوقة حول العالم وتوصلها إلى تجار التجزئة وتجار الجملة وشركات الخدمات الغذائية والمنازل في جميع أنحاء قطر.')
-    : (content?.whoWeAreNarrative || 'Nairat Food is one of Qatar’s leading fresh-produce suppliers, sourcing premium fresh fruits and vegetables from trusted growing regions worldwide and delivering them to retailers, wholesalers, food-service businesses and homes across Qatar.');
+    : (content?.whoWeAreNarrative || 'Nairat Food is one of Qatar’s leading fresh fruit and vegetable suppliers, sourcing premium fresh fruit and vegetables from trusted growing regions worldwide and delivering them to retailers, wholesalers, food-service businesses and homes across Qatar.');
 
   const stats: StatItem[] = (content?.whoWeAreStats ?? []).map((item) => {
     const prefix = item.prefix || '';

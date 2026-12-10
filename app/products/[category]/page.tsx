@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!data) {
     return {
       title: 'Our Products — Nairat Food Services Qatar',
-      description: 'Explore Nairat Food Services produce lines across Qatar.',
+      description: 'Explore Nairat Food Services fresh fruit and vegetable lines across Qatar.',
     };
   }
 
@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return {
     title: `${displayTitle} — Nairat Food Services Qatar`,
-    description: `${displayDesc} High-yield, temperature-controlled commercial supply across Qatar.`,
+    description: displayDesc,
     openGraph: {
       title: `${displayTitle} — Nairat Food Services Qatar`,
       description: displayDesc,

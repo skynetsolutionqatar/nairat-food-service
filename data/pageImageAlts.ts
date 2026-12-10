@@ -26,7 +26,7 @@ export const companyImageAlts = {
 
 /** The bottom CTA alt text is English on both locales today; kept as-is to match the site. */
 export const ctaImageAlts = {
-  background: { en: 'Fresh Fruits & Vegetables Background', ar: 'Fresh Fruits & Vegetables Background' },
+  background: { en: 'Fresh Fruit and Vegetables Background', ar: 'Fresh Fruit and Vegetables Background' },
   flags: { en: 'Sourced Around the World country flags', ar: 'Sourced Around the World country flags' },
 } satisfies Record<string, LocalizedText>;
 

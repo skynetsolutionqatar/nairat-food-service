@@ -167,7 +167,7 @@ export const partnersPage = defineType({
       rows: 3,
       fieldset: 'local',
       initialValue:
-        'Strategic local partnerships with Mahaseel, connecting Qatari farms to the market with Qatari-grown seasonal supply. We aggregate fresh produce directly from local greenhouses and farms, providing cold-chain distribution into commercial supermarkets across Qatar.',
+        'Strategic local partnerships with Mahaseel, connecting Qatari farms to the market with Qatari-grown seasonal supply. We aggregate fresh fruit and vegetables directly from local greenhouses and farms, providing cold-chain distribution into commercial supermarkets across Qatar.',
     }),
     defineField({
       name: 'localNarrativeAr',
@@ -279,7 +279,7 @@ export const partnersPage = defineType({
       rows: 2,
       fieldset: 'global',
       initialValue:
-        'Partnering directly with certified agricultural producers across key growing regions to secure year-round availability of premium fresh produce.',
+        'Partnering directly with certified agricultural producers across key growing regions to secure year-round availability of premium fresh fruit and vegetables.',
     }),
     defineField({
       name: 'globalSubtitleAr',

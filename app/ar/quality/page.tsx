@@ -54,7 +54,7 @@ export default async function ArabicQualityPage(): Promise<React.ReactNode> {
       {/* 5. Our Supply Chain (5-Step Controls) */}
       <QualitySupplyChain content={qualityContent} />
 
-      {/* 6. Global Contact & Inquiry Module */}
+      {/* 6. Global Contact & Enquiry Module */}
       <Cta />
     </div>
   );

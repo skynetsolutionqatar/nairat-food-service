@@ -310,7 +310,7 @@ export const productCategoriesData: Record<string, ProductCategoryData> = {
     title: 'Specialty & Gourmet',
     subtitle: 'Rare cultivars, microgreens, exotic fungi, and bespoke ingredients for fine dining.',
     description:
-      'Curated specifically for executive chefs, luxury hotel banquets, and boutique markets across Qatar. Air-freighted weekly under specialized climate tracking.',
+      'Curated specifically for executive chefs, luxury hotel banquets, and boutique markets across Qatar. Air-freighted weekly under specialised climate tracking.',
     products: [
       {
         id: 'baby-leaves',

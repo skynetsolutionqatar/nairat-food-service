@@ -12,7 +12,7 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: 'Partners — Nairat Food Services Qatar',
   description:
-    'Trusted daily produce supplier to Qatar’s leading retail groups (Al Meera, LuLu, Carrefour, Safari, Grand Mall, Rawabi, Saudia, ABC Fresh) and Talabat Mart, strategic partner to Mahaseel for local Qatari farms, and global sourcing alliances.',
+    'Trusted daily fresh fruit and vegetable supplier to Qatar’s leading retail groups (Al Meera, LuLu, Carrefour, Safari, Grand Mall, Rawabi, Saudia, ABC Fresh) and Talabat Mart, strategic partner to Mahaseel for local Qatari farms, and global sourcing alliances.',
   openGraph: {
     title: 'Partners — Nairat Food Services Qatar',
     description:
@@ -50,7 +50,7 @@ export default async function PartnersPage(): Promise<React.ReactNode> {
       {/* 4. Global Sourcing Countries with Country Flags/Logos */}
       <PartnerCountryGrid content={partnersContent} />
 
-      {/* 5. Global Contact & Inquiry Module */}
+      {/* 5. Global Contact & Enquiry Module */}
       <Cta />
     </div>
   );
