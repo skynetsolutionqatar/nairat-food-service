@@ -22,8 +22,8 @@ export function QualityTeamInspection({ content }: QualityTeamInspectionProps = 
     ? (content?.inspectionEyebrowAr || 'الفحص والرقابة الصحية')
     : (content?.inspectionEyebrow || 'INSPECTION & HYGIENE');
   const headline = isAr
-    ? (content?.inspectionTitleAr || 'فريق رقابة متخصص. فحص دقيق قبل كل شحنة.')
-    : (content?.inspectionTitle || 'A Dedicated QA Team. Inspected Before It Ships.');
+    ? (content?.inspectionTitleAr || 'فريق سلامة الغذاء لدينا')
+    : (content?.inspectionTitle || 'Our Food Safety Team');
   const pillar1Title = isAr
     ? (content?.inspectionPillar1TitleAr || 'فريق متخصص لسلامة الغذاء والنظافة الصحية')
     : (content?.inspectionPillar1Title || 'A Dedicated Food Safety & Hygiene Team');
@@ -97,8 +97,8 @@ export function QualityTeamInspection({ content }: QualityTeamInspectionProps = 
                 </span>
                 <span className="text-white/85 block leading-relaxed">
                   {isAr
-                    ? (content?.inspectionBadgeDescAr || 'فحص مخبري مستمر ومراقبة درجات الحرارة لجميع الشحنات الواردة لضمان التتبع والأمان.')
-                    : (content?.inspectionBadgeDesc || 'Continuous lot sampling, digital refractometry, and core temperature checks on arrival.')}
+                    ? (content?.inspectionBadgeDescAr || 'فحص درجة الحرارة والجودة لكل شحنة عند الوصول.')
+                    : (content?.inspectionBadgeDesc || 'Temperature and quality checks on every lot at arrival.')}
                 </span>
               </div>
             </div>

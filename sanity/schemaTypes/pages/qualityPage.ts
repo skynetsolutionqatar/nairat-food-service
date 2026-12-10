@@ -310,14 +310,14 @@ export const qualityPage = defineType({
       title: 'Inspection Headline (EN)',
       type: 'string',
       fieldset: 'inspection',
-      initialValue: 'A Dedicated QA Team. Inspected Before It Ships.',
+      initialValue: 'Our Food Safety Team',
     }),
     defineField({
       name: 'inspectionTitleAr',
       title: 'Inspection Headline (AR)',
       type: 'string',
       fieldset: 'inspection',
-      initialValue: 'فريق رقابة متخصص. فحص دقيق قبل كل شحنة.',
+      initialValue: 'فريق سلامة الغذاء لدينا',
     }),
     defineField({
       name: 'inspectionImage',
@@ -347,7 +347,7 @@ export const qualityPage = defineType({
       type: 'text',
       rows: 2,
       fieldset: 'inspection',
-      initialValue: 'Continuous lot sampling, digital refractometry, and core temperature checks on arrival.',
+      initialValue: 'Temperature and quality checks on every lot at arrival.',
     }),
     defineField({
       name: 'inspectionBadgeDescAr',
@@ -355,7 +355,7 @@ export const qualityPage = defineType({
       type: 'text',
       rows: 2,
       fieldset: 'inspection',
-      initialValue: 'فحص مخبري مستمر ومراقبة درجات الحرارة لجميع الشحنات الواردة لضمان التتبع والأمان.',
+      initialValue: 'فحص درجة الحرارة والجودة لكل شحنة عند الوصول.',
     }),
     defineField({
       name: 'inspectionPillar1Title',
