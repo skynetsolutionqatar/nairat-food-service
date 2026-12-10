@@ -116,3 +116,33 @@ test('products: an item without an image stops the read and names the item', asy
   stubFetch([sanityProduct('fruits-test-mango', 'Test Mango'), { _id: 'fruits-no-image', slug: 'fruits-no-image', name: 'No Image' }]);
   await assert.rejects(() => content.getProducts('fruits'), /fruits-no-image.*image/);
 });
+
+// --- Service cards carry their own button label and enquiry type --------------------------
+
+const sanityService = (overrides: Record<string, unknown> = {}) => ({
+  _id: 'service-retail',
+  slug: 'retail-supply',
+  title: 'Retail Supply',
+  titleAr: 'توريد التجزئة',
+  description: 'D',
+  descriptionAr: 'و',
+  features: [{ en: 'One', ar: 'واحد' }],
+  image,
+  order: 1,
+  actionLabel: 'Enquire for Retail Supply',
+  actionLabelAr: 'استفسر عن توريد التجزئة',
+  enquiryType: 'retail',
+  ...overrides,
+});
+
+test('services: the button label and enquiry type come from the Sanity document', async () => {
+  stubFetch([sanityService()]);
+  const [service] = await content.getServices();
+  assert.deepEqual(service.actionLabel, { en: 'Enquire for Retail Supply', ar: 'استفسر عن توريد التجزئة' });
+  assert.equal(service.enquiryType, 'retail');
+});
+
+test('services: a card without a button label or enquiry type stops the read and names the fields', async () => {
+  stubFetch([sanityService({ actionLabel: '', enquiryType: undefined })]);
+  await assert.rejects(() => content.getServices(), /service-retail.*actionLabel.*enquiryType/);
+});

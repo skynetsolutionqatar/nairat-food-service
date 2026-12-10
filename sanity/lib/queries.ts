@@ -92,7 +92,10 @@ export const SERVICES_QUERY = defineQuery(`
     descriptionAr,
     features,
     image,
-    order
+    order,
+    actionLabel,
+    actionLabelAr,
+    enquiryType
   }
 `);
 

@@ -45,6 +45,8 @@ export interface ServiceData {
   features: { en: string; ar: string }[];
   imageUrl: string;
   order: number;
+  actionLabel: LocalizedText;
+  enquiryType: string;
 }
 
 export interface CertData {
@@ -200,6 +202,8 @@ export async function getServices(): Promise<ServiceData[]> {
       features: Array.isArray(doc.features) ? doc.features : [],
       imageUrl: urlForImage(doc.image),
       order: doc.order ?? index,
+      actionLabel: { en: doc.actionLabel, ar: doc.actionLabelAr },
+      enquiryType: doc.enquiryType,
     }),
   );
 }

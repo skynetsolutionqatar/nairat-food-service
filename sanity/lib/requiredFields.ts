@@ -23,7 +23,7 @@ export const REQUIRED_FIELDS = {
   categoryPage: ['title'],
   product: ['name', 'image'],
   partner: ['name', 'logo'],
-  service: ['title', 'image'],
+  service: ['title', 'image', 'actionLabel', 'actionLabelAr', 'enquiryType'],
   qualityCert: ['title'],
 } as const;
 

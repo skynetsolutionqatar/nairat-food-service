@@ -40,7 +40,7 @@ export default async function ServicesPage(): Promise<React.ReactNode> {
       />
 
       {/* 2. Horizontal Service Cards */}
-      <ServicesList services={services} content={servicesContent} />
+      <ServicesList services={services} />
 
       {/* 3. Global CTA Module */}
       <Cta content={homeContent} />

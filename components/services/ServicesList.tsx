@@ -6,8 +6,7 @@ import { CheckCircle2 } from 'lucide-react';
 import { gsap, useGSAP } from '@/lib/gsap';
 import { CtaButton } from '@/components/ui/CtaButton';
 import { useLocale } from '@/context/LocaleContext';
-import type { ServiceData, ServicesPageContent } from '@/sanity/lib/data';
-import { SectionEyebrow } from '@/components/ui/SectionEyebrow';
+import type { ServiceData } from '@/sanity/lib/data';
 
 interface ServiceItem {
   id: string;
@@ -22,194 +21,24 @@ interface ServiceItem {
 }
 
 interface ServicesListProps {
-  services?: ServiceData[];
-  content: ServicesPageContent;
+  services: ServiceData[];
 }
 
 export function ServicesList({ services }: ServicesListProps): React.ReactNode {
   const sectionRef = useRef<HTMLElement>(null);
-  const { locale, dict } = useLocale();
+  const { locale } = useLocale();
   const prefix = locale === 'ar' ? '/ar' : '';
 
-  const servicesData: ServiceItem[] = [
-    {
-      id: 'global-sourcing-import',
-      number: '01',
-      title: locale === 'ar' ? 'التوريد العالمي والاستيراد' : 'Global Sourcing & Import',
-      description:
-        locale === 'ar'
-          ? 'علاقات مباشرة مع المزارعين والمصدرين عبر الشرق الأوسط وإفريقيا وآسيا وأوروبا. أكثر من 1,200 صنف نشط، مختارة للجودة وفترة الصلاحية والقيمة، ومجمعة عبر عمليات الاستيراد الخاصة بنا.'
-          : 'Direct relationships with growers and exporters across the Middle East, Africa, Asia and Europe. More than 1,200 active lines, selected for quality, shelf life and value, and consolidated through our own import operation.',
-      imageUrl: '/services/global-sourcing-import.webp',
-      features:
-        locale === 'ar'
-          ? [
-              'علاقات مباشرة مع المزارعين عبر الشرق الأوسط وإفريقيا وآسيا وأوروبا',
-              'أكثر من 1,200 صنف نشط تم اختيارها للجودة والنضارة وفترة الصلاحية',
-              'تخليص جمركي موحد في الموانئ والمطارات مع استلام مبرد فوري',
-            ]
-          : [
-              'Direct grower relationships across the Middle East, Africa, Asia & Europe',
-              'Over 1,200 active lines selected for quality, freshness & shelf life',
-              'Consolidated port & airport customs clearance and rapid cold intake',
-            ],
-      actionText: locale === 'ar' ? 'استفسر عن التوريد العالمي' : 'Enquire About Global Sourcing',
-      actionHref: `${prefix}/contact?subject=sourcing`,
-    },
-    {
-      id: 'retail-supply-management',
-      number: '02',
-      title: locale === 'ar' ? 'توريد التجزئة وإدارة الفئات' : 'Retail Supply & Category Management',
-      description:
-        locale === 'ar'
-          ? 'إمداد يومي لسلاسل الهايبرماركت والسوبرماركت، من تجديد المخزون الأساسي إلى الإدارة الكاملة لفئة المنتجات الطازجة، بما في ذلك تخطيط التشكيلة والتسعير والتوافر على الرفوف.'
-          : 'Daily supply to hypermarket and supermarket chains, from basic replenishment to full category management of the fresh section, including range planning, pricing and in-store availability.',
-      imageUrl: '/services/retail-supply-management.webp',
-      features:
-        locale === 'ar'
-          ? [
-              'توصيل يومي مجدول على مستوى المتاجر لسلاسل الهايبرماركت والسوبرماركت',
-              'إدارة متكاملة لقسم المنتجات الطازجة وتخطيط التشكيلة الموسمية',
-              'هيكلية تسعير تنافسية وضمان أعلى مستويات التوافر والنضارة على الرفوف',
-            ]
-          : [
-              'Daily scheduled store-level delivery to hypermarket & supermarket chains',
-              'End-to-end fresh section category management and seasonal range planning',
-              'Competitive price architecture and maximum on-shelf fresh availability',
-            ],
-      actionText: locale === 'ar' ? 'استفسر عن توريد التجزئة' : 'Enquire for Retail Supply',
-      actionHref: `${prefix}/contact?subject=retail`,
-    },
-    {
-      id: 'wholesale-foodservice',
-      number: '03',
-      title: locale === 'ar' ? 'التوريد بالجملة والخدمات الغذائية' : 'Wholesale & Foodservice',
-      description:
-        locale === 'ar'
-          ? 'توريد كميات كبيرة لتجار الجملة، ومتعهدي الحفلات، والمطاعم، ومتاجر البقالة المستقلة، بنفس معايير الفرز والتعبئة وسلسلة التبريد المطبقة في برنامجنا للتجزئة.'
-          : 'Bulk supply to wholesalers, caterers, restaurants and independent grocers, with the same sorting, packing and cold-chain standards as our retail programme.',
-      imageUrl: '/services/wholesale-foodservice.webp',
-      features:
-        locale === 'ar'
-          ? [
-              'إمداد بكميات كبيرة للمطابخ المركزية وشركات التموين والمطاعم',
-              'فرز وتصنيف دقيق وتعبئة مبردة تلبي أعلى معايير الطهي الاحترافي',
-              'تجارة في سوق الجملة المركزي مع تخصيص كميات يومية موثوقة',
-            ]
-          : [
-              'High-volume bulk supply for central kitchens, catering operators & restaurants',
-              'Culinary-grade sorting, temperature-controlled packing & consistent spec grading',
-              'Central wholesale market trading with predictable daily volume allocations',
-            ],
-      actionText: locale === 'ar' ? 'اطلب أسعار الجملة' : 'Request Wholesale Rates',
-      actionHref: `${prefix}/contact?subject=wholesale`,
-    },
-    {
-      id: 'quick-commerce-grocery',
-      number: '04',
-      title: locale === 'ar' ? 'التجارة السريعة والبقالة الإلكترونية' : 'Quick-Commerce & Online Grocery',
-      description:
-        locale === 'ar'
-          ? 'إمداد مباشر ومتقاطع لشبكات المتاجر المظلمة وتطبيقات البقالة الرقمية، معبأ حسب الطلب ومسلّم وفق إيقاع تشغيلها، مع قوائم أسعار أسبوعية وأوقات استجابة سريعة.'
-          : 'Cross-dock supply to dark-store and online grocery networks, packed to order and delivered to their operating rhythm, with weekly price lists and short lead times.',
-      imageUrl: '/services/quick-commerce-grocery.webp',
-      features:
-        locale === 'ar'
-          ? [
-              'عمليات إمداد عبر التوصيل المباشر (Cross-dock) مهيأة للمتاجر المظلمة',
-              'تعبئة حسب الطلب وفق أحجام منتجات كل منصة',
-              'قوائم أسعار أسبوعية، ومهل تسليم قصيرة، وإرسال مبكر في الصباح',
-            ]
-          : [
-              'Agile cross-dock fulfilment engineered for micro-fulfilment & dark stores',
-              'Packed to order in each platform\'s product sizes',
-              'Weekly price lists, short lead times and early-morning dispatch',
-            ],
-      actionText: locale === 'ar' ? 'تواصل لخدمات التجارة السريعة' : 'Connect for Q-Commerce',
-      actionHref: `${prefix}/contact?subject=qcommerce`,
-    },
-    {
-      id: 'cold-storage-logistics',
-      number: '05',
-      title: locale === 'ar' ? 'التخزين المبرد والخدمات اللوجستية للشركاء' : 'Cold Storage & Logistics for Partners',
-      description:
-        locale === 'ar'
-          ? 'غرف تبريد يتم التحكم بدرجات حرارتها مع رفوف للطبليات، ومناولة بالرافعات الشوكية، وانتقاء الطلبات، وتوصيل مبرد، متاحة لشركاء التجزئة والتجارة الإلكترونية المحتاجين لمستودع مركزي في الدوحة.'
-          : 'Temperature-controlled cold rooms with pallet racking, forklift handling, order picking and refrigerated delivery, available to retail and e-commerce partners who need a central warehouse in Doha.',
-      imageUrl: '/services/cold-storage-logistics.webp',
-      features:
-        locale === 'ar'
-          ? [
-              'منشأة تبريد حديثة بمساحة 5,000 م² بالمنطقة الصناعية مع غرف متعددة الحرارة',
-              'تخزين على طبليات، وتجهيز الطلبات، والتحميل',
-              'أسطول يضم أكثر من 40 مركبة مبردة تعمل يومياً في جميع أنحاء قطر',
-            ]
-          : [
-              '5,000 m² modern cold facility in Industrial Area with multi-zone chillers',
-              'Pallet storage, order picking and loading',
-              '40+ refrigerated fleet vehicles operating daily across all Qatar zones',
-            ],
-      actionText: locale === 'ar' ? 'احجز التخزين واللوجستيات' : 'Book Storage & Logistics',
-      actionHref: `${prefix}/contact?subject=logistics`,
-    },
-    {
-      id: 'local-farm-partnerships',
-      number: '06',
-      title: locale === 'ar' ? 'شراكات المزارع المحلية' : 'Local Farm Partnerships',
-      description:
-        locale === 'ar'
-          ? 'من خلال اتفاقيتنا مع شركة "محاصيل"، شركة التسويق الزراعي القطرية، نطرح الخضروات المزروعة محلياً في الأسواق جنباً إلى جنب مع الواردات، دعماً للمزارعين المحليين والأمن الغذائي الوطني.'
-          : "Through our agreement with Mahaseel, Qatar's agricultural marketing company, we bring Qatari-grown vegetables to market alongside imports, supporting local farmers and national food security.",
-      imageUrl: '/services/local-farm-partnerships.webp',
-      features:
-        locale === 'ar'
-          ? [
-              'شراكة استراتيجية رسمية مع شركة "محاصيل" (شركة التسويق الزراعي القطرية)',
-              'قنوات تسويق وتوزيع مباشرة لإنتاج البيوت المحمية والمزارع القطرية',
-              'التزام راسخ بدعم المزارعين المحليين وتعزيز منظومة الأمن الغذائي لدولة قطر',
-            ]
-          : [
-              'Official strategic partnership with Mahaseel (Qatar Agricultural Marketing Co.)',
-              'Direct market distribution channels for Qatari greenhouse & field harvests',
-              'Firm commitment to supporting local growers and advancing Qatar\'s food security',
-            ],
-      actionText: locale === 'ar' ? 'شارك في الإنتاج المحلي' : 'Partner with Local Farms',
-      actionHref: `${prefix}/contact?subject=local-farms`,
-    },
-  ];
-
-  const actionTextMap: Record<string, { en: string; ar: string }> = {
-    'global-sourcing-import': { en: 'Enquire About Global Sourcing', ar: 'استفسر عن التوريد العالمي' },
-    'retail-supply-management': { en: 'Enquire for Retail Supply', ar: 'استفسر عن توريد التجزئة' },
-    'wholesale-foodservice': { en: 'Request Wholesale Rates', ar: 'اطلب أسعار الجملة' },
-    'quick-commerce-grocery': { en: 'Connect for Q-Commerce', ar: 'تواصل لخدمات التجارة السريعة' },
-    'cold-storage-logistics': { en: 'Book Storage & Logistics', ar: 'احجز التخزين واللوجستيات' },
-    'local-farm-partnerships': { en: 'Partner with Local Farms', ar: 'شارك في الإنتاج المحلي' },
-  };
-
-  const actionHrefMap: Record<string, string> = {
-    'global-sourcing-import': `${prefix}/contact?subject=sourcing`,
-    'retail-supply-management': `${prefix}/contact?subject=retail`,
-    'wholesale-foodservice': `${prefix}/contact?subject=wholesale`,
-    'quick-commerce-grocery': `${prefix}/contact?subject=qcommerce`,
-    'cold-storage-logistics': `${prefix}/contact?subject=logistics`,
-    'local-farm-partnerships': `${prefix}/contact?subject=local-farms`,
-  };
-
-  const activeServices: ServiceItem[] = services && services.length > 0
-    ? services.map((s, idx) => ({
-        id: s.id,
-        number: String(idx + 1).padStart(2, '0'),
-        title: locale === 'ar' && s.titleAr ? s.titleAr : s.title,
-        description: locale === 'ar' && s.descriptionAr ? s.descriptionAr : s.description,
-        imageUrl: s.imageUrl,
-        features: s.features.map((f) => (locale === 'ar' && f.ar ? f.ar : f.en)),
-        actionText: actionTextMap[s.id]
-          ? (locale === 'ar' ? actionTextMap[s.id].ar : actionTextMap[s.id].en)
-          : (locale === 'ar' ? 'استفسر الآن' : 'Enquire Now'),
-        actionHref: actionHrefMap[s.id] || `${prefix}/contact`,
-      }))
-    : servicesData;
+  const activeServices: ServiceItem[] = services.map((service, index) => ({
+    id: service.id,
+    number: String(index + 1).padStart(2, '0'),
+    title: locale === 'ar' && service.titleAr ? service.titleAr : service.title,
+    description: locale === 'ar' && service.descriptionAr ? service.descriptionAr : service.description,
+    imageUrl: service.imageUrl,
+    features: service.features.map((feature) => (locale === 'ar' && feature.ar ? feature.ar : feature.en)),
+    actionText: service.actionLabel[locale],
+    actionHref: `${prefix}/contact?subject=${service.enquiryType}`,
+  }));
 
   useGSAP(
     () => {

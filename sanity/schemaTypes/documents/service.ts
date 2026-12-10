@@ -71,6 +71,36 @@ export const service = defineType({
       ],
     }),
     defineField({
+      name: 'actionLabel',
+      title: 'Button Label (EN)',
+      description: 'Text on the card button, for example "Enquire for Retail Supply".',
+      type: 'string',
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: 'actionLabelAr',
+      title: 'Button Label (AR)',
+      type: 'string',
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: 'enquiryType',
+      title: 'Enquiry Type',
+      description: 'The button opens the contact page with this enquiry type.',
+      type: 'string',
+      options: {
+        list: [
+          { title: 'Global sourcing', value: 'sourcing' },
+          { title: 'Retail', value: 'retail' },
+          { title: 'Wholesale and foodservice', value: 'wholesale' },
+          { title: 'Quick-commerce', value: 'qcommerce' },
+          { title: 'Storage and logistics', value: 'logistics' },
+          { title: 'Local farms', value: 'local-farms' },
+        ],
+      },
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
       name: 'image',
       title: 'Service Showcase Image',
       type: 'image',
