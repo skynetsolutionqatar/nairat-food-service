@@ -395,3 +395,13 @@ Still open after Step 4: schema `initialValue`s (editor pre-fill text, some stal
 Deploying is safe once the webhook and secret are set up (see Operations in the spec): without them content only refreshes hourly.
 
 Findings from Step 1: the site was reading a stray second `companyProfile` document (old "15+" origins and "40" vehicles) instead of the singleton Studio edits. Backed up to `~/Desktop/nairat-backups/`, deleted on 2026-12-10, and `duplicate-document` now fails the parity check. Privacy, terms and four category pages exist in Sanity but are not covered by the seed.
+
+## Studio Organisation and Single Sources
+
+- [x] Studio now has one section per page, each with its own page document and lists (Services: banner and Service Cards; Quality: sections and Certificates; Home and Partners: Partner Logos; Company and Contact: Company Profile shortcut). Product counts removed from titles. Test: `lib/studioStructure.test.ts` (every schema type reachable, no stale counts, each page keeps its lists)
+- [x] Unused `productsPage` type, query, getter and document removed
+- [x] Services: button label (EN/AR) and enquiry type are now fields on each Service document (required); the local copy of all six services and the hardcoded button maps are gone from `ServicesList.tsx`
+- [x] Partners: the Partner documents are the only list. The Partners page retail section is every partner except local farms (`lib/retailPartners.ts`); the embedded `retailPartners` list was removed from the schema, query, data layer and the document
+- [ ] Site settings document for menu, footer, form labels and breadcrumbs (still dictionaries in code); Hero, Cta and Services still fall back to dictionary text
+
+Backups of the changed documents are in `~/Desktop/nairat-backups/` (`services-2026-12-10.json`, `partnersPage-2026-12-10.json`).

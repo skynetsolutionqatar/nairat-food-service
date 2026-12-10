@@ -72,65 +72,6 @@ export const partnersPage = defineType({
       fieldset: 'retail',
       initialValue: 'المورد اليومي الموثوق به لمجموعات التجزئة الرائدة في قطر',
     }),
-    defineField({
-      name: 'retailPartners',
-      title: 'Retail & Online Grocery Partner Logos',
-      type: 'array',
-      fieldset: 'retail',
-      description: 'Editable list of retail & hypermarket partners displayed in the 4-column logo grid',
-      of: [
-        defineArrayMember({
-          type: 'object',
-          fields: [
-            defineField({
-              name: 'name',
-              title: 'Partner Name (English)',
-              type: 'string',
-              validation: (rule) => rule.required(),
-            }),
-            defineField({
-              name: 'nameAr',
-              title: 'Partner Name (Arabic)',
-              type: 'string',
-            }),
-            defineField({
-              name: 'logo',
-              title: 'Partner Logo Image',
-              type: 'image',
-              options: { hotspot: true },
-              validation: (rule) => rule.required(),
-            }),
-            defineField({
-              name: 'category',
-              title: 'Category',
-              type: 'string',
-              options: {
-                list: [
-                  { title: 'Hypermarket', value: 'hypermarket' },
-                  { title: 'Supermarket', value: 'supermarket' },
-                  { title: 'Quick Commerce', value: 'quick-commerce' },
-                  { title: 'Wholesale', value: 'wholesale' },
-                ],
-              },
-            }),
-          ],
-          preview: {
-            select: {
-              title: 'name',
-              subtitle: 'nameAr',
-              media: 'logo',
-            },
-            prepare({ title, subtitle, media }) {
-              return {
-                title: `${title || 'Untitled'} ${subtitle ? `(${subtitle})` : ''}`,
-                media,
-              };
-            },
-          },
-        }),
-      ],
-    }),
-
     // --- 3. LOCAL AGRICULTURE ---
     defineField({
       name: 'localEyebrow',

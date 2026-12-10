@@ -822,15 +822,6 @@ export async function getServicesPageContent(): Promise<ServicesPageContent> {
   };
 }
 
-export interface RetailPartnerItem {
-  _key?: string;
-  id?: string;
-  name: string;
-  nameAr?: string;
-  image: string;
-  category?: string;
-}
-
 export interface SourcingCountryItem {
   _key?: string;
   name: string;
@@ -849,7 +840,6 @@ export interface PartnersPageContent {
   retailEyebrowAr: string;
   retailTitle: string;
   retailTitleAr: string;
-  retailPartners?: RetailPartnerItem[];
   localEyebrow: string;
   localEyebrowAr: string;
   localTitle: string;
@@ -872,14 +862,6 @@ export interface PartnersPageContent {
   globalSubtitle: string;
   globalSubtitleAr: string;
   globalCountries?: SourcingCountryItem[];
-}
-
-interface SanityRetailPartner {
-  _key?: string;
-  name: string;
-  nameAr?: string;
-  logo?: unknown;
-  category?: string;
 }
 
 interface SanitySourcingCountry {
@@ -906,14 +888,6 @@ export async function getPartnersPageContent(): Promise<PartnersPageContent> {
     retailEyebrowAr: data.retailEyebrowAr,
     retailTitle: data.retailTitle,
     retailTitleAr: data.retailTitleAr,
-    retailPartners: (data.retailPartners ?? []).map((item: SanityRetailPartner) => ({
-          _key: item._key,
-          id: item._key || item.name?.toLowerCase().replace(/\s+/g, '-'),
-          name: item.name,
-          nameAr: item.nameAr || item.name,
-          image: item.logo ? urlForImage(item.logo) : '/partners/almeera-logo-b.svg',
-          category: item.category || 'hypermarket',
-      })),
     localEyebrow: data.localEyebrow,
     localEyebrowAr: data.localEyebrowAr,
     localTitle: data.localTitle,

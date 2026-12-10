@@ -146,3 +146,13 @@ test('services: a card without a button label or enquiry type stops the read and
   stubFetch([sanityService({ actionLabel: '', enquiryType: undefined })]);
   await assert.rejects(() => content.getServices(), /service-retail.*actionLabel.*enquiryType/);
 });
+
+test('the partners page no longer carries its own copy of the retail partners', async () => {
+  stubFetch({
+    localPartnerImage: image,
+    retailPartners: [{ _key: 'x', name: 'Old Embedded Partner' }],
+    globalCountries: [],
+  });
+  const pageContent = (await content.getPartnersPageContent()) as unknown as Record<string, unknown>;
+  assert.equal('retailPartners' in pageContent, false);
+});

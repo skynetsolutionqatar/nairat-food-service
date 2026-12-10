@@ -7,6 +7,8 @@ import { SectionEyebrow } from '@/components/ui/SectionEyebrow';
 import { useLocale } from '@/context/LocaleContext';
 
 
+import type { PartnerItem } from '@/lib/contentTypes';
+import { selectRetailPartners } from '@/lib/retailPartners';
 import type { PartnersPageContent } from '@/sanity/lib/data';
 
 
@@ -28,11 +30,12 @@ function logoBoxClass(partner: { id?: string; name?: string }): string {
 }
 
 interface PartnerRetailProps {
+  partners: PartnerItem[];
   content: PartnersPageContent;
 }
 
-export function PartnerRetail({ content }: PartnerRetailProps): React.ReactNode {
-  const activePartners = content.retailPartners ?? [];
+export function PartnerRetail({ partners, content }: PartnerRetailProps): React.ReactNode {
+  const activePartners = selectRetailPartners(partners);
 
   const sectionRef = useRef<HTMLElement>(null);
   const { locale } = useLocale();

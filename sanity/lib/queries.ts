@@ -460,13 +460,6 @@ export const PARTNERS_PAGE_QUERY = defineQuery(`
     retailEyebrowAr,
     retailTitle,
     retailTitleAr,
-    retailPartners[] {
-      _key,
-      name,
-      nameAr,
-      category,
-      logo
-    },
     localEyebrow,
     localEyebrowAr,
     localTitle,
