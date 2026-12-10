@@ -24,7 +24,7 @@ function ServiceCardLink({ service, href }: { service: HomeServiceCard; href: st
   return (
     <Link
       href={href}
-      className="service-card-item group flex flex-col gap-3.5 rounded-card ring-1 ring-inset ring-line p-3 pb-7 transition-shadow duration-300 hover:ring-nairat-green focus:outline-none focus-visible:ring-2 focus-visible:ring-nairat-green-deep"
+      className="service-card-item group flex flex-col w-full gap-3.5 rounded-card ring-1 ring-inset ring-line p-3 pb-7 transition-shadow duration-300 hover:ring-nairat-green focus:outline-none focus-visible:ring-2 focus-visible:ring-nairat-green-deep"
     >
       <div className="relative h-[190px] rounded-tile overflow-hidden bg-leaf">
         <Image
@@ -72,9 +72,11 @@ export function Services({ content }: ServicesProps = {}) {
           itemClassName="service-header-item"
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="flex flex-wrap justify-center gap-5">
           {cards.map((service) => (
-            <ServiceCardLink key={service.title} service={service} href={servicesHref} />
+            <div key={service.title} className="basis-full md:basis-[calc((100%-1.25rem)/2)] lg:basis-[calc((100%-2.5rem)/3)] flex">
+              <ServiceCardLink service={service} href={servicesHref} />
+            </div>
           ))}
         </div>
       </div>

@@ -245,14 +245,14 @@ export function ContactSection({ company, content }: ContactSectionProps = {}): 
                 </h3>
                 <div className="font-sans text-xs sm:text-sm text-[#6B7280] space-y-1">
                   <div>
-                    <span className="text-neutral-400 text-xs ms-1.5">{locale === 'ar' ? 'الهاتف:' : 'Tel:'}</span>
+                    <span className="text-neutral-500 text-xs ms-1.5 me-1.5">{locale === 'ar' ? 'الهاتف:' : 'Tel:'}</span>
                     {phoneTel.includes('/') ? (
                       phoneTel.split('/').map((num, idx, arr) => {
                         const trimmed = num.trim();
                         const dial = trimmed.startsWith('+') ? trimmed : `+974${trimmed}`;
                         return (
                           <React.Fragment key={idx}>
-                            <a href={`tel:${dial.replace(/\s+/g, '')}`} className="font-mono hover:text-[#168849] transition-colors">
+                            <a href={`tel:${dial.replace(/\s+/g, '')}`} className="font-sans tabular-nums hover:text-[#168849] transition-colors">
                               {trimmed}
                             </a>
                             {idx < arr.length - 1 && <span className="mx-1 text-neutral-300">/</span>}
@@ -260,24 +260,24 @@ export function ContactSection({ company, content }: ContactSectionProps = {}): 
                         );
                       })
                     ) : (
-                      <a href={`tel:${phoneTel.replace(/\s+/g, '')}`} className="font-mono hover:text-[#168849] transition-colors">
+                      <a href={`tel:${phoneTel.replace(/\s+/g, '')}`} className="font-sans tabular-nums hover:text-[#168849] transition-colors">
                         {phoneTel}
                       </a>
                     )}
                   </div>
                   <div>
-                    <span className="text-neutral-400 text-xs ms-1.5">{locale === 'ar' ? 'الجوال:' : 'Mobile:'}</span>
-                    <a href={`tel:${cleanMobile}`} className="font-mono hover:text-[#168849] transition-colors">
+                    <span className="text-neutral-500 text-xs ms-1.5 me-1.5">{locale === 'ar' ? 'الجوال:' : 'Mobile:'}</span>
+                    <a href={`tel:${cleanMobile}`} className="font-sans tabular-nums hover:text-[#168849] transition-colors">
                       {phoneMobile}
                     </a>
                   </div>
                   <div className="pt-0.5">
-                    <span className="text-neutral-400 text-xs ms-1.5">{locale === 'ar' ? 'واتساب:' : 'WhatsApp:'}</span>
+                    <span className="text-neutral-500 text-xs ms-1.5 me-1.5">{locale === 'ar' ? 'واتساب:' : 'WhatsApp:'}</span>
                     <a
                       href={`https://wa.me/${cleanWhatsApp}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-mono text-[#168849] font-semibold hover:underline"
+                      className="font-sans tabular-nums text-[#168849] font-semibold hover:underline"
                     >
                       {phoneWhatsApp}
                     </a>
@@ -289,7 +289,7 @@ export function ContactSection({ company, content }: ContactSectionProps = {}): 
 
           {/* Right Column: Green Enquiry Form */}
           <div className="contact-form-card lg:col-span-6">
-            <div className="rounded-3xl bg-[#3FAE56] p-6 sm:p-8 lg:p-9 shadow-lg text-white space-y-5 text-start">
+            <div className="rounded-3xl bg-[#168849] p-6 sm:p-8 lg:p-9 shadow-lg text-white space-y-5 text-start">
               <form onSubmit={handleSubmit} className="space-y-4">
                 {/* Honeypot Spam Protection (Hidden from humans, catches automated bots) */}
                 <div className="hidden" aria-hidden="true">
@@ -318,7 +318,7 @@ export function ContactSection({ company, content }: ContactSectionProps = {}): 
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     placeholder={locale === 'ar' ? 'أدخل اسمك' : 'Enter Your Name'}
-                    className="w-full px-4 py-3 rounded-xl bg-white text-[#111814] placeholder-neutral-400 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#F2BD1D] shadow-2xs"
+                    className="w-full px-4 py-3 rounded-xl bg-white text-[#111814] placeholder-neutral-500 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#F2BD1D] shadow-2xs"
                   />
                 </div>
 
@@ -335,7 +335,7 @@ export function ContactSection({ company, content }: ContactSectionProps = {}): 
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder={locale === 'ar' ? 'أدخل بريدك الإلكتروني' : 'Enter Your Email'}
-                    className="w-full px-4 py-3 rounded-xl bg-white text-[#111814] placeholder-neutral-400 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#F2BD1D] shadow-2xs"
+                    className="w-full px-4 py-3 rounded-xl bg-white text-[#111814] placeholder-neutral-500 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#F2BD1D] shadow-2xs"
                   />
                 </div>
 
@@ -356,7 +356,7 @@ export function ContactSection({ company, content }: ContactSectionProps = {}): 
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                       placeholder={locale === 'ar' ? 'أدخل رقم الاتصال الخاص بك' : 'Enter Your Contact Number'}
-                      className="w-full px-3.5 py-3 bg-transparent text-[#111814] placeholder-neutral-400 text-xs sm:text-sm focus:outline-none"
+                      className="w-full px-3.5 py-3 bg-transparent text-[#111814] placeholder-neutral-500 text-xs sm:text-sm focus:outline-none"
                     />
                   </div>
                 </div>
@@ -374,7 +374,7 @@ export function ContactSection({ company, content }: ContactSectionProps = {}): 
                     value={message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     placeholder={locale === 'ar' ? 'أدخل رسالتك' : 'Enter Your Message'}
-                    className="w-full px-4 py-3 rounded-xl bg-white text-[#111814] placeholder-neutral-400 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#F2BD1D] resize-none shadow-2xs"
+                    className="w-full px-4 py-3 rounded-xl bg-white text-[#111814] placeholder-neutral-500 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#F2BD1D] resize-none shadow-2xs"
                   />
                 </div>
 

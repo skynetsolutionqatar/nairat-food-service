@@ -192,7 +192,7 @@ export function ContactMap({ company, content }: ContactMapProps = {}) {
             />
 
             {/* Float Navigation Card */}
-            <div className="absolute bottom-4 start-4 end-4 sm:end-auto sm:max-w-xs p-4 rounded-2xl bg-white/95 backdrop-blur-md border border-neutral-200 shadow-md flex items-center justify-between gap-4">
+            <div className="absolute bottom-4 start-4 end-4 sm:hidden p-4 rounded-2xl bg-white/95 backdrop-blur-md border border-neutral-200 shadow-md flex items-center justify-between gap-4">
               <div>
                 <span className="font-display font-bold text-sm text-[#111814] block">
                   {facilityCardTitle}

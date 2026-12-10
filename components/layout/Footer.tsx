@@ -24,7 +24,7 @@ export function Footer() {
   ];
 
   return (
-    <footer className="bg-white text-[#111814] pt-10 sm:pt-12 2xl:pt-16 pb-8 2xl:pb-10 border-t border-neutral-200">
+    <footer className="bg-white text-[#111814] pt-10 sm:pt-12 2xl:pt-16 pb-24 lg:pb-8 2xl:pb-10 border-t border-neutral-200">
       <div className="max-w-[1140px] 2xl:max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8 2xl:space-y-10">
 
         {/* Top Section: Logo (Left) | "Delivering Freshness" (Center) | CtaButton (Right) */}
@@ -123,7 +123,7 @@ export function Footer() {
         <div className="w-full border-t border-neutral-200" />
 
         {/* Bottom Section: Copyright | Terms & Privacy | Credits */}
-        <div className="footer-content-item flex flex-col md:flex-row items-start md:items-center justify-between gap-3 sm:gap-4 text-[11px] min-[380px]:text-xs text-[#9CA3AF] font-normal text-start">
+        <div className="footer-content-item flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3 sm:gap-4 text-[11px] min-[380px]:text-xs text-[#9CA3AF] font-normal text-start">
           <p className="text-start">
             {locale === 'ar'
               ? `حقوق النشر © ${new Date().getFullYear()} نيرات للخدمات الغذائية. جميع الحقوق محفوظة.`

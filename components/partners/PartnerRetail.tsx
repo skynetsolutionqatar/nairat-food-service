@@ -119,13 +119,13 @@ export function PartnerRetail({ partners, content }: PartnerRetailProps = {}): R
         </div>
 
         {/* 4-Column Partner Logo Grid */}
-        <div className="retail-grid-container grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div className="retail-grid-container flex flex-wrap justify-center gap-4 sm:gap-6">
           {activePartners.map((partner, index) => {
             const partnerName = isAr && partner.nameAr ? partner.nameAr : partner.name;
             return (
               <div
                 key={partner.id || partner.name || index}
-                className="retail-partner-card group p-5 sm:p-6 rounded-2xl bg-[#F8FAF8] border border-neutral-200/90 shadow-2xs hover:shadow-md hover:border-[#168849]/50 hover:bg-white transition-all duration-300 flex items-center justify-center text-center min-h-[110px] sm:min-h-[125px]"
+                className="retail-partner-card basis-[calc((100%-1rem)/2)] sm:basis-[calc((100%-3rem)/3)] lg:basis-[calc((100%-4.5rem)/4)] group p-5 sm:p-6 rounded-2xl bg-[#F8FAF8] border border-neutral-200/90 shadow-2xs hover:shadow-md hover:border-[#168849]/50 hover:bg-white transition-all duration-300 flex items-center justify-center text-center min-h-[110px] sm:min-h-[125px]"
               >
                 <div className={`relative flex items-center justify-center ${logoBoxClass(partner)}`}>
                   <Image

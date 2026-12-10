@@ -200,12 +200,12 @@ export function QualitySourcingPhilosophy({ content }: QualitySourcingPhilosophy
                     const Icon = METRIC_ICONS[metric.icon ?? ''] ?? Globe;
                     const value = isAr ? (metric.valueAr || metric.value) : metric.value;
                     return (
-                      <div key={idx} className="flex items-center gap-2.5 sm:gap-3">
+                      <div key={idx} className="flex items-center gap-2.5 sm:gap-3 min-w-0">
                         <div className="w-8 h-8 rounded-lg bg-white border border-[#E3EBE5] flex items-center justify-center shrink-0">
                           <Icon className="w-4 h-4 text-[#168849]" />
                         </div>
-                        <div>
-                          <span className="font-display font-bold text-base sm:text-lg text-[#111814] block leading-none whitespace-nowrap">
+                        <div className="min-w-0">
+                          <span className="font-display font-bold text-base sm:text-lg text-[#111814] block leading-tight sm:leading-none sm:whitespace-nowrap">
                             {value}
                           </span>
                           <span className="text-[11px] text-[#6B7280] block mt-0.5">

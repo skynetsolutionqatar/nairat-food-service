@@ -122,7 +122,7 @@ export function CompanyInfrastructure({ content }: CompanyInfrastructureProps = 
         {/* Bottom Content: Left Photo | Right Stacked Scale Specs */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left: Big Warehouse Photo Card */}
-          <div className="infra-green-card lg:col-span-5 relative">
+          <div className="infra-green-card lg:col-span-5 relative w-full sm:max-w-[480px] sm:mx-auto lg:max-w-none">
             <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-white/20 aspect-[4/3] sm:aspect-[4/4] lg:aspect-[4/5]">
               <Image
                 src={infraImageUrl}
@@ -145,7 +145,7 @@ export function CompanyInfrastructure({ content }: CompanyInfrastructureProps = 
           </div>
 
           {/* Right: Editable Scale Metrics */}
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
+          <div className="lg:col-span-7 grid grid-cols-2 gap-3 sm:gap-4">
             {metrics.map((metric, idx) => {
               const val = isAr && metric.valueAr ? metric.valueAr : metric.value;
               const label = isAr && metric.labelAr ? metric.labelAr : metric.label;

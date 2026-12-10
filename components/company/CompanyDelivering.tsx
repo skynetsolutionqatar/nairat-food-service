@@ -139,7 +139,7 @@ export function CompanyDelivering({ content }: CompanyDeliveringProps = {}) {
       <div className="max-w-[1140px] 2xl:max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Column: Visual Image Card (5 cols) */}
-          <div className="delivering-image-card lg:col-span-5 relative order-2 lg:order-1">
+          <div className="delivering-image-card lg:col-span-5 relative order-2 lg:order-1 w-full sm:max-w-[480px] sm:mx-auto lg:max-w-none">
             <div className="relative rounded-3xl overflow-hidden shadow-xl border border-neutral-200/80 aspect-[4/3] sm:aspect-[4/4] lg:aspect-[4/4.5]">
               <Image
                 src={deliveringImageUrl}
