@@ -25,8 +25,8 @@ export function QualitySupplyChain({ content }: QualitySupplyChainProps = {}): R
   const isAr = locale === 'ar';
 
   const eyebrow = isAr
-    ? (content?.supplyChainEyebrowAr || 'ضوابط في كل مرحلة')
-    : (content?.supplyChainEyebrow || 'CONTROLS AT EVERY STEP');
+    ? (content?.supplyChainEyebrowAr || 'من الاستلام إلى التسليم')
+    : (content?.supplyChainEyebrow || 'FROM ARRIVAL TO DELIVERY');
   const headline = isAr
     ? (content?.supplyChainTitleAr || 'ضوابط رقابية صارمة في كل خطوة')
     : (content?.supplyChainTitle || 'Controls at Every Step');

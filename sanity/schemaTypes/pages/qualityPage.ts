@@ -424,14 +424,14 @@ export const qualityPage = defineType({
       title: 'Supply Chain Eyebrow (EN)',
       type: 'string',
       fieldset: 'supplyChain',
-      initialValue: 'CONTROLS AT EVERY STEP',
+      initialValue: 'FROM ARRIVAL TO DELIVERY',
     }),
     defineField({
       name: 'supplyChainEyebrowAr',
       title: 'Supply Chain Eyebrow (AR)',
       type: 'string',
       fieldset: 'supplyChain',
-      initialValue: 'ضوابط في كل مرحلة',
+      initialValue: 'من الاستلام إلى التسليم',
     }),
     defineField({
       name: 'supplyChainTitle',
