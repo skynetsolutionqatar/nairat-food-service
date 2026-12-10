@@ -67,8 +67,8 @@ export function QualitySourcingPhilosophy({ content }: QualitySourcingPhilosophy
         ? (content?.philosophyPillar1TitleAr || 'شبكة عالمية')
         : (content?.philosophyPillar1Title || 'Global Network'),
       description: isAr
-        ? (content?.philosophyPillar1DescAr || 'شركاء موثوقون عبر 60 دولة')
-        : (content?.philosophyPillar1Desc || 'Trusted partners across 60 countries'),
+        ? (content?.philosophyPillar1DescAr || 'شركاء موثوقون في أكثر من 60 دولة')
+        : (content?.philosophyPillar1Desc || 'Trusted partners across 60+ countries'),
     },
     {
       icon: <ShieldCheck className="w-5 h-5 text-[#168849]" aria-hidden="true" />,

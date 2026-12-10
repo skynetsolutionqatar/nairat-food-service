@@ -142,7 +142,7 @@ export function ServicesList({ services }: ServicesListProps = {}): React.ReactN
           ? [
               'منشأة تبريد حديثة بمساحة 5,000 م² بالمنطقة الصناعية مع غرف متعددة الحرارة',
               'تخزين على طبليات، وتجهيز الطلبات، والتحميل',
-              'أسطول يضم أكثر من 40 شاحنة مبردة تعمل يومياً في جميع أنحاء قطر',
+              'أسطول يضم أكثر من 40 مركبة مبردة تعمل يومياً في جميع أنحاء قطر',
             ]
           : [
               '5,000 m² modern cold facility in Industrial Area with multi-zone chillers',

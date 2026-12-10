@@ -328,7 +328,7 @@ export const homePage = defineType({
         { _type: 'whoWeAreStat', value: 1200, suffix: '+', suffixAr: '+', labelEn: 'Active fresh fruit and vegetable lines', labelAr: 'أصناف منتجات طازجة' },
         { _type: 'whoWeAreStat', value: 60, suffix: '+', suffixAr: '+', labelEn: 'Origin countries', labelAr: 'دولة منشأ' },
         { _type: 'whoWeAreStat', value: 100, suffix: '+', suffixAr: '+', labelEn: 'Retail branches supplied', labelAr: 'فرع تجزئة يتم تزويده' },
-        { _type: 'whoWeAreStat', value: 100, prefix: '~', suffix: 't', suffixAr: ' طن', labelEn: 'Delivered daily', labelAr: 'يتم تسليمها يومياً' },
+        { _type: 'whoWeAreStat', value: 100, prefix: '~', suffix: ' t', suffixAr: ' طن', labelEn: 'Delivered daily', labelAr: 'يتم تسليمها يومياً' },
       ],
     }),
 

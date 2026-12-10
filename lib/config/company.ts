@@ -51,7 +51,7 @@ export const companyProfile: CompanyProfile = {
   fleetVehiclesCount: '40+',
   teamSize: '200+',
   originCountriesCore: '60+',
-  originCountriesGlobal: '60',
+  originCountriesGlobal: '60+',
   sourcingRegionsCount: '6',
   certifications: ['HACCP', 'ISO 22000:2018'],
   certifiedScope:

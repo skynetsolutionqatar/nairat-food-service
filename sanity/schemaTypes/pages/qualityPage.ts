@@ -92,14 +92,14 @@ export const qualityPage = defineType({
       title: 'Pillar 1 Description (EN)',
       type: 'string',
       fieldset: 'philosophy',
-      initialValue: 'Trusted partners across 60 countries',
+      initialValue: 'Trusted partners across 60+ countries',
     }),
     defineField({
       name: 'philosophyPillar1DescAr',
       title: 'Pillar 1 Description (AR)',
       type: 'string',
       fieldset: 'philosophy',
-      initialValue: 'شركاء موثوقون عبر 60 دولة',
+      initialValue: 'شركاء موثوقون في أكثر من 60 دولة',
     }),
     defineField({
       name: 'philosophyPillar2Title',
