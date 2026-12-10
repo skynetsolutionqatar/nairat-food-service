@@ -379,7 +379,11 @@ Spec: [specs/sanity-single-source.md](specs/sanity-single-source.md)
 - [x] Step 1b: `pnpm inventory:fallbacks`. 250 literal fallbacks in components: 226 match Sanity, 5 differ, 19 not in Sanity (16 image URLs that exist in Sanity, 3 email settings). Text in JSX, `data/*`, `lib/config/*`, dictionaries and `resolveX` helpers still need a manual pass in Step 4
 - [x] Step 2: failing tests (`lib/sanityContent.test.ts`, `lib/contentGuards.test.ts`, `lib/contentCache.test.ts`)
 - [x] Step 3: `sanity/lib/data.ts` refactor (2,700 to about 1,500 lines). A failed fetch, a missing document or an empty list throws (`ContentFetchError`); Sanity lists replace local ones; every query goes through `fetchDocument` / `fetchList` with tags and one shared timer (`CONTENT_REVALIDATE_SECONDS`, 3600). Local default objects, the product-category helper and the productsPage fallback deleted. Verified: 101 tests green, production build renders all 33 pages, and the visible text and images of all 28 HTML pages are identical to the previous build
-- [ ] Steps 4–8: delete remaining local content, required fields, pre-render and cache, revalidation webhook, backup
+- [x] Step 4a/4b: removed 261 literal text fallbacks, every local image-alt, list, company-profile and category fallback. `content` props are now required; page images are required fields (the read throws if one is missing). `resolveX` helpers keep only normalisation. Product category pages read Sanity only (`lib/productCategories.ts` holds the four route slugs). Visible text, images and meta tags of all 28 pages compared before and after: identical, except the meta description of `/products/vegetables` (see below)
+- [ ] Step 4c: local-only content that needs new Sanity fields first: home product tiles (`data/homeProductRails.ts`, `data/products.ts`), strengths card text (`data/strengths.ts`), WhatsApp number and nav (`lib/config/site.ts`), the dictionaries. Then delete `data/*`, `lib/config/*`, the seed, parity and inventory scripts, and schema `initialValue`s
+- [ ] Steps 5–8: required fields in Studio, pre-render and cache, revalidation webhook, backup
+
+Content gap found: `categoryPage-vegetables` has no subtitle, badge or banner image in Sanity. The old code hid this by using local text for the meta description of `/products/vegetables`; that description is now empty until someone fills the document in Studio.
 
 Do not deploy between Step 3 and Step 7: data now stays cached for an hour, and the webhook does not yet cover privacy, terms, products and category pages.
 

@@ -102,7 +102,7 @@ raises a clear error.
 Remove the fallbacks and list merging. One helper sets the tag and cache time. Replace `any` with
 typed results. Split the file by page, aiming for 100 to 300 lines per file.
 
-### Step 4: Delete local content
+### Step 4: Delete local content (4a and 4b done; 4c open)
 
 Remove the content from `data/*`, `lib/config/company.ts`, component defaults, `resolveX` fallbacks
 and schema `initialValue`s. Keep the TypeScript types.
