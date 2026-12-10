@@ -25,7 +25,7 @@ const strengthFields = (prefix: string, name: string) => ({
 });
 
 const homeDocument = (overrides: Record<string, unknown> = {}) => ({
-  strengthsImageUrl: 'https://cdn/strengths.jpg',
+  strengthsImage: { _type: 'image', asset: { _ref: 'image-abc123-100x100-jpg', _type: 'reference' } },
   productRails: [
     {
       _key: 'rail-fruits',

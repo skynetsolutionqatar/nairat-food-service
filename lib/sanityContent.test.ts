@@ -25,8 +25,9 @@ const fail = () => {
   throw new Error('Sanity unreachable');
 };
 
-const sanityProduct = (slug: string, name: string) => ({ _id: slug, slug, name, nameAr: name });
-const sanityPartner = (id: string, name: string) => ({ _id: id, name, category: 'hypermarket' });
+const image = { _type: 'image', asset: { _ref: 'image-abc123-100x100-jpg', _type: 'reference' } };
+const sanityProduct = (slug: string, name: string) => ({ _id: slug, slug, name, nameAr: name, image });
+const sanityPartner = (id: string, name: string) => ({ _id: id, name, category: 'hypermarket', logo: image });
 
 // --- Lists replace the local copy; they are never merged with it -------------------------
 
@@ -110,4 +111,9 @@ test('every content fetch is tagged and uses the shared cache timer', async () =
     assert.ok(next?.tags && next.tags.length > 0, `${name}: query has no cache tags`);
     assert.ok(next?.revalidate === 3600 || next?.revalidate === 0, `${name}: query sets its own timer (${next?.revalidate})`);
   }
+});
+
+test('products: an item without an image stops the read and names the item', async () => {
+  stubFetch([sanityProduct('fruits-test-mango', 'Test Mango'), { _id: 'fruits-no-image', slug: 'fruits-no-image', name: 'No Image' }]);
+  await assert.rejects(() => content.getProducts('fruits'), /fruits-no-image.*image/);
 });

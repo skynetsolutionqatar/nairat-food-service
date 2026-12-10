@@ -618,6 +618,7 @@ export const homePage = defineType({
         hotspot: true,
       },
       fieldset: 'strengths',
+      validation: (rule) => rule.required(),
     }),
 
     // --- 5. SERVICES (WHAT WE DO) ---

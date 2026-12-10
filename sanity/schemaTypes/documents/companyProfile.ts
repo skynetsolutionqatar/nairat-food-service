@@ -10,6 +10,7 @@ export const companyProfile = defineType({
       title: 'Company Trade Name',
       type: 'string',
       initialValue: 'Nairat Food Services',
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'legalName',
@@ -47,6 +48,7 @@ export const companyProfile = defineType({
       title: 'Facility Area',
       type: 'string',
       initialValue: '5,000 m²',
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'warehouseLocation',
@@ -96,12 +98,14 @@ export const companyProfile = defineType({
       title: 'Central Phone',
       type: 'string',
       initialValue: '+974 4429 0400',
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'email',
       title: 'Primary Corporate Email',
       type: 'string',
       initialValue: 'info@nairat.net',
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'whatsapp',
@@ -115,12 +119,14 @@ export const companyProfile = defineType({
       title: 'Physical Address',
       type: 'string',
       initialValue: 'Street 37, Industrial Area, Doha, Qatar',
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'poBox',
       title: 'Postal Address',
       type: 'string',
       initialValue: 'P.O. Box 64040, Doha, Qatar',
+      validation: (rule) => rule.required(),
     }),
   ],
   preview: {

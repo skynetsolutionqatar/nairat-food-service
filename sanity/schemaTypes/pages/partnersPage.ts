@@ -185,6 +185,7 @@ export const partnersPage = defineType({
       fieldset: 'local',
       options: { hotspot: true },
       description: 'Logo showcase for Mahaseel or strategic local partner',
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'localBadge',

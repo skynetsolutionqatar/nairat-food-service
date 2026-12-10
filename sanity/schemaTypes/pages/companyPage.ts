@@ -119,6 +119,7 @@ export const companyPage = defineType({
       fields: altTextFields,
       fieldset: 'delivering',
       options: { hotspot: true },
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'deliveringBadgeEst',
@@ -368,6 +369,7 @@ export const companyPage = defineType({
       type: 'image',
       fieldset: 'ceo',
       options: { hotspot: true },
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'ceoCompanyLabel',
@@ -424,6 +426,7 @@ export const companyPage = defineType({
       fields: altTextFields,
       fieldset: 'infrastructure',
       options: { hotspot: true },
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'infraHubBadgeTitle',
@@ -666,6 +669,7 @@ export const companyPage = defineType({
       fields: altTextFields,
       fieldset: 'team',
       options: { hotspot: true },
+      validation: (rule) => rule.required(),
     }),
 
     // ==========================================
@@ -722,6 +726,7 @@ export const companyPage = defineType({
       fields: altTextFields,
       fieldset: 'quality',
       options: { hotspot: true },
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'qualityBadgeText',
@@ -851,6 +856,7 @@ export const companyPage = defineType({
       fields: altTextFields,
       fieldset: 'lookingAhead',
       options: { hotspot: true },
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'lookingAheadBadgeText',

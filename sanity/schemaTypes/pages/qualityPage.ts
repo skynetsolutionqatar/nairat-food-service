@@ -165,6 +165,7 @@ export const qualityPage = defineType({
       fieldset: 'philosophy',
       options: { hotspot: true },
       description: 'Main feature card photo (e.g. international cargo ship)',
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'sourcingCardTitle',
@@ -326,6 +327,7 @@ export const qualityPage = defineType({
       fieldset: 'inspection',
       options: { hotspot: true },
       description: 'QA team inspection hall photograph',
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'inspectionBadgeTitle',

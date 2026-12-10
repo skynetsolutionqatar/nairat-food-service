@@ -53,3 +53,22 @@ test('requireFields names every missing or blank field in one error', () => {
       !/subtitle/.test(error.message),
   );
 });
+
+test('requireItemFields passes when every item has the fields', async () => {
+  const { requireItemFields } = await import('../sanity/lib/contentGuards');
+  const items = [{ _id: 'a', name: 'Mango', image: {} }];
+  assert.equal(requireItemFields('products', items, ['name', 'image']), items);
+});
+
+test('requireItemFields names the item and the missing fields', async () => {
+  const { requireItemFields } = await import('../sanity/lib/contentGuards');
+  const items = [
+    { _id: 'good', name: 'Mango', image: {} },
+    { _id: 'product-fruits-kiwi', name: 'Kiwi' },
+  ];
+  assert.throws(
+    () => requireItemFields('products', items, ['name', 'image']),
+    (error: unknown) =>
+      error instanceof ContentFetchError && /product-fruits-kiwi/.test(error.message) && /image/.test(error.message),
+  );
+});

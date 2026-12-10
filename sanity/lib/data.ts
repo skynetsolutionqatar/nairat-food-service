@@ -1,5 +1,6 @@
 import { fetchDocument, fetchList, type SanityDocument } from './contentFetch';
-import { requireFields } from './contentGuards';
+import { requireFields, requireItemFields } from './contentGuards';
+import { requiredFieldsFor } from './requiredFields';
 import { urlForImage } from './image';
 import {
   PRODUCTS_QUERY,
@@ -66,13 +67,13 @@ export async function getProducts(category?: string): Promise<ProductItem[]> {
     category ? { category } : {},
     ['products'],
   );
-  return documents.map(toProductItem);
+  return requireItemFields('products', documents, requiredFieldsFor('product')).map(toProductItem);
 }
 
 /** Fetch featured products for the homepage carousel. */
 export async function getFeaturedProducts(): Promise<ProductItem[]> {
   const documents = await fetchList<SanityDocument>('featuredProducts', FEATURED_PRODUCTS_QUERY, {}, ['products']);
-  return documents.map(toProductItem);
+  return requireItemFields('featuredProducts', documents, requiredFieldsFor('product')).map(toProductItem);
 }
 
 function toProductItem(doc: SanityDocument): ProductItem {
@@ -96,7 +97,7 @@ export async function getPartners(featuredOnly = false): Promise<PartnerItem[]> 
     {},
     ['partners'],
   );
-  return documents.map(toPartnerItem);
+  return requireItemFields('partners', documents, requiredFieldsFor('partner')).map(toPartnerItem);
 }
 
 function toPartnerItem(doc: SanityDocument): PartnerItem {
@@ -147,7 +148,7 @@ export async function getCompanyProfile(): Promise<CompanyProfile> {
   const data = requireFields(
     'companyProfile',
     await fetchDocument<SanityDocument>('companyProfile', COMPANY_PROFILE_QUERY, {}, ['company']),
-    ['name', 'phone', 'email', 'address', 'poBox', 'warehouseArea', 'whatsapp'],
+    requiredFieldsFor('companyProfile'),
   );
   return {
     name: data.name,
@@ -172,7 +173,7 @@ export async function getCompanyProfile(): Promise<CompanyProfile> {
 /** Fetch quality certificates. */
 export async function getQualityCertificates(): Promise<CertData[]> {
   const documents = await fetchList<SanityDocument>('qualityCertificates', QUALITY_CERTS_QUERY, {}, ['quality']);
-  return documents.map(
+  return requireItemFields('qualityCertificates', documents, requiredFieldsFor('qualityCert')).map(
     (doc, index): CertData => ({
       id: doc._id,
       title: doc.title,
@@ -189,7 +190,7 @@ export async function getQualityCertificates(): Promise<CertData[]> {
 /** Fetch commercial services. */
 export async function getServices(): Promise<ServiceData[]> {
   const documents = await fetchList<SanityDocument>('services', SERVICES_QUERY, {}, ['services']);
-  return documents.map(
+  return requireItemFields('services', documents, requiredFieldsFor('service')).map(
     (doc, index): ServiceData => ({
       id: doc.slug || doc._id,
       title: doc.title,
@@ -308,7 +309,7 @@ export async function getHomePageContent(): Promise<HomePageContent> {
   const data = requireFields(
     'homePage',
     await fetchDocument<SanityDocument>('homePage', HOME_PAGE_QUERY, {}, ['homePage']),
-    ['strengthsImageUrl', 'productRails', 'strengthsChillerDescription', 'strengthsWarehouseDescription', 'strengthsFleetDescription', 'strengthsOriginDescription', 'strengthsChillerDescriptionAr', 'strengthsWarehouseDescriptionAr', 'strengthsFleetDescriptionAr', 'strengthsOriginDescriptionAr'],
+    requiredFieldsFor('homePage'),
   );
   return {
     heroTitleLine1: data.heroTitleLine1,
@@ -353,7 +354,7 @@ export async function getHomePageContent(): Promise<HomePageContent> {
     strengthsTitleAr: data.strengthsTitleAr,
     strengthsLead: data.strengthsLead,
     strengthsLeadAr: data.strengthsLeadAr,
-    strengthsImageUrl: data.strengthsImageUrl,
+    strengthsImageUrl: urlForImage(data.strengthsImage),
     strengthsCards: STRENGTH_CARDS.map(([id, prefix]) => toStrengthCard(data, id, prefix)),
     productRails: data.productRails.map(toProductRail),
     servicesEyebrow: data.servicesEyebrow,
@@ -528,7 +529,7 @@ export async function getCompanyPageContent(): Promise<CompanyPageContent> {
   const data = requireFields(
     'companyPage',
     await fetchDocument<SanityDocument>('companyPage', COMPANY_PAGE_QUERY, {}, ['companyPage']),
-    ['deliveringImage', 'ceoImage', 'infraImage', 'teamImage', 'qualityImage', 'lookingAheadImage'],
+    requiredFieldsFor('companyPage'),
   );
   return {
     bannerTitle: data.bannerTitle,
@@ -737,7 +738,7 @@ export async function getQualityPageContent(): Promise<QualityPageContent> {
   const data = requireFields(
     'qualityPage',
     await fetchDocument<SanityDocument>('qualityPage', QUALITY_PAGE_QUERY, {}, ['qualityPage']),
-    ['sourcingCardImage', 'inspectionImage'],
+    requiredFieldsFor('qualityPage'),
   );
   return {
     bannerTitle: data.bannerTitle,
@@ -891,7 +892,7 @@ export async function getPartnersPageContent(): Promise<PartnersPageContent> {
   const data = requireFields(
     'partnersPage',
     await fetchDocument<SanityDocument>('partnersPage', PARTNERS_PAGE_QUERY, {}, ['partnersPage']),
-    ['localPartnerImage'],
+    requiredFieldsFor('partnersPage'),
   );
   return {
     bannerTitle: data.bannerTitle,
@@ -1164,7 +1165,7 @@ export async function getCategorySection(categorySlug: string): Promise<Category
       { id: `categoryPage-${categorySlug}`, slug: categorySlug },
       ['categoryPage', 'productsPage', `category-${categorySlug}`],
     ),
-    ['title'],
+    requiredFieldsFor('categoryPage'),
   );
   return {
     _key: catDoc._id || `cat-${categorySlug}`,

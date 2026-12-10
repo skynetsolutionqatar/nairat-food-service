@@ -212,7 +212,7 @@ export const HOME_PAGE_QUERY = defineQuery(`
     strengthsOriginFigureAr,
     strengthsOriginHighlight,
     strengthsOriginHighlightAr,
-    "strengthsImageUrl": strengthsImage.asset->url,
+    strengthsImage,
     servicesEyebrow,
     servicesEyebrowAr,
     servicesTitle,

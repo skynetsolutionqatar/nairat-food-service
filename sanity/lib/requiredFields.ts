@@ -1,0 +1,35 @@
+/**
+ * What each Sanity document must hold before the site can render it. The data layer refuses to load
+ * a document or list item without these (the last good page stays live), and a test checks that the
+ * Studio schema marks every one of them as required, so an editor cannot publish without them.
+ */
+export const REQUIRED_FIELDS = {
+  homePage: [
+    'strengthsImage',
+    'productRails',
+    'strengthsChillerDescription',
+    'strengthsWarehouseDescription',
+    'strengthsFleetDescription',
+    'strengthsOriginDescription',
+    'strengthsChillerDescriptionAr',
+    'strengthsWarehouseDescriptionAr',
+    'strengthsFleetDescriptionAr',
+    'strengthsOriginDescriptionAr',
+  ],
+  companyPage: ['deliveringImage', 'ceoImage', 'infraImage', 'teamImage', 'qualityImage', 'lookingAheadImage'],
+  qualityPage: ['sourcingCardImage', 'inspectionImage'],
+  partnersPage: ['localPartnerImage'],
+  companyProfile: ['name', 'phone', 'email', 'address', 'poBox', 'warehouseArea', 'whatsapp'],
+  categoryPage: ['title'],
+  product: ['name', 'image'],
+  partner: ['name', 'logo'],
+  service: ['title', 'image'],
+  qualityCert: ['title'],
+} as const;
+
+export type RequiredFieldsKey = keyof typeof REQUIRED_FIELDS;
+
+/** Mutable copy for helpers that take `string[]`. */
+export function requiredFieldsFor(key: RequiredFieldsKey): string[] {
+  return [...REQUIRED_FIELDS[key]];
+}

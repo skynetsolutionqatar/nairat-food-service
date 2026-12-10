@@ -81,6 +81,7 @@ export const product = defineType({
       options: {
         hotspot: true,
       },
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'featured',

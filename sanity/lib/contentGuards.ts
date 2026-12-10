@@ -32,6 +32,18 @@ export function requireFields<T extends object>(name: string, document: T, field
   return document;
 }
 
+/** Checks every item of a list; the error names the first item that is incomplete. */
+export function requireItemFields<T extends { _id?: string }>(name: string, items: T[], fields: string[]): T[] {
+  for (const item of items) {
+    const record = item as Record<string, unknown>;
+    const missing = fields.filter((field) => isBlank(record[field]));
+    if (missing.length > 0) {
+      throw new ContentFetchError(`"${name}" item ${item._id ?? '(no id)'} is missing required fields: ${missing.join(', ')}.`);
+    }
+  }
+  return items;
+}
+
 function isBlank(value: unknown): boolean {
   if (value === null || value === undefined) return true;
   if (typeof value === 'string') return value.trim() === '';

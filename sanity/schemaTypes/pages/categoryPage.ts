@@ -45,6 +45,7 @@ export const categoryPage = defineType({
       type: 'text',
       rows: 2,
       fieldset: 'banner',
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'subtitleAr',
@@ -59,6 +60,7 @@ export const categoryPage = defineType({
       type: 'string',
       fieldset: 'banner',
       initialValue: 'OUR FRESH FRUIT AND VEGETABLES',
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'badgeAr',
@@ -74,6 +76,7 @@ export const categoryPage = defineType({
       type: 'image',
       options: { hotspot: true },
       fieldset: 'banner',
+      validation: (rule) => rule.required(),
     }),
   ],
   preview: {
