@@ -6,7 +6,6 @@ import { ContactMap } from '@/components/contact/ContactMap';
 import { Cta } from '@/components/modules/Cta';
 import { getCompanyProfile, getContactPageContent, getHomePageContent } from '@/sanity/lib/data';
 
-export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: 'اتصل بنا — نيرات للخدمات الغذائية قطر',

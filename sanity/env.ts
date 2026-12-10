@@ -12,8 +12,6 @@ export const dataset =
 export const projectId =
   process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || 'chjf5z1y';
 
-export const useCdn = process.env.NODE_ENV === 'production';
-
 export function isSanityConfigured(): boolean {
   return Boolean(projectId && projectId.length > 0);
 }

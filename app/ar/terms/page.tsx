@@ -3,7 +3,6 @@ import type { Metadata } from 'next';
 import { PageBanner } from '@/components/ui/PageBanner';
 import { getCompanyProfile, getTermsPageContent } from '@/sanity/lib/data';
 
-export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: 'شروط الخدمة — نيرات للخدمات الغذائية قطر',

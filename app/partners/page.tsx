@@ -7,7 +7,6 @@ import { PartnerCountryGrid } from '@/components/partners/PartnerCountryGrid';
 import { Cta } from '@/components/modules/Cta';
 import { getPartnersPageContent, getHomePageContent } from '@/sanity/lib/data';
 
-export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: 'Partners — Nairat Food Services Qatar',

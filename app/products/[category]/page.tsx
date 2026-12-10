@@ -11,7 +11,6 @@ interface PageProps {
   params: Promise<{ category: string }>;
 }
 
-export const revalidate = 60;
 
 export function generateStaticParams() {
   return PRODUCT_CATEGORY_SLUGS.map((category) => ({ category }));

@@ -27,7 +27,6 @@ export const metadata: Metadata = {
 
 import { getPartners, getHomePageContent } from '@/sanity/lib/data';
 
-export const revalidate = 60;
 
 export default async function ArabicHomePage() {
   const [featuredPartners, homeContent] = await Promise.all([

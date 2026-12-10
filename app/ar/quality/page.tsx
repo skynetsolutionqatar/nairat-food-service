@@ -8,7 +8,6 @@ import { QualitySupplyChain } from '@/components/quality/QualitySupplyChain';
 import { Cta } from '@/components/modules/Cta';
 import { getQualityCertificates, getQualityPageContent, getHomePageContent } from '@/sanity/lib/data';
 
-export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: 'التوريد والجودة — نيرات للخدمات الغذائية قطر',

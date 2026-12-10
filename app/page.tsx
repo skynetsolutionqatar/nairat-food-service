@@ -10,7 +10,6 @@ import { QualityTimeline } from '@/components/modules/QualityTimeline';
 import { Cta } from '@/components/modules/Cta';
 import { getPartners, getHomePageContent } from '@/sanity/lib/data';
 
-export const revalidate = 60;
 
 export default async function Home() {
   const [featuredPartners, homeContent] = await Promise.all([

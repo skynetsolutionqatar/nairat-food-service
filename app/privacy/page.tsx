@@ -3,7 +3,6 @@ import type { Metadata } from 'next';
 import { PageBanner } from '@/components/ui/PageBanner';
 import { getCompanyProfile, getPrivacyPageContent } from '@/sanity/lib/data';
 
-export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: 'Privacy Policy — Nairat Food Services Qatar',

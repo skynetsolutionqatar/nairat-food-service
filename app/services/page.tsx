@@ -5,7 +5,6 @@ import { ServicesList } from '@/components/services/ServicesList';
 import { Cta } from '@/components/modules/Cta';
 import { getServices, getServicesPageContent, getHomePageContent } from '@/sanity/lib/data';
 
-export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: 'Our Services — Nairat Food Services Qatar',
