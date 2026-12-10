@@ -43,8 +43,6 @@ export interface ServiceData {
   title: string;
   titleAr: string;
   slug: string;
-  tagline: string;
-  taglineAr: string;
   description: string;
   descriptionAr: string;
   features: { en: string; ar: string }[];
@@ -352,8 +350,6 @@ const defaultServicesData: ServiceData[] = [
     title: 'Global Sourcing & Import',
     titleAr: 'التوريد العالمي والاستيراد',
     slug: 'global-sourcing-import',
-    tagline: 'Global Procurement & Import',
-    taglineAr: 'المشتريات والاستيراد العالمي',
     description:
       'Direct relationships with growers and exporters across the Middle East, Africa, Asia and Europe. More than 1,200 active lines, selected for quality, shelf life and value, and consolidated through our own import operation.',
     descriptionAr:
@@ -380,8 +376,6 @@ const defaultServicesData: ServiceData[] = [
     title: 'Retail Supply & Category Management',
     titleAr: 'توريد التجزئة وإدارة الفئات',
     slug: 'retail-supply-management',
-    tagline: 'Retail & Category Management',
-    taglineAr: 'التجزئة وإدارة الأقسام',
     description:
       'Daily supply to hypermarket and supermarket chains, from basic replenishment to full category management of the fresh section, including range planning, pricing and in-store availability.',
     descriptionAr:
@@ -408,8 +402,6 @@ const defaultServicesData: ServiceData[] = [
     title: 'Wholesale & Foodservice',
     titleAr: 'التوريد بالجملة والخدمات الغذائية',
     slug: 'wholesale-foodservice',
-    tagline: 'Wholesale & Commercial Foodservice',
-    taglineAr: 'الجملة والتموين المؤسسي',
     description:
       'Bulk supply to wholesalers, caterers, restaurants and independent grocers, with the same sorting, packing and cold-chain standards as our retail programme.',
     descriptionAr:
@@ -436,8 +428,6 @@ const defaultServicesData: ServiceData[] = [
     title: 'Quick-Commerce & Online Grocery',
     titleAr: 'التجارة السريعة والبقالة الإلكترونية',
     slug: 'quick-commerce-grocery',
-    tagline: 'Quick-Commerce & Digital Grocery',
-    taglineAr: 'التجارة السريعة والرقمية',
     description:
       'Cross-dock supply to dark-store and online grocery networks, packed to order and delivered to their operating rhythm, with weekly price lists and short lead times.',
     descriptionAr:
@@ -464,8 +454,6 @@ const defaultServicesData: ServiceData[] = [
     title: 'Cold Storage & Logistics for Partners',
     titleAr: 'التخزين المبرد والخدمات اللوجستية للشركاء',
     slug: 'cold-storage-logistics',
-    tagline: 'Cold Chain & Logistics',
-    taglineAr: 'اللوجستيات والتخزين المبرد',
     description:
       'Temperature-controlled cold rooms with pallet racking, forklift handling, order picking and refrigerated delivery, available to retail and e-commerce partners who need a central warehouse in Doha.',
     descriptionAr:
@@ -492,8 +480,6 @@ const defaultServicesData: ServiceData[] = [
     title: 'Local Farm Partnerships',
     titleAr: 'شراكات المزارع المحلية',
     slug: 'local-farm-partnerships',
-    tagline: 'Local Farms & Food Security',
-    taglineAr: 'الإنتاج المحلي والأمن الغذائي',
     description:
       "Through our agreement with Mahaseel, Qatar's agricultural marketing company, we bring Qatari-grown vegetables to market alongside imports, supporting local farmers and national food security.",
     descriptionAr:
@@ -542,8 +528,6 @@ export async function getServices(): Promise<ServiceData[]> {
           title: doc.title,
           titleAr: doc.titleAr || doc.title,
           slug: doc.slug || doc._id,
-          tagline: doc.tagline || '',
-          taglineAr: doc.taglineAr || doc.tagline || '',
           description: doc.description || '',
           descriptionAr: doc.descriptionAr || doc.description || '',
           features: Array.isArray(doc.features) ? doc.features : [],

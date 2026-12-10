@@ -2,7 +2,7 @@
 
 import React, { useRef } from 'react';
 import Image from 'next/image';
-import { CheckCircle2, Globe, ShoppingBag, Truck, Zap, Warehouse, Sprout } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 import { gsap, useGSAP } from '@/lib/gsap';
 import { CtaButton } from '@/components/ui/CtaButton';
 import { useLocale } from '@/context/LocaleContext';
@@ -13,14 +13,12 @@ interface ServiceItem {
   id: string;
   number: string;
   title: string;
-  category: string;
   description: string;
   imageUrl: string;
   features: string[];
   actionText: string;
   actionHref: string;
   isExternal?: boolean;
-  icon: React.ReactNode;
 }
 
 interface ServicesListProps {
@@ -37,7 +35,6 @@ export function ServicesList({ services }: ServicesListProps = {}): React.ReactN
     {
       id: 'global-sourcing-import',
       number: '01',
-      category: locale === 'ar' ? 'المشتريات والاستيراد العالمي' : 'Global Procurement & Import',
       title: locale === 'ar' ? 'التوريد العالمي والاستيراد' : 'Global Sourcing & Import',
       description:
         locale === 'ar'
@@ -58,12 +55,10 @@ export function ServicesList({ services }: ServicesListProps = {}): React.ReactN
             ],
       actionText: locale === 'ar' ? 'استفسر عن التوريد العالمي' : 'Inquire About Global Sourcing',
       actionHref: `${prefix}/contact?subject=sourcing`,
-      icon: <Globe className="w-5 h-5 text-[#168849]" aria-hidden="true" />,
     },
     {
       id: 'retail-supply-management',
       number: '02',
-      category: locale === 'ar' ? 'التجزئة وإدارة الأقسام' : 'Retail & Category Management',
       title: locale === 'ar' ? 'توريد التجزئة وإدارة الفئات' : 'Retail Supply & Category Management',
       description:
         locale === 'ar'
@@ -84,12 +79,10 @@ export function ServicesList({ services }: ServicesListProps = {}): React.ReactN
             ],
       actionText: locale === 'ar' ? 'استفسر عن توريد التجزئة' : 'Inquire for Retail Supply',
       actionHref: `${prefix}/contact?subject=retail`,
-      icon: <ShoppingBag className="w-5 h-5 text-[#168849]" aria-hidden="true" />,
     },
     {
       id: 'wholesale-foodservice',
       number: '03',
-      category: locale === 'ar' ? 'الجملة والتموين المؤسسي' : 'Wholesale & Commercial Foodservice',
       title: locale === 'ar' ? 'التوريد بالجملة والخدمات الغذائية' : 'Wholesale & Foodservice',
       description:
         locale === 'ar'
@@ -110,12 +103,10 @@ export function ServicesList({ services }: ServicesListProps = {}): React.ReactN
             ],
       actionText: locale === 'ar' ? 'اطلب أسعار الجملة' : 'Request Wholesale Rates',
       actionHref: `${prefix}/contact?subject=wholesale`,
-      icon: <Truck className="w-5 h-5 text-[#168849]" aria-hidden="true" />,
     },
     {
       id: 'quick-commerce-grocery',
       number: '04',
-      category: locale === 'ar' ? 'التجارة السريعة والرقمية' : 'Quick-Commerce & Digital Grocery',
       title: locale === 'ar' ? 'التجارة السريعة والبقالة الإلكترونية' : 'Quick-Commerce & Online Grocery',
       description:
         locale === 'ar'
@@ -136,12 +127,10 @@ export function ServicesList({ services }: ServicesListProps = {}): React.ReactN
             ],
       actionText: locale === 'ar' ? 'تواصل لخدمات التجارة السريعة' : 'Connect for Q-Commerce',
       actionHref: `${prefix}/contact?subject=qcommerce`,
-      icon: <Zap className="w-5 h-5 text-[#168849]" aria-hidden="true" />,
     },
     {
       id: 'cold-storage-logistics',
       number: '05',
-      category: locale === 'ar' ? 'اللوجستيات والتخزين المبرد' : 'Cold Chain & Logistics',
       title: locale === 'ar' ? 'التخزين المبرد والخدمات اللوجستية للشركاء' : 'Cold Storage & Logistics for Partners',
       description:
         locale === 'ar'
@@ -162,12 +151,10 @@ export function ServicesList({ services }: ServicesListProps = {}): React.ReactN
             ],
       actionText: locale === 'ar' ? 'احجز التخزين واللوجستيات' : 'Book Storage & Logistics',
       actionHref: `${prefix}/contact?subject=logistics`,
-      icon: <Warehouse className="w-5 h-5 text-[#168849]" aria-hidden="true" />,
     },
     {
       id: 'local-farm-partnerships',
       number: '06',
-      category: locale === 'ar' ? 'الإنتاج المحلي والأمن الغذائي' : 'Local Farms & Food Security',
       title: locale === 'ar' ? 'شراكات المزارع المحلية' : 'Local Farm Partnerships',
       description:
         locale === 'ar'
@@ -188,18 +175,8 @@ export function ServicesList({ services }: ServicesListProps = {}): React.ReactN
             ],
       actionText: locale === 'ar' ? 'شارك في الإنتاج المحلي' : 'Partner Local Produce',
       actionHref: `${prefix}/contact?subject=local-farms`,
-      icon: <Sprout className="w-5 h-5 text-[#168849]" aria-hidden="true" />,
     },
   ];
-
-  const iconMap: Record<string, React.ReactNode> = {
-    'global-sourcing-import': <Globe className="w-5 h-5 text-[#168849]" aria-hidden="true" />,
-    'retail-supply-management': <ShoppingBag className="w-5 h-5 text-[#168849]" aria-hidden="true" />,
-    'wholesale-foodservice': <Truck className="w-5 h-5 text-[#168849]" aria-hidden="true" />,
-    'quick-commerce-grocery': <Zap className="w-5 h-5 text-[#168849]" aria-hidden="true" />,
-    'cold-storage-logistics': <Warehouse className="w-5 h-5 text-[#168849]" aria-hidden="true" />,
-    'local-farm-partnerships': <Sprout className="w-5 h-5 text-[#168849]" aria-hidden="true" />,
-  };
 
   const actionTextMap: Record<string, { en: string; ar: string }> = {
     'global-sourcing-import': { en: 'Inquire About Global Sourcing', ar: 'استفسر عن التوريد العالمي' },
@@ -224,7 +201,6 @@ export function ServicesList({ services }: ServicesListProps = {}): React.ReactN
         id: s.id,
         number: String(idx + 1).padStart(2, '0'),
         title: locale === 'ar' && s.titleAr ? s.titleAr : s.title,
-        category: locale === 'ar' && s.taglineAr ? s.taglineAr : s.tagline,
         description: locale === 'ar' && s.descriptionAr ? s.descriptionAr : s.description,
         imageUrl: s.imageUrl,
         features: s.features.map((f) => (locale === 'ar' && f.ar ? f.ar : f.en)),
@@ -232,7 +208,6 @@ export function ServicesList({ services }: ServicesListProps = {}): React.ReactN
           ? (locale === 'ar' ? actionTextMap[s.id].ar : actionTextMap[s.id].en)
           : (locale === 'ar' ? 'استفسر الآن' : 'Inquire Now'),
         actionHref: actionHrefMap[s.id] || `${prefix}/contact`,
-        icon: iconMap[s.id] || <Globe className="w-5 h-5 text-[#168849]" aria-hidden="true" />,
       }))
     : servicesData;
 
@@ -300,15 +275,6 @@ export function ServicesList({ services }: ServicesListProps = {}): React.ReactN
               {/* Right Column: Heading & Content (7 cols) */}
               <div className="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-between space-y-6 text-start">
                 <div className="space-y-4">
-                  {/* Category Pill + Icon */}
-                  <div className="service-card-item flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-full bg-[#168849]/10 flex items-center justify-center">
-                      {service.icon}
-                    </div>
-                    <span className="font-display type-eyebrow text-[#168849] block">
-                      {service.category}
-                    </span>
-                  </div>
 
                   {/* Card Title */}
                   <h2 className="service-card-item font-display font-semibold text-2xl sm:text-3xl tracking-[-0.025em] text-[#111814] leading-[1.2]">

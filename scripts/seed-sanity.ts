@@ -161,8 +161,6 @@ const servicesSeedData = [
     id: 'global-sourcing-import',
     title: 'Global Sourcing & Import',
     titleAr: 'التوريد العالمي والاستيراد',
-    tagline: 'Global Procurement & Import',
-    taglineAr: 'المشتريات والاستيراد العالمي',
     description:
       'Direct relationships with growers and exporters across the Middle East, Africa, Asia and Europe. More than 1,200 active lines, selected for quality, shelf life and value, and consolidated through our own import operation.',
     descriptionAr:
@@ -187,8 +185,6 @@ const servicesSeedData = [
     id: 'retail-supply-management',
     title: 'Retail Supply & Category Management',
     titleAr: 'توريد التجزئة وإدارة الفئات',
-    tagline: 'Retail & Category Management',
-    taglineAr: 'التجزئة وإدارة الأقسام',
     description:
       'Daily supply to hypermarket and supermarket chains, from basic replenishment to full category management of the fresh section, including range planning, pricing and in-store availability.',
     descriptionAr:
@@ -213,8 +209,6 @@ const servicesSeedData = [
     id: 'wholesale-foodservice',
     title: 'Wholesale & Foodservice',
     titleAr: 'التوريد بالجملة والخدمات الغذائية',
-    tagline: 'Wholesale & Commercial Foodservice',
-    taglineAr: 'الجملة والتموين المؤسسي',
     description:
       'Bulk supply to wholesalers, caterers, restaurants and independent grocers, with the same sorting, packing and cold-chain standards as our retail programme.',
     descriptionAr:
@@ -239,8 +233,6 @@ const servicesSeedData = [
     id: 'quick-commerce-grocery',
     title: 'Quick-Commerce & Online Grocery',
     titleAr: 'التجارة السريعة والبقالة الإلكترونية',
-    tagline: 'Quick-Commerce & Digital Grocery',
-    taglineAr: 'التجارة السريعة والرقمية',
     description:
       'Cross-dock supply to dark-store and online grocery networks, packed to order and delivered to their operating rhythm, with weekly price lists and short lead times.',
     descriptionAr:
@@ -265,8 +257,6 @@ const servicesSeedData = [
     id: 'cold-storage-logistics',
     title: 'Cold Storage & Logistics for Partners',
     titleAr: 'التخزين المبرد والخدمات اللوجستية للشركاء',
-    tagline: 'Cold Chain & Logistics',
-    taglineAr: 'اللوجستيات والتخزين المبرد',
     description:
       'Temperature-controlled cold rooms with pallet racking, forklift handling, order picking and refrigerated delivery, available to retail and e-commerce partners who need a central warehouse in Doha.',
     descriptionAr:
@@ -291,8 +281,6 @@ const servicesSeedData = [
     id: 'local-farm-partnerships',
     title: 'Local Farm Partnerships',
     titleAr: 'شراكات المزارع المحلية',
-    tagline: 'Local Farms & Food Security',
-    taglineAr: 'الإنتاج المحلي والأمن الغذائي',
     description:
       "Through our agreement with Mahaseel, Qatar's agricultural marketing company, we bring Qatari-grown vegetables to market alongside imports, supporting local farmers and national food security.",
     descriptionAr:
@@ -402,8 +390,6 @@ async function seed() {
       title: s.title,
       titleAr: s.titleAr,
       slug: { _type: 'slug', current: s.id },
-      tagline: s.tagline,
-      taglineAr: s.taglineAr,
       description: s.description,
       descriptionAr: s.descriptionAr,
       features: s.features.map((feat, fIndex) => ({

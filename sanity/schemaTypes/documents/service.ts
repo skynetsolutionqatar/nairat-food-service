@@ -29,18 +29,6 @@ export const service = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
-      name: 'tagline',
-      title: 'Tagline / Badge (English)',
-      type: 'string',
-      description: 'e.g. B2B & Wholesale Supply',
-    }),
-    defineField({
-      name: 'taglineAr',
-      title: 'Tagline / Badge (Arabic)',
-      type: 'string',
-      description: 'e.g. توريد تجاري وجملة',
-    }),
-    defineField({
       name: 'description',
       title: 'Detailed Narrative (English)',
       type: 'text',
@@ -100,7 +88,6 @@ export const service = defineType({
   preview: {
     select: {
       title: 'title',
-      subtitle: 'tagline',
       media: 'image',
     },
   },

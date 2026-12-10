@@ -88,8 +88,6 @@ export const SERVICES_QUERY = defineQuery(`
     title,
     titleAr,
     "slug": slug.current,
-    tagline,
-    taglineAr,
     description,
     descriptionAr,
     features,
