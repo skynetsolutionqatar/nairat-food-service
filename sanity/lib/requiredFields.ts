@@ -5,6 +5,18 @@
  */
 export const REQUIRED_FIELDS = {
   homePage: [
+    'heroTitleLine1',
+    'heroTitleLine1Ar',
+    'heroTitleLine2',
+    'heroTitleLine2Ar',
+    'heroSubtitle',
+    'heroSubtitleAr',
+    'heroCtaPrimary',
+    'heroCtaPrimaryAr',
+    'ctaButtonText',
+    'ctaButtonTextAr',
+    'servicesCtaText',
+    'servicesCtaTextAr',
     'strengthsImage',
     'productRails',
     'strengthsChillerDescription',

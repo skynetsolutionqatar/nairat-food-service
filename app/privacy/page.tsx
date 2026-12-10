@@ -2,6 +2,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { PageBanner } from '@/components/ui/PageBanner';
 import { getCompanyProfile, getPrivacyPageContent } from '@/sanity/lib/data';
+import { getSiteSettings } from '@/sanity/lib/siteSettings';
 
 
 export const metadata: Metadata = {
@@ -19,6 +20,7 @@ export const metadata: Metadata = {
 };
 
 export default async function PrivacyPage(): Promise<React.ReactNode> {
+  const settings = await getSiteSettings();
   const [content, companyProfile] = await Promise.all([
     getPrivacyPageContent(),
     getCompanyProfile(),
@@ -29,7 +31,7 @@ export default async function PrivacyPage(): Promise<React.ReactNode> {
       <PageBanner
         title={content.bannerTitle}
         breadcrumbs={[
-          { label: 'Home', href: '/' },
+          { label: settings.breadcrumbs.home.en, href: '/' },
           { label: content.bannerTitle },
         ]}
       />

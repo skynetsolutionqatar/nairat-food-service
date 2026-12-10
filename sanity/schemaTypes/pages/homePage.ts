@@ -24,6 +24,7 @@ export const homePage = defineType({
       type: 'string',
       fieldset: 'hero',
       initialValue: 'Fresh from the Source.',
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'heroTitleLine1Ar',
@@ -31,6 +32,7 @@ export const homePage = defineType({
       type: 'string',
       fieldset: 'hero',
       initialValue: 'طازج من المصدر مباشرة.',
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'heroTitleLine2',
@@ -38,6 +40,7 @@ export const homePage = defineType({
       type: 'string',
       fieldset: 'hero',
       initialValue: 'Delivered Across Qatar.',
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'heroTitleLine2Ar',
@@ -45,6 +48,7 @@ export const homePage = defineType({
       type: 'string',
       fieldset: 'hero',
       initialValue: 'نوزع في جميع أنحاء قطر.',
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'heroSubtitle',
@@ -53,6 +57,7 @@ export const homePage = defineType({
       rows: 2,
       fieldset: 'hero',
       initialValue: 'Nairat Food imports, distributes and delivers premium fresh fruit and vegetables to Qatar’s leading supermarkets, markets and foodservice customers – every day of the year.',
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'heroSubtitleAr',
@@ -61,6 +66,7 @@ export const homePage = defineType({
       rows: 2,
       fieldset: 'hero',
       initialValue: 'تستورد نيرات الغذائية وتوزع وتوفر أرقى أنواع الفواكه والخضروات الطازجة لأكبر سلاسل السوبرماركت ومحلات التجزئة وقطاع الضيافة في قطر - يومياً على مدار العام.',
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'heroCtaPrimary',
@@ -68,6 +74,7 @@ export const homePage = defineType({
       type: 'string',
       fieldset: 'hero',
       initialValue: 'Partner With Us',
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'heroCtaPrimaryAr',
@@ -75,6 +82,7 @@ export const homePage = defineType({
       type: 'string',
       fieldset: 'hero',
       initialValue: 'شاركنا النجاح',
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'heroCtaSecondary',
@@ -656,6 +664,7 @@ export const homePage = defineType({
       type: 'string',
       fieldset: 'services',
       initialValue: 'All Services',
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'servicesCtaTextAr',
@@ -663,6 +672,7 @@ export const homePage = defineType({
       type: 'string',
       fieldset: 'services',
       initialValue: 'جميع الخدمات',
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'servicesCards',
@@ -963,6 +973,7 @@ export const homePage = defineType({
       type: 'string',
       fieldset: 'cta',
       initialValue: 'Contact Us',
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'ctaButtonTextAr',
@@ -970,6 +981,7 @@ export const homePage = defineType({
       type: 'string',
       fieldset: 'cta',
       initialValue: 'اتصل بنا',
+      validation: (rule) => rule.required(),
     }),
   ],
   preview: {

@@ -8,11 +8,13 @@ import { CtaButton } from '@/components/ui/CtaButton';
 
 import { usePathname } from 'next/navigation';
 import { useLocale } from '@/context/LocaleContext';
+import { localizedHref } from '@/lib/siteLinks';
 
 interface NavigationLink {
   id: string;
   label: string;
   href: string;
+  children: Array<{ label: string; href: string }>;
 }
 
 export function Navbar() {
@@ -21,27 +23,28 @@ export function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isMobileProductsOpen, setIsMobileProductsOpen] = useState(false);
   const [isProductsDropdownOpen, setIsProductsDropdownOpen] = useState(false);
-  const { locale, dict, toggleLanguage } = useLocale();
+  const { locale, settings, toggleLanguage } = useLocale();
   const isLanguageToggleEnabled = process.env.NEXT_PUBLIC_ENABLE_LANGUAGE_TOGGLE === 'true';
 
   const isSubpage = pathname !== '/' && pathname !== '/ar';
   const prefix = locale === 'ar' ? '/ar' : '';
 
-  const productCategories = [
-    { label: dict.nav.categories.vegetables, href: `${prefix}/products/vegetables` },
-    { label: dict.nav.categories.fruits, href: `${prefix}/products/fruits` },
-    { label: dict.nav.categories.leafyHerbs, href: `${prefix}/products/leafy-herbs` },
-    { label: dict.nav.categories.specialtyGourmet, href: `${prefix}/products/specialty-gourmet` },
-  ];
+  const navigationLinks: NavigationLink[] = settings.navigation.map((item, index) => ({
+    id: String(index),
+    label: item.label[locale],
+    href: localizedHref(prefix, item.path),
+    children: item.children.map((child) => ({
+      label: child.label[locale],
+      href: localizedHref(prefix, child.path),
+    })),
+  }));
 
-  const navigationLinks: NavigationLink[] = [
-    { id: 'home', label: dict.nav.home, href: prefix || '/' },
-    { id: 'company', label: dict.nav.aboutNairat, href: `${prefix}/company` },
-    { id: 'products', label: dict.nav.products, href: '#' },
-    { id: 'services', label: dict.nav.services, href: `${prefix}/services` },
-    { id: 'quality', label: dict.nav.quality, href: `${prefix}/quality` },
-    { id: 'partners', label: dict.nav.partners, href: `${prefix}/partners` },
-  ];
+  const isLinkActive = (link: NavigationLink): boolean => {
+    if (link.children.length > 0) {
+      return link.children.some((child) => pathname === child.href || pathname.startsWith(`${child.href}/`));
+    }
+    return link.href === (prefix || '/') ? pathname === (prefix || '/') : pathname.startsWith(link.href);
+  };
 
   useEffect(() => {
     let ticking = false;
@@ -122,14 +125,10 @@ export function Navbar() {
         {/* Desktop Navigation Links */}
         <nav className="hidden lg:flex items-center gap-3 xl:gap-5">
           {navigationLinks.map((link) => {
-            const isProducts = link.id === 'products';
-            const isActive = isProducts
-              ? pathname.startsWith(`${prefix}/products`) || pathname.startsWith('/products')
-              : link.href === (prefix || '/')
-                ? pathname === (prefix || '/')
-                : pathname.startsWith(link.href);
+            const hasDropdown = link.children.length > 0;
+            const isActive = isLinkActive(link);
 
-            if (isProducts) {
+            if (hasDropdown) {
               return (
                 <div
                   key={link.id}
@@ -168,7 +167,7 @@ export function Navbar() {
                       }`}
                   >
                     <div className="bg-[#158647] border border-white/20 rounded-2xl p-2 shadow-2xl backdrop-blur-lg flex flex-col gap-0.5 text-start">
-                      {productCategories.map((cat) => (
+                      {link.children.map((cat) => (
                         <Link
                           key={cat.label}
                           href={cat.href}
@@ -209,7 +208,7 @@ export function Navbar() {
               <button
                 onClick={toggleLanguage}
                 className={`inline-flex items-center justify-center min-w-[50px] px-3.5 py-1.5 rounded-full border border-white/30 hover:border-white/70 bg-white/10 hover:bg-white/20 text-white font-sans text-xs font-semibold transition-all duration-200 cursor-pointer shadow-xs active:scale-95 ${locale === 'en' ? 'tracking-normal' : 'tracking-wide'}`}
-                aria-label="Toggle language"
+                aria-label={settings.accessibility.languageToggle[locale]}
               >
                 <span lang={locale === 'en' ? 'ar' : 'en'}>{locale === 'en' ? 'العربية' : 'EN'}</span>
               </button>
@@ -219,7 +218,7 @@ export function Navbar() {
             <CtaButton
               variant="white"
               href={`${prefix}/contact`}
-              text={dict.common.contactUs}
+              text={settings.headerCtaLabel[locale]}
             />
           </div>
 
@@ -229,7 +228,7 @@ export function Navbar() {
               <button
                 onClick={toggleLanguage}
                 className="sm:hidden inline-flex items-center justify-center min-w-[44px] px-3 py-1.5 rounded-full border border-white/30 bg-white/10 text-white font-sans text-xs font-bold"
-                aria-label="Toggle language"
+                aria-label={settings.accessibility.languageToggle[locale]}
               >
                 <span lang={locale === 'en' ? 'ar' : 'en'}>{locale === 'en' ? 'عربي' : 'EN'}</span>
               </button>
@@ -239,7 +238,7 @@ export function Navbar() {
               onClick={toggleMobileMenu}
               className="text-white hover:text-white/80 p-2 focus-visible:outline-2 focus-visible:outline-white rounded-md"
               aria-expanded={isMobileMenuOpen}
-              aria-label="Toggle navigation menu"
+              aria-label={settings.accessibility.menuToggle[locale]}
             >
               <span className="relative block w-6 h-6">
                 <Menu
@@ -271,7 +270,7 @@ export function Navbar() {
       >
           <nav className="flex flex-col gap-2">
             {navigationLinks.map((link, idx) => {
-              if (link.id === 'products') {
+              if (link.children.length > 0) {
                 return (
                   <div
                     key={link.id}
@@ -282,7 +281,7 @@ export function Navbar() {
                       type="button"
                       onClick={() => setIsMobileProductsOpen((prev) => !prev)}
                       className="flex items-center justify-between w-full font-sans text-base font-medium text-white hover:text-white/80 py-2 focus-visible:outline-2 focus-visible:outline-white rounded tracking-[-0.01em] rtl:tracking-normal cursor-pointer text-start"
-                      aria-label="Toggle products menu"
+                      aria-label={settings.accessibility.productsMenuToggle[locale]}
                       aria-expanded={isMobileProductsOpen}
                     >
                       <span>{link.label}</span>
@@ -299,7 +298,7 @@ export function Navbar() {
                     >
                       <div className="overflow-hidden">
                         <div className="ps-3 pb-2 pt-1 flex flex-col gap-1 text-start">
-                          {productCategories.map((cat) => (
+                          {link.children.map((cat) => (
                             <Link
                               key={cat.label}
                               href={cat.href}
@@ -350,7 +349,7 @@ export function Navbar() {
                 variant="white"
                 href={`${prefix}/contact`}
                 onClick={closeMobileMenu}
-                text={dict.common.contactUs}
+                text={settings.headerCtaLabel[locale]}
                 className="w-full justify-center"
               />
             </div>

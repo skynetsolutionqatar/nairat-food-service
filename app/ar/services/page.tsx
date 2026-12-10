@@ -4,6 +4,7 @@ import { PageBanner } from '@/components/ui/PageBanner';
 import { ServicesList } from '@/components/services/ServicesList';
 import { Cta } from '@/components/modules/Cta';
 import { getServices, getServicesPageContent, getHomePageContent } from '@/sanity/lib/data';
+import { getSiteSettings } from '@/sanity/lib/siteSettings';
 
 
 export const metadata: Metadata = {
@@ -22,6 +23,7 @@ export const metadata: Metadata = {
 };
 
 export default async function ArabicServicesPage(): Promise<React.ReactNode> {
+  const settings = await getSiteSettings();
   const homeContent = await getHomePageContent();
   const [services, servicesContent] = await Promise.all([
     getServices(),
@@ -34,8 +36,8 @@ export default async function ArabicServicesPage(): Promise<React.ReactNode> {
       <PageBanner
         title={servicesContent.bannerTitleAr}
         breadcrumbs={[
-          { label: 'الرئيسية', href: '/ar' },
-          { label: 'خدماتنا' },
+          { label: settings.breadcrumbs.home.ar, href: '/ar' },
+          { label: servicesContent.bannerTitleAr },
         ]}
       />
 

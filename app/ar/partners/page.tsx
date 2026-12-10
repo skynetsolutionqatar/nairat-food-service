@@ -6,6 +6,7 @@ import { PartnerLocalGrid } from '@/components/partners/PartnerLocalGrid';
 import { PartnerCountryGrid } from '@/components/partners/PartnerCountryGrid';
 import { Cta } from '@/components/modules/Cta';
 import { getPartners, getPartnersPageContent, getHomePageContent } from '@/sanity/lib/data';
+import { getSiteSettings } from '@/sanity/lib/siteSettings';
 
 
 export const metadata: Metadata = {
@@ -24,6 +25,7 @@ export const metadata: Metadata = {
 };
 
 export default async function ArabicPartnersPage(): Promise<React.ReactNode> {
+  const settings = await getSiteSettings();
   const homeContent = await getHomePageContent();
   const [partners, partnersContent] = await Promise.all([getPartners(), getPartnersPageContent()]);
 
@@ -33,8 +35,8 @@ export default async function ArabicPartnersPage(): Promise<React.ReactNode> {
       <PageBanner
         title={partnersContent.bannerTitleAr}
         breadcrumbs={[
-          { label: 'الرئيسية', href: '/ar' },
-          { label: 'الشركاء' },
+          { label: settings.breadcrumbs.home.ar, href: '/ar' },
+          { label: partnersContent.bannerTitleAr },
         ]}
       />
 

@@ -11,6 +11,7 @@ import { CompanyQuality } from '@/components/company/CompanyQuality';
 import { CompanyLookingAhead } from '@/components/company/CompanyLookingAhead';
 import { Cta } from '@/components/modules/Cta';
 import { getCompanyPageContent, getHomePageContent } from '@/sanity/lib/data';
+import { getSiteSettings } from '@/sanity/lib/siteSettings';
 
 
 export const metadata: Metadata = {
@@ -29,6 +30,7 @@ export const metadata: Metadata = {
 };
 
 export default async function CompanyPage() {
+  const settings = await getSiteSettings();
   const [companyContent, homeContent] = await Promise.all([getCompanyPageContent(), getHomePageContent()]);
 
   return (
@@ -37,8 +39,8 @@ export default async function CompanyPage() {
       <PageBanner
         title={companyContent.bannerTitle}
         breadcrumbs={[
-          { label: 'Home', href: '/' },
-          { label: 'Company' },
+          { label: settings.breadcrumbs.home.en, href: '/' },
+          { label: companyContent.bannerTitle },
         ]}
       />
 

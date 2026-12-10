@@ -13,7 +13,7 @@ interface CtaProps {
 
 export function Cta({ content }: CtaProps) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const { locale, dict } = useLocale();
+  const { locale } = useLocale();
   const prefix = locale === 'ar' ? '/ar' : '';
   const isAr = locale === 'ar';
 
@@ -34,8 +34,8 @@ export function Cta({ content }: CtaProps) {
     : content.ctaSubtext2;
 
   const buttonText = isAr
-    ? content.ctaButtonTextAr || dict.common.contactUs
-    : content.ctaButtonText || dict.common.contactUs;
+    ? content.ctaButtonTextAr
+    : content.ctaButtonText;
 
   useGSAP(() => {
     const container = containerRef.current;

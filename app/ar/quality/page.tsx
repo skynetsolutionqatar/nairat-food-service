@@ -7,6 +7,7 @@ import { QualityTeamInspection } from '@/components/quality/QualityTeamInspectio
 import { QualitySupplyChain } from '@/components/quality/QualitySupplyChain';
 import { Cta } from '@/components/modules/Cta';
 import { getQualityCertificates, getQualityPageContent, getHomePageContent } from '@/sanity/lib/data';
+import { getSiteSettings } from '@/sanity/lib/siteSettings';
 
 
 export const metadata: Metadata = {
@@ -25,6 +26,7 @@ export const metadata: Metadata = {
 };
 
 export default async function ArabicQualityPage(): Promise<React.ReactNode> {
+  const settings = await getSiteSettings();
   const homeContent = await getHomePageContent();
   const [certs, qualityContent] = await Promise.all([
     getQualityCertificates(),
@@ -37,8 +39,8 @@ export default async function ArabicQualityPage(): Promise<React.ReactNode> {
       <PageBanner
         title={qualityContent.bannerTitleAr}
         breadcrumbs={[
-          { label: 'الرئيسية', href: '/ar' },
-          { label: 'التوريد والجودة' },
+          { label: settings.breadcrumbs.home.ar, href: '/ar' },
+          { label: qualityContent.bannerTitleAr },
         ]}
       />
 

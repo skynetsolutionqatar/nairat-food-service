@@ -4,24 +4,18 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { CtaButton } from '@/components/ui/CtaButton';
+import { SocialIcon } from '@/components/ui/SocialIcon';
 import { useLocale } from '@/context/LocaleContext';
+import type { CompanyProfile } from '@/lib/contentTypes';
+import { localizedHref } from '@/lib/siteLinks';
+import { renderCopyright } from '@/lib/siteText';
 
-interface FooterNavLink {
-  label: string;
-  href: string;
-}
-
-export function Footer() {
-  const { locale, dict } = useLocale();
+export function Footer({ company }: { company: CompanyProfile }) {
+  const { locale, settings } = useLocale();
+  const { footer } = settings;
   const prefix = locale === 'ar' ? '/ar' : '';
-
-  const footerNavLinks: FooterNavLink[] = [
-    { label: dict.nav.company, href: `${prefix}/company` },
-    { label: dict.nav.services, href: `${prefix}/services` },
-    { label: dict.nav.quality, href: `${prefix}/quality` },
-    { label: dict.nav.partners, href: `${prefix}/partners` },
-    { label: dict.common.contactUs, href: `${prefix}/contact` },
-  ];
+  const { contact } = company;
+  const addressLine = locale === 'ar' ? `${contact.addressAr} · ${contact.poBoxAr}` : `${contact.address} · ${contact.poBox}`;
 
   return (
     <footer className="bg-white text-[#111814] pt-10 sm:pt-12 2xl:pt-16 pb-24 lg:pb-8 2xl:pb-10 border-t border-neutral-200">
@@ -49,13 +43,13 @@ export function Footer() {
           {/* Center: Bold Headline */}
           <div className="text-start md:text-center">
             <h2 className="font-display font-medium text-[20px] min-[380px]:text-[22px] min-[480px]:text-2xl sm:text-3xl lg:text-4xl text-[#111814] tracking-[-0.03em] leading-tight">
-              {dict.footer.goFreshForFuture}
+              {footer.headline[locale]}
             </h2>
           </div>
 
           {/* Right: Reusable CtaButton */}
           <div className="shrink-0 self-start md:self-auto">
-            <CtaButton href={`${prefix}/company`} text={dict.common.learnMore} />
+            <CtaButton href={localizedHref(prefix, footer.ctaPath)} text={footer.ctaLabel[locale]} />
           </div>
 
         </div>
@@ -68,37 +62,26 @@ export function Footer() {
 
           {/* Social Icons & Corporate Contact Info */}
           <div className="flex flex-wrap items-center gap-3.5 sm:gap-5">
-            <a
-              href="https://www.instagram.com/nairatshop"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-8 h-8 rounded-full border border-neutral-300 flex items-center justify-center text-neutral-800 hover:text-[#168849] hover:border-[#168849] transition-colors shrink-0"
-              aria-label="Instagram"
-            >
-              <svg
-                className="w-4 h-4 stroke-current fill-none"
-                viewBox="0 0 24 24"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
+            {footer.socialLinks.map((social) => (
+              <a
+                key={social.platform}
+                href={social.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-8 h-8 rounded-full border border-neutral-300 flex items-center justify-center text-neutral-800 hover:text-[#168849] hover:border-[#168849] transition-colors shrink-0"
+                aria-label={social.label[locale]}
               >
-                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-              </svg>
-            </a>
+                <SocialIcon platform={social.platform} />
+              </a>
+            ))}
 
             <div className="font-sans text-xs text-[#6B7280] space-y-0.5 text-start">
-              <p>
-                {locale === 'ar'
-                  ? 'شارع 37، المنطقة الصناعية، الدوحة · ص.ب 64040'
-                  : 'Street 37, Industrial Area, Doha · P.O. Box 64040'}
-              </p>
+              <p>{addressLine}</p>
               <p className="flex items-center gap-2">
-                <bdi dir="ltr">+974 4429 0400</bdi>
+                <bdi dir="ltr">{contact.phone}</bdi>
                 <span>•</span>
-                <a href="mailto:info@nairat.net" className="hover:text-[#168849] transition-colors">
-                  info@nairat.net
+                <a href={`mailto:${contact.email}`} className="hover:text-[#168849] transition-colors">
+                  {contact.email}
                 </a>
               </p>
             </div>
@@ -106,13 +89,13 @@ export function Footer() {
 
           {/* Horizontal Navigation Links */}
           <nav className="flex flex-wrap items-center justify-start lg:justify-end gap-x-4 min-[380px]:gap-x-5 sm:gap-x-7 gap-y-2 sm:gap-y-2.5">
-            {footerNavLinks.map((link) => (
+            {footer.navigation.map((link) => (
               <Link
-                key={link.label}
-                href={link.href}
+                key={link.path}
+                href={localizedHref(prefix, link.path)}
                 className="font-sans text-xs min-[380px]:text-[13px] sm:text-sm font-medium text-[#6B7280] hover:text-[#168849] transition-colors tracking-[-0.01em]"
               >
-                {link.label}
+                {link.label[locale]}
               </Link>
             ))}
           </nav>
@@ -125,24 +108,20 @@ export function Footer() {
         {/* Bottom Section: Copyright | Terms & Privacy | Credits */}
         <div className="footer-content-item flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3 sm:gap-4 text-[11px] min-[380px]:text-xs text-[#9CA3AF] font-normal text-start">
           <p className="text-start">
-            {locale === 'ar'
-              ? `حقوق النشر © ${new Date().getFullYear()} نيرات للخدمات الغذائية. جميع الحقوق محفوظة.`
-              : `Copyright © ${new Date().getFullYear()} Nairat Food Services. All rights reserved.`}
+            {renderCopyright(footer.copyright[locale], new Date().getFullYear())}
           </p>
 
           <div className="flex flex-wrap items-center gap-3 sm:gap-5 text-[#6B7280] text-start">
-            <Link href={`${prefix}/privacy`} className="hover:text-[#168849] transition-colors">
-              {dict.footer.privacyPolicy}
+            <Link href={localizedHref(prefix, '/privacy')} className="hover:text-[#168849] transition-colors">
+              {footer.privacyLabel[locale]}
             </Link>
             <span className="text-neutral-300">•</span>
-            <Link href={`${prefix}/terms`} className="hover:text-[#168849] transition-colors">
-              {dict.footer.termsOfService}
+            <Link href={localizedHref(prefix, '/terms')} className="hover:text-[#168849] transition-colors">
+              {footer.termsLabel[locale]}
             </Link>
           </div>
 
-          <p className="text-start">
-            {locale === 'ar' ? 'تصميم شركة سكاي نت سوليوشنز ذ.م.م' : 'Designed by Skynet Solutions WLL'}
-          </p>
+          {footer.designCredit && <p className="text-start">{footer.designCredit[locale]}</p>}
         </div>
 
       </div>

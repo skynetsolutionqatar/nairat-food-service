@@ -27,7 +27,7 @@ function readMessagePrefill(): string {
 
 export function ContactSection({ company, content }: ContactSectionProps): React.ReactNode {
   const sectionRef = useRef<HTMLElement>(null);
-  const { locale, dict } = useLocale();
+  const { locale } = useLocale();
   const isAr = locale === 'ar';
   const profile = company;
 

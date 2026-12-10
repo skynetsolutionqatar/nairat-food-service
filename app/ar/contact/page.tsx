@@ -5,6 +5,7 @@ import { ContactSection } from '@/components/contact/ContactSection';
 import { ContactMap } from '@/components/contact/ContactMap';
 import { Cta } from '@/components/modules/Cta';
 import { getCompanyProfile, getContactPageContent, getHomePageContent } from '@/sanity/lib/data';
+import { getSiteSettings } from '@/sanity/lib/siteSettings';
 
 
 export const metadata: Metadata = {
@@ -23,6 +24,7 @@ export const metadata: Metadata = {
 };
 
 export default async function ArabicContactPage(): Promise<React.ReactNode> {
+  const settings = await getSiteSettings();
   const homeContent = await getHomePageContent();
   const [company, contactContent] = await Promise.all([
     getCompanyProfile(),
@@ -35,8 +37,8 @@ export default async function ArabicContactPage(): Promise<React.ReactNode> {
       <PageBanner
         title={contactContent.bannerTitleAr}
         breadcrumbs={[
-          { label: 'الرئيسية', href: '/ar' },
-          { label: 'اتصل بنا' },
+          { label: settings.breadcrumbs.home.ar, href: '/ar' },
+          { label: contactContent.bannerTitleAr },
         ]}
       />
 

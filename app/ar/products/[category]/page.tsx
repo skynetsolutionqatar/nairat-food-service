@@ -6,6 +6,7 @@ import { ProductGrid } from '@/components/products/ProductGrid';
 import { Cta } from '@/components/modules/Cta';
 import { PRODUCT_CATEGORY_SLUGS, isProductCategorySlug } from '@/lib/productCategories';
 import { getProducts, getCategorySection, getHomePageContent } from '@/sanity/lib/data';
+import { getSiteSettings } from '@/sanity/lib/siteSettings';
 
 interface PageProps {
   params: Promise<{ category: string }>;
@@ -39,6 +40,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 export default async function ArabicProductCategoryPage({ params }: PageProps): Promise<React.ReactNode> {
+  const settings = await getSiteSettings();
   const homeContent = await getHomePageContent();
   const { category } = await params;
   if (!isProductCategorySlug(category)) notFound();
@@ -57,8 +59,8 @@ export default async function ArabicProductCategoryPage({ params }: PageProps): 
       <PageBanner
         title={arabicCategoryTitle}
         breadcrumbs={[
-          { label: 'الرئيسية', href: '/ar' },
-          { label: 'منتجاتنا' },
+          { label: settings.breadcrumbs.home.ar, href: '/ar' },
+          { label: settings.breadcrumbs.products.ar },
           { label: arabicCategoryTitle },
         ]}
       />

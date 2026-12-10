@@ -11,6 +11,7 @@ import { CompanyQuality } from '@/components/company/CompanyQuality';
 import { CompanyLookingAhead } from '@/components/company/CompanyLookingAhead';
 import { Cta } from '@/components/modules/Cta';
 import { getCompanyPageContent, getHomePageContent } from '@/sanity/lib/data';
+import { getSiteSettings } from '@/sanity/lib/siteSettings';
 
 
 export const metadata: Metadata = {
@@ -29,6 +30,7 @@ export const metadata: Metadata = {
 };
 
 export default async function ArabicCompanyPage() {
+  const settings = await getSiteSettings();
   const [companyContent, homeContent] = await Promise.all([getCompanyPageContent(), getHomePageContent()]);
 
   return (
@@ -37,8 +39,8 @@ export default async function ArabicCompanyPage() {
       <PageBanner
         title={companyContent.bannerTitleAr}
         breadcrumbs={[
-          { label: 'الرئيسية', href: '/ar' },
-          { label: 'الشركة' },
+          { label: settings.breadcrumbs.home.ar, href: '/ar' },
+          { label: companyContent.bannerTitleAr },
         ]}
       />
 

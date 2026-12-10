@@ -8,13 +8,14 @@ import { gsap, ScrollTrigger } from '@/lib/gsap';
 import { usePathname } from 'next/navigation';
 
 import { LocaleProvider } from '@/context/LocaleContext';
+import type { SiteSettings } from '@/lib/contentTypes';
 import { isNativeScrollRoute, shouldUseSmoothScroll } from '@/lib/smoothScroll';
 
 const LenisContext = createContext<Lenis | null>(null);
 
 export const useLenis = () => useContext(LenisContext);
 
-export function Providers({ children }: { children: React.ReactNode }) {
+export function Providers({ settings, children }: { settings: SiteSettings; children: React.ReactNode }) {
   const [lenis, setLenis] = useState<Lenis | null>(null);
   const pathname = usePathname();
   const isNativeScroll = isNativeScrollRoute(pathname);
@@ -171,7 +172,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
   }, [pathname, lenis]);
 
   return (
-    <LocaleProvider>
+    <LocaleProvider settings={settings}>
       <LenisContext.Provider value={lenis}>
         {children}
       </LenisContext.Provider>

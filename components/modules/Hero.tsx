@@ -14,22 +14,22 @@ export function Hero({ content }: HeroProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
-  const { locale, dict } = useLocale();
+  const { locale } = useLocale();
   const prefix = locale === 'ar' ? '/ar' : '';
   const isAr = locale === 'ar';
 
   const titleLine1 = isAr
-    ? (content.heroTitleLine1Ar || dict.hero.titleLine1)
-    : (content.heroTitleLine1 || dict.hero.titleLine1);
+    ? content.heroTitleLine1Ar
+    : content.heroTitleLine1;
   const titleLine2 = isAr
-    ? (content.heroTitleLine2Ar || dict.hero.titleLine2)
-    : (content.heroTitleLine2 || dict.hero.titleLine2);
+    ? content.heroTitleLine2Ar
+    : content.heroTitleLine2;
   const subtitle = isAr
-    ? (content.heroSubtitleAr || dict.hero.subtitle)
-    : (content.heroSubtitle || dict.hero.subtitle);
+    ? content.heroSubtitleAr
+    : content.heroSubtitle;
   const ctaPrimary = isAr
-    ? (content.heroCtaPrimaryAr || dict.hero.ctaPrimary)
-    : (content.heroCtaPrimary || dict.hero.ctaPrimary);
+    ? content.heroCtaPrimaryAr
+    : content.heroCtaPrimary;
 
   const desktopVideoUrl = content.heroVideoUrl;
   const mobileVideoUrl = content.heroVideoMobileUrl || desktopVideoUrl;

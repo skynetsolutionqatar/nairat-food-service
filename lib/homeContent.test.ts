@@ -24,7 +24,15 @@ const strengthFields = (prefix: string, name: string) => ({
   [`${prefix}DescriptionAr`]: `${name}-description-ar`,
 });
 
+const requiredText = Object.fromEntries(
+  ['heroTitleLine1', 'heroTitleLine2', 'heroSubtitle', 'heroCtaPrimary', 'ctaButtonText', 'servicesCtaText'].flatMap((name) => [
+    [name, `${name}-en`],
+    [`${name}Ar`, `${name}-ar`],
+  ]),
+);
+
 const homeDocument = (overrides: Record<string, unknown> = {}) => ({
+  ...requiredText,
   strengthsImage: { _type: 'image', asset: { _ref: 'image-abc123-100x100-jpg', _type: 'reference' } },
   productRails: [
     {

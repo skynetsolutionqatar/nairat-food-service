@@ -2,28 +2,21 @@
 
 import React, { createContext, useContext, useEffect } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
-import { Locale, Dictionary } from '@/lib/i18n/types';
-import { getDictionary } from '@/lib/i18n/getDictionary';
+import type { SiteSettings } from '@/lib/contentTypes';
+
+export type Locale = 'en' | 'ar';
 
 interface LocaleContextType {
   locale: Locale;
   isRTL: boolean;
-  dict: Dictionary;
+  settings: SiteSettings;
   setLocale: (locale: Locale) => void;
   toggleLanguage: () => void;
 }
 
-const defaultDict = getDictionary('en');
+const LocaleContext = createContext<LocaleContextType | null>(null);
 
-const LocaleContext = createContext<LocaleContextType>({
-  locale: 'en',
-  isRTL: false,
-  dict: defaultDict,
-  setLocale: () => {},
-  toggleLanguage: () => {},
-});
-
-export function LocaleProvider({ children }: { children: React.ReactNode }) {
+export function LocaleProvider({ settings, children }: { settings: SiteSettings; children: React.ReactNode }) {
   const pathname = usePathname() || '/';
   const router = useRouter();
 
@@ -60,14 +53,17 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  const dict = getDictionary(locale);
   const isRTL = locale === 'ar';
 
   return (
-    <LocaleContext.Provider value={{ locale, isRTL, dict, setLocale, toggleLanguage }}>
+    <LocaleContext.Provider value={{ locale, isRTL, settings, setLocale, toggleLanguage }}>
       {children}
     </LocaleContext.Provider>
   );
 }
 
-export const useLocale = () => useContext(LocaleContext);
+export function useLocale(): LocaleContextType {
+  const context = useContext(LocaleContext);
+  if (!context) throw new Error('useLocale must be used inside LocaleProvider');
+  return context;
+}

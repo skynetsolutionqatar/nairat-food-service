@@ -45,7 +45,7 @@ function ServiceCardLink({ service, href }: { service: HomeServiceCard; href: st
 
 export function Services({ content }: ServicesProps) {
   const containerRef = useRef<HTMLElement>(null);
-  const { locale, dict } = useLocale();
+  const { locale } = useLocale();
   const isAr = locale === 'ar';
   const servicesHref = isAr ? '/ar/services' : '/services';
 
@@ -66,7 +66,7 @@ export function Services({ content }: ServicesProps) {
           title={<MarkedText text={title} phrase={accentPhrases} as={Accent} />}
           action={
             <CtaButton href={servicesHref} variant="light">
-              {(isAr ? content.servicesCtaTextAr : content.servicesCtaText) || dict.common.allServices}
+              {(isAr ? content.servicesCtaTextAr : content.servicesCtaText)}
             </CtaButton>
           }
           itemClassName="service-header-item"
