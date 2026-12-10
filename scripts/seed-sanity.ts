@@ -244,12 +244,12 @@ const servicesSeedData = [
         ar: 'عمليات إمداد عبر التوصيل المباشر (Cross-dock) مهيأة للمتاجر المظلمة',
       },
       {
-        en: 'Pack-to-order produce calibrated to online grocery consumer app SKUs',
-        ar: 'تعبئة حسب الطلب مطابقة لتطبيقات توصيل البقالة والمواصفات الاستهلاكية',
+        en: 'Packed to order in each platform\'s product sizes',
+        ar: 'تعبئة حسب الطلب وفق أحجام منتجات كل منصة',
       },
       {
-        en: 'Dynamic weekly price schedules, rapid fulfillment cycles & off-peak dispatch',
-        ar: 'قوائم تسعير أسبوعية ديناميكية، ودورات توريد سريعة وشحنات ليلية',
+        en: 'Weekly price lists, short lead times and early-morning dispatch',
+        ar: 'قوائم أسعار أسبوعية، ومهل تسليم قصيرة، وإرسال مبكر في الصباح',
       },
     ],
   },

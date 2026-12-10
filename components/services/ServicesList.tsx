@@ -117,13 +117,13 @@ export function ServicesList({ services }: ServicesListProps = {}): React.ReactN
         locale === 'ar'
           ? [
               'عمليات إمداد عبر التوصيل المباشر (Cross-dock) مهيأة للمتاجر المظلمة',
-              'تعبئة حسب الطلب مطابقة لتطبيقات توصيل البقالة والمواصفات الاستهلاكية',
-              'قوائم تسعير أسبوعية ديناميكية، ودورات توريد سريعة وشحنات ليلية',
+              'تعبئة حسب الطلب وفق أحجام منتجات كل منصة',
+              'قوائم أسعار أسبوعية، ومهل تسليم قصيرة، وإرسال مبكر في الصباح',
             ]
           : [
               'Agile cross-dock fulfillment engineered for micro-fulfillment & dark stores',
-              'Pack-to-order produce calibrated to online grocery consumer app SKUs',
-              'Dynamic weekly price schedules, rapid fulfillment cycles & off-peak dispatch',
+              'Packed to order in each platform\'s product sizes',
+              'Weekly price lists, short lead times and early-morning dispatch',
             ],
       actionText: locale === 'ar' ? 'تواصل لخدمات التجارة السريعة' : 'Connect for Q-Commerce',
       actionHref: `${prefix}/contact?subject=qcommerce`,
