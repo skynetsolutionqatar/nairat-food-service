@@ -21,7 +21,14 @@ import {
   PRIVACY_PAGE_QUERY,
   TERMS_PAGE_QUERY,
 } from './queries';
-import type { CompanyProfile, InfraMetric, PartnerItem, ProductItem } from '@/lib/contentTypes';
+import type {
+  CompanyProfile,
+  InfraMetric,
+  PartnerItem,
+  ProductItem,
+  ProductRail,
+  StrengthCardContent,
+} from '@/lib/contentTypes';
 import type { HomeServiceCard } from '@/lib/homeServiceCards';
 import { resolveHomeServiceCards } from '@/lib/homeServiceCards';
 import { resolveImageAlt, type LocalizedText } from '@/lib/imageAlt';
@@ -104,12 +111,43 @@ function toPartnerItem(doc: SanityDocument): PartnerItem {
   };
 }
 
+const STRENGTH_CARDS = [
+  ['chiller-rooms', 'strengthsChiller'],
+  ['warehouse', 'strengthsWarehouse'],
+  ['fleet', 'strengthsFleet'],
+  ['sourced-origin', 'strengthsOrigin'],
+] as const;
+
+function toStrengthCard(
+  data: SanityDocument,
+  id: StrengthCardContent['id'],
+  prefix: string,
+): StrengthCardContent {
+  const localized = (field: string) => ({ en: data[`${prefix}${field}`], ar: data[`${prefix}${field}Ar`] });
+  return {
+    id,
+    figure: localized('Figure'),
+    title: localized('Title'),
+    highlight: localized('Highlight'),
+    description: localized('Description'),
+  };
+}
+
+function toProductRail(rail: SanityDocument): ProductRail {
+  return {
+    slug: rail.category,
+    label: { en: rail.label, ar: rail.labelAr || rail.label },
+    tone: rail.tone === 'forest' ? 'forest' : 'green',
+    products: (rail.products ?? []).filter(Boolean).map(toProductItem),
+  };
+}
+
 /** Fetch the company profile. */
 export async function getCompanyProfile(): Promise<CompanyProfile> {
   const data = requireFields(
     'companyProfile',
     await fetchDocument<SanityDocument>('companyProfile', COMPANY_PROFILE_QUERY, {}, ['company']),
-    ['name', 'phone', 'email', 'address', 'poBox', 'warehouseArea'],
+    ['name', 'phone', 'email', 'address', 'poBox', 'warehouseArea', 'whatsapp'],
   );
   return {
     name: data.name,
@@ -126,6 +164,7 @@ export async function getCompanyProfile(): Promise<CompanyProfile> {
     originCountriesGlobal: data.originCountriesGlobal,
     certifications: data.certifications ?? [],
     certifiedScope: data.certifiedScope,
+    whatsapp: data.whatsapp,
     contact: { address: data.address, poBox: data.poBox, phone: data.phone, email: data.email },
   };
 }
@@ -221,31 +260,9 @@ export interface HomePageContent {
   strengthsTitleAr: string;
   strengthsLead: string;
   strengthsLeadAr: string;
-  strengthsChillerTitle: string;
-  strengthsChillerTitleAr: string;
-  strengthsWarehouseTitle: string;
-  strengthsWarehouseTitleAr: string;
-  strengthsFleetTitle: string;
-  strengthsFleetTitleAr: string;
-  strengthsOriginTitle: string;
-  strengthsOriginTitleAr: string;
-  strengthsChillerFigure?: string;
-  strengthsChillerFigureAr?: string;
-  strengthsChillerHighlight?: string;
-  strengthsChillerHighlightAr?: string;
-  strengthsWarehouseFigure?: string;
-  strengthsWarehouseFigureAr?: string;
-  strengthsWarehouseHighlight?: string;
-  strengthsWarehouseHighlightAr?: string;
-  strengthsFleetFigure?: string;
-  strengthsFleetFigureAr?: string;
-  strengthsFleetHighlight?: string;
-  strengthsFleetHighlightAr?: string;
-  strengthsOriginFigure?: string;
-  strengthsOriginFigureAr?: string;
-  strengthsOriginHighlight?: string;
-  strengthsOriginHighlightAr?: string;
   strengthsImageUrl: string;
+  strengthsCards: StrengthCardContent[];
+  productRails: ProductRail[];
   servicesEyebrow: string;
   servicesEyebrowAr: string;
   servicesTitle: string;
@@ -291,7 +308,7 @@ export async function getHomePageContent(): Promise<HomePageContent> {
   const data = requireFields(
     'homePage',
     await fetchDocument<SanityDocument>('homePage', HOME_PAGE_QUERY, {}, ['homePage']),
-    ['strengthsImageUrl'],
+    ['strengthsImageUrl', 'productRails', 'strengthsChillerDescription', 'strengthsWarehouseDescription', 'strengthsFleetDescription', 'strengthsOriginDescription', 'strengthsChillerDescriptionAr', 'strengthsWarehouseDescriptionAr', 'strengthsFleetDescriptionAr', 'strengthsOriginDescriptionAr'],
   );
   return {
     heroTitleLine1: data.heroTitleLine1,
@@ -336,31 +353,9 @@ export async function getHomePageContent(): Promise<HomePageContent> {
     strengthsTitleAr: data.strengthsTitleAr,
     strengthsLead: data.strengthsLead,
     strengthsLeadAr: data.strengthsLeadAr,
-    strengthsChillerTitle: data.strengthsChillerTitle,
-    strengthsChillerTitleAr: data.strengthsChillerTitleAr,
-    strengthsWarehouseTitle: data.strengthsWarehouseTitle,
-    strengthsWarehouseTitleAr: data.strengthsWarehouseTitleAr,
-    strengthsFleetTitle: data.strengthsFleetTitle,
-    strengthsFleetTitleAr: data.strengthsFleetTitleAr,
-    strengthsOriginTitle: data.strengthsOriginTitle,
-    strengthsOriginTitleAr: data.strengthsOriginTitleAr,
-    strengthsChillerFigure: data.strengthsChillerFigure,
-    strengthsChillerFigureAr: data.strengthsChillerFigureAr,
-    strengthsChillerHighlight: data.strengthsChillerHighlight,
-    strengthsChillerHighlightAr: data.strengthsChillerHighlightAr,
-    strengthsWarehouseFigure: data.strengthsWarehouseFigure,
-    strengthsWarehouseFigureAr: data.strengthsWarehouseFigureAr,
-    strengthsWarehouseHighlight: data.strengthsWarehouseHighlight,
-    strengthsWarehouseHighlightAr: data.strengthsWarehouseHighlightAr,
-    strengthsFleetFigure: data.strengthsFleetFigure,
-    strengthsFleetFigureAr: data.strengthsFleetFigureAr,
-    strengthsFleetHighlight: data.strengthsFleetHighlight,
-    strengthsFleetHighlightAr: data.strengthsFleetHighlightAr,
-    strengthsOriginFigure: data.strengthsOriginFigure,
-    strengthsOriginFigureAr: data.strengthsOriginFigureAr,
-    strengthsOriginHighlight: data.strengthsOriginHighlight,
-    strengthsOriginHighlightAr: data.strengthsOriginHighlightAr,
     strengthsImageUrl: data.strengthsImageUrl,
+    strengthsCards: STRENGTH_CARDS.map(([id, prefix]) => toStrengthCard(data, id, prefix)),
+    productRails: data.productRails.map(toProductRail),
     servicesEyebrow: data.servicesEyebrow,
     servicesEyebrowAr: data.servicesEyebrowAr,
     servicesTitle: data.servicesTitle,

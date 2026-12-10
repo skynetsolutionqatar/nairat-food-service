@@ -1,4 +1,21 @@
+import type { LocalizedText } from './imageAlt';
+
 /** Shapes of content records the site renders. The values come from Sanity. */
+
+export interface ProductRail {
+  slug: string;
+  label: LocalizedText;
+  tone: 'green' | 'forest';
+  products: ProductItem[];
+}
+
+export interface StrengthCardContent {
+  id: 'chiller-rooms' | 'warehouse' | 'fleet' | 'sourced-origin';
+  figure: LocalizedText;
+  title: LocalizedText;
+  highlight: LocalizedText;
+  description: LocalizedText;
+}
 
 export interface ProductItem {
   id: string;
@@ -44,6 +61,7 @@ export interface CompanyProfile {
   originCountriesGlobal: string;
   certifications: string[];
   certifiedScope: string;
+  whatsapp: string;
   contact: {
     address: string;
     poBox: string;

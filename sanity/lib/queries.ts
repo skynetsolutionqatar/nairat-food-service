@@ -110,9 +110,10 @@ export const QUALITY_CERTS_QUERY = defineQuery(`
 `);
 
 export const COMPANY_PROFILE_QUERY = defineQuery(`
-  *[_type == "companyProfile"][0] {
+  *[_id == "companyProfile-singleton"][0] {
     _id,
     name,
+    whatsapp,
     legalName,
     establishedYear,
     productLinesCount,
@@ -191,6 +192,14 @@ export const HOME_PAGE_QUERY = defineQuery(`
     strengthsChillerFigureAr,
     strengthsChillerHighlight,
     strengthsChillerHighlightAr,
+    strengthsChillerDescription,
+    strengthsChillerDescriptionAr,
+    strengthsWarehouseDescription,
+    strengthsWarehouseDescriptionAr,
+    strengthsFleetDescription,
+    strengthsFleetDescriptionAr,
+    strengthsOriginDescription,
+    strengthsOriginDescriptionAr,
     strengthsWarehouseFigure,
     strengthsWarehouseFigureAr,
     strengthsWarehouseHighlight,
@@ -210,6 +219,7 @@ export const HOME_PAGE_QUERY = defineQuery(`
     servicesTitleAr,
     servicesCtaText,
     servicesCtaTextAr,
+    "productRails": productRails[]{ _key, category, label, labelAr, tone, "products": products[]->{ _id, name, nameAr, "slug": coalesce(slug.current, _id), variety, origin, temp, description, image } },
     "servicesCards": servicesCards[]{ title, titleAr, description, descriptionAr, "imageUrl": image.asset->url },
     productsEyebrow,
     productsEyebrowAr,

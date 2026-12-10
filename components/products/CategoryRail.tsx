@@ -5,8 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import { useLocale } from '@/context/LocaleContext';
-import type { ProductItem } from '@/lib/contentTypes';
-import type { ProductRail } from '@/data/homeProductRails';
+import type { ProductItem, ProductRail } from '@/lib/contentTypes';
 
 const toneStyles: Record<ProductRail['tone'], string> = {
   green: 'bg-nairat-green hover:bg-nairat-green-deep',

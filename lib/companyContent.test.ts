@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { resolveImageAlt, toSanityAlt } from './imageAlt';
+import { resolveImageAlt } from './imageAlt';
 import { splitAroundPhrase } from './splitAroundPhrase';
 
 const fallback = { en: 'Local alt', ar: 'نص بديل' };
@@ -31,6 +31,3 @@ test('returns null when the phrase is missing', () => {
   assert.equal(splitAroundPhrase('Plain heading', ''), null);
 });
 
-test('alt text maps to Sanity sub-fields', () => {
-  assert.deepEqual(toSanityAlt(fallback), { alt: 'Local alt', altAr: 'نص بديل' });
-});

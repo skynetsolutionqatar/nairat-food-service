@@ -25,14 +25,13 @@ export const metadata: Metadata = {
   },
 };
 
-import { getPartners, getCompanyProfile, getHomePageContent } from '@/sanity/lib/data';
+import { getPartners, getHomePageContent } from '@/sanity/lib/data';
 
 export const revalidate = 60;
 
 export default async function ArabicHomePage() {
-  const [featuredPartners, company, homeContent] = await Promise.all([
+  const [featuredPartners, homeContent] = await Promise.all([
     getPartners(true),
-    getCompanyProfile(),
     getHomePageContent(),
   ]);
 
@@ -41,7 +40,7 @@ export default async function ArabicHomePage() {
       <Hero content={homeContent} />
       <Partners partners={featuredPartners} content={homeContent} />
       <WhoWeAre content={homeContent} />
-      <Strengths company={company} content={homeContent} />
+      <Strengths content={homeContent} />
       <Services content={homeContent} />
       <Products content={homeContent} />
       <SourcingMap content={homeContent} />

@@ -2,20 +2,26 @@
 
 import React, { useRef } from 'react';
 import Image from 'next/image';
+import { Globe, Refrigerator, Truck, Warehouse, type LucideIcon } from 'lucide-react';
 import { CountUp } from '@/components/ui/CountUp';
 import { FeatureCard } from '@/components/ui/FeatureCard';
 import { MarkedText } from '@/components/ui/Highlight';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { useLocale } from '@/context/LocaleContext';
-import { strengthDefinitions, StrengthDefinition } from '@/data/strengths';
-import type { CompanyProfile } from '@/lib/contentTypes';
+import type { StrengthCardContent } from '@/lib/contentTypes';
 import { useSectionReveal } from '@/lib/useSectionReveal';
 import type { HomePageContent } from '@/sanity/lib/data';
 
 interface StrengthsProps {
-  company: CompanyProfile;
   content: HomePageContent;
 }
+
+const STRENGTH_ICONS: Record<StrengthCardContent['id'], LucideIcon> = {
+  'chiller-rooms': Refrigerator,
+  warehouse: Warehouse,
+  fleet: Truck,
+  'sourced-origin': Globe,
+};
 
 const copy = {
   en: {
@@ -34,34 +40,27 @@ const copy = {
   },
 };
 
-interface StrengthCardProps {
-  strength: StrengthDefinition;
-  profile: CompanyProfile;
-  content: HomePageContent;
-}
-
-function StrengthCard({ strength, profile, content }: StrengthCardProps) {
+function StrengthCard({ card }: { card: StrengthCardContent }) {
   const { locale } = useLocale();
-  const Icon = strength.icon;
+  const Icon = STRENGTH_ICONS[card.id];
 
   return (
     <FeatureCard className="strength-card-item items-center text-center">
       <Icon className="w-11 h-11 text-nairat-green" strokeWidth={1.6} aria-hidden="true" />
       <p className="font-sans font-bold text-[40px] leading-none tracking-[-0.02em] tabular-nums">
-        <CountUp value={strength.figure(profile, content)[locale]} />
+        <CountUp value={card.figure[locale]} />
       </p>
       <h3 className="font-sans font-bold text-[17px] leading-[1.35]">
-        <MarkedText text={strength.title(content)[locale]} phrase={strength.highlight(content)[locale]} />
+        <MarkedText text={card.title[locale]} phrase={card.highlight[locale]} />
       </h3>
-      <p className="font-sans text-sm leading-[1.6] text-ink-muted">{strength.description[locale]}</p>
+      <p className="font-sans text-sm leading-[1.6] text-ink-muted">{card.description[locale]}</p>
     </FeatureCard>
   );
 }
 
-export function Strengths({ company, content }: StrengthsProps) {
+export function Strengths({ content }: StrengthsProps) {
   const containerRef = useRef<HTMLElement>(null);
   const { locale } = useLocale();
-  const profile = company;
   const text = copy[locale];
   const eyebrow = (locale === 'ar' ? content.strengthsEyebrowAr : content.strengthsEyebrow) || text.eyebrow;
   const lead = (locale === 'ar' ? content.strengthsLeadAr : content.strengthsLead) || text.lead;
@@ -81,8 +80,8 @@ export function Strengths({ company, content }: StrengthsProps) {
         />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {strengthDefinitions.map((strength) => (
-            <StrengthCard key={strength.id} strength={strength} profile={profile} content={content} />
+          {content.strengthsCards.map((card) => (
+            <StrengthCard key={card.id} card={card} />
           ))}
         </div>
 

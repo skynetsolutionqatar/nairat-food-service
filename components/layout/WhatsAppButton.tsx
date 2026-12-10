@@ -3,7 +3,6 @@
 import { usePathname } from 'next/navigation';
 
 import { useLocale } from '@/context/LocaleContext';
-import { siteConfig } from '@/lib/config/site';
 import { whatsappChatUrl } from '@/lib/whatsapp';
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon';
 
@@ -13,7 +12,7 @@ const labels = {
 };
 
 /** Floating click-to-chat button shown on every public page. */
-export function WhatsAppButton() {
+export function WhatsAppButton({ phone }: { phone: string }) {
   const pathname = usePathname() ?? '/';
   const { locale } = useLocale();
 
@@ -21,7 +20,7 @@ export function WhatsAppButton() {
 
   return (
     <a
-      href={whatsappChatUrl(siteConfig.contact.whatsapp)}
+      href={whatsappChatUrl(phone)}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={labels[locale]}

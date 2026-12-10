@@ -1,12 +1,13 @@
 'use client';
 
-import React, { useRef } from 'react';
+import React, { useMemo, useRef } from 'react';
 import { CategoryRail } from '@/components/products/CategoryRail';
 import { MarkedText } from '@/components/ui/Highlight';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { cn } from '@/lib/utils';
 import { useLocale } from '@/context/LocaleContext';
-import { homeProductSlides, ProductRail } from '@/data/homeProductRails';
+import type { ProductRail } from '@/lib/contentTypes';
+import { groupIntoSlides } from '@/lib/homeProductSlides';
 import { useAutoRotate } from '@/lib/useAutoRotate';
 import { useSectionReveal } from '@/lib/useSectionReveal';
 import { useSwipe } from '@/lib/useSwipe';
@@ -16,6 +17,7 @@ const highlightPhrases = ['Around the World.', 'جميع أنحاء العالم
 const ROTATE_INTERVAL_MS = 5500;
 
 interface SlidePagerProps {
+  slides: ProductRail[][];
   activeIndex: number;
   onSelect: (index: number) => void;
 }
@@ -24,12 +26,12 @@ function slideName(slide: ProductRail[], locale: 'en' | 'ar'): string {
   return slide.map((rail) => rail.label[locale]).join(locale === 'ar' ? ' و' : ' and ');
 }
 
-function SlidePager({ activeIndex, onSelect }: SlidePagerProps) {
+function SlidePager({ slides, activeIndex, onSelect }: SlidePagerProps) {
   const { locale } = useLocale();
 
   return (
     <div className="product-header-item flex justify-center gap-1 mb-4 sm:mb-8">
-      {homeProductSlides.map((slide, index) => (
+      {slides.map((slide, index) => (
         <button
           key={slide[0].slug}
           type="button"
@@ -54,14 +56,15 @@ export function Products({ content }: { content: HomePageContent }) {
   const containerRef = useRef<HTMLElement>(null);
   const { locale } = useLocale();
   const isAr = locale === 'ar';
+  const slides = useMemo(() => groupIntoSlides(content.productRails), [content.productRails]);
   const { index, fading, goTo, setPaused } = useAutoRotate({
-    count: homeProductSlides.length,
+    count: slides.length,
     intervalMs: ROTATE_INTERVAL_MS,
     containerRef,
   });
 
   // Swiping towards the reading direction's end shows the next slide.
-  const slideCount = homeProductSlides.length;
+  const slideCount = slides.length;
   const swipeHandlers = useSwipe((direction) => {
     const step = (direction === -1) === !isAr ? 1 : -1;
     goTo((current) => (current + step + slideCount) % slideCount);
@@ -84,7 +87,7 @@ export function Products({ content }: { content: HomePageContent }) {
         className="max-w-[1200px] mx-auto px-4 sm:px-6 mb-4 sm:mb-6"
       />
 
-      <SlidePager activeIndex={index} onSelect={goTo} />
+      <SlidePager slides={slides} activeIndex={index} onSelect={goTo} />
 
       {/* Rotation pauses while the pointer or keyboard focus is on the rails; touch devices can swipe */}
       <div
@@ -95,7 +98,7 @@ export function Products({ content }: { content: HomePageContent }) {
         onBlur={() => setPaused(false)}
         {...swipeHandlers}
       >
-        {homeProductSlides[index].map((rail) => (
+        {slides[index].map((rail) => (
           <CategoryRail key={rail.slug} rail={rail} />
         ))}
       </div>

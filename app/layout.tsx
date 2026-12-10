@@ -33,6 +33,7 @@ import { Providers } from "./providers";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
+import { getCompanyProfile } from "@/sanity/lib/data";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://nairatfoodservices.com"),
@@ -67,7 +68,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const company = await getCompanyProfile();
+
   return (
     <html
       lang="en"
@@ -78,7 +81,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Navbar />
           <main className="flex-grow">{children}</main>
           <Footer />
-          <WhatsAppButton />
+          <WhatsAppButton phone={company.whatsapp} />
         </Providers>
       </body>
     </html>

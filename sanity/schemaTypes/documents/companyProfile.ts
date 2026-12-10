@@ -104,6 +104,13 @@ export const companyProfile = defineType({
       initialValue: 'info@nairat.net',
     }),
     defineField({
+      name: 'whatsapp',
+      title: 'WhatsApp Number',
+      description: 'International format, for example +974 5000 0000. Used by the chat button on every page.',
+      type: 'string',
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
       name: 'address',
       title: 'Physical Address',
       type: 'string',

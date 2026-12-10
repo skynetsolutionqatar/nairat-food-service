@@ -19,7 +19,3 @@ export function resolveImageAlt(
   };
 }
 
-/** The `alt` / `altAr` sub-fields Sanity stores for a localized alt text. */
-export function toSanityAlt(text: LocalizedText) {
-  return { alt: text.en, altAr: text.ar };
-}
