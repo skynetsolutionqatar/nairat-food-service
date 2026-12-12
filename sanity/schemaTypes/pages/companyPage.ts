@@ -15,6 +15,7 @@ export const companyPage = defineType({
     { name: 'team', title: '7. Dedicated Team Section', options: { collapsible: true, collapsed: true } },
     { name: 'quality', title: '8. Quality & Food Safety Section', options: { collapsible: true, collapsed: true } },
     { name: 'lookingAhead', title: '9. Looking Ahead Section', options: { collapsible: true, collapsed: true } },
+    { name: 'profile', title: '10. Company Profile Download (English page)', options: { collapsible: true, collapsed: false } },
   ],
   fields: [
     // ==========================================
@@ -885,6 +886,37 @@ export const companyPage = defineType({
       type: 'string',
       fieldset: 'lookingAhead',
       initialValue: 'نشط 24/7',
+    }),
+
+    // ==========================================
+    // --- 10. COMPANY PROFILE DOWNLOAD ---
+    // ==========================================
+    defineField({
+      name: 'profilePdf',
+      title: 'Company Profile (PDF)',
+      description: 'Shown as a download button on the English Company page. Remove the file to hide the button. Keep it under 10 MB.',
+      type: 'file',
+      options: { accept: 'application/pdf' },
+      fieldset: 'profile',
+    }),
+    defineField({
+      name: 'profileTabLabel',
+      title: 'Side Tab Text',
+      description: 'Shown on the tab at the edge of the page before a visitor hovers over it.',
+      type: 'string',
+      fieldset: 'profile',
+      initialValue: 'Company Profile',
+    }),
+    defineField({
+      name: 'profileDownloadLabel',
+      title: 'Button Label',
+      type: 'string',
+      fieldset: 'profile',
+      initialValue: 'Download Company Profile',
+      validation: (rule) =>
+        rule.custom((label, context) =>
+          context.document?.profilePdf && !label ? 'Add a button label, or the PDF will not be shown.' : true,
+        ),
     }),
   ],
   preview: {

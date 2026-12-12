@@ -3,6 +3,7 @@ import { requireFields, requireItemFields } from './contentGuards';
 import { requiredFieldsFor } from './requiredFields';
 import { CONTACT_FORM_LABELS, type ContactFormLabelName } from '@/lib/contactFormLabels';
 import { urlForImage } from './image';
+import { resolveProfileDownload, type ProfileDownload } from '@/lib/profileDownload';
 import { compressedImageUrl } from '@/lib/compressedImageUrl';
 import {
   PRODUCTS_QUERY,
@@ -414,6 +415,7 @@ export async function getHomePageContent(): Promise<HomePageContent> {
 export interface CompanyPageContent {
   bannerTitle: string;
   bannerTitleAr: string;
+  profileDownload: ProfileDownload | null;
 
   deliveringEyebrow: string;
   deliveringEyebrowAr: string;
@@ -546,6 +548,7 @@ export async function getCompanyPageContent(): Promise<CompanyPageContent> {
   return {
     bannerTitle: data.bannerTitle,
     bannerTitleAr: data.bannerTitleAr,
+    profileDownload: resolveProfileDownload(data.profilePdf, data.profileDownloadLabel, data.profileTabLabel),
 
     deliveringEyebrow: data.deliveringEyebrow,
     deliveringEyebrowAr: data.deliveringEyebrowAr,

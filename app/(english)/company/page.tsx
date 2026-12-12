@@ -13,6 +13,7 @@ import { Cta } from '@/components/modules/Cta';
 import { getCompanyPageContent, getHomePageContent } from '@/sanity/lib/data';
 import { getSiteSettings } from '@/sanity/lib/siteSettings';
 import { withPageAddress } from '@/lib/pageMetadata';
+import { CompanyProfileDownload } from '@/components/company/CompanyProfileDownload';
 
 
 export const metadata: Metadata = withPageAddress('/company', {
@@ -68,6 +69,8 @@ export default async function CompanyPage() {
 
       {/* 8. Looking Ahead (Feature Card: Content & Ambition on Left, Image on Right) */}
       <CompanyLookingAhead content={companyContent} />
+
+      <CompanyProfileDownload download={companyContent.profileDownload} />
 
       {/* 9. Final CTA (Home Page Parallax Banner & Drawer Form) */}
       <Cta content={homeContent} />
