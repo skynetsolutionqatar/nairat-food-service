@@ -1,6 +1,4 @@
-import { RefObject, useCallback, useEffect, useState } from 'react';
-
-const FADE_MS = 200;
+import { RefObject, useEffect, useState } from 'react';
 
 interface AutoRotateOptions {
   count: number;
@@ -25,31 +23,22 @@ function useInView(containerRef: RefObject<HTMLElement | null>): boolean {
 }
 
 /**
- * Steps through `count` slides on a timer, fading between them.
+ * Steps through `count` slides on a timer, leaving the transition to the caller.
  * Pauses while off screen or while `setPaused(true)` is in effect, and never
  * starts for visitors who prefer reduced motion (they still get `goTo`).
  */
 export function useAutoRotate({ count, intervalMs, containerRef }: AutoRotateOptions) {
   const [index, setIndex] = useState(0);
-  const [fading, setFading] = useState(false);
   const [paused, setPaused] = useState(false);
   const inView = useInView(containerRef);
-
-  const goTo = useCallback((next: number | ((current: number) => number)) => {
-    setFading(true);
-    window.setTimeout(() => {
-      setIndex(next);
-      setFading(false);
-    }, FADE_MS);
-  }, []);
 
   useEffect(() => {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (paused || !inView || count < 2 || reducedMotion) return;
 
-    const timer = window.setInterval(() => goTo((current) => (current + 1) % count), intervalMs);
+    const timer = window.setInterval(() => setIndex((current) => (current + 1) % count), intervalMs);
     return () => window.clearInterval(timer);
-  }, [paused, inView, count, intervalMs, goTo]);
+  }, [paused, inView, count, intervalMs]);
 
-  return { index, fading, goTo, setPaused };
+  return { index, goTo: setIndex, setPaused };
 }

@@ -57,7 +57,7 @@ export function Products({ content }: { content: HomePageContent }) {
   const { locale } = useLocale();
   const isAr = locale === 'ar';
   const slides = useMemo(() => groupIntoSlides(content.productRails), [content.productRails]);
-  const { index, fading, goTo, setPaused } = useAutoRotate({
+  const { index, goTo, setPaused } = useAutoRotate({
     count: slides.length,
     intervalMs: ROTATE_INTERVAL_MS,
     containerRef,
@@ -90,16 +90,28 @@ export function Products({ content }: { content: HomePageContent }) {
       <SlidePager slides={slides} activeIndex={index} onSelect={goTo} />
 
       {/* Rotation pauses while the pointer or keyboard focus is on the rails; touch devices can swipe */}
+      {/* All slides share one grid cell, so they crossfade with their photos already loaded */}
       <div
-        className={cn('transition-opacity duration-200 motion-reduce:transition-none', fading ? 'opacity-0' : 'opacity-100')}
+        className="grid"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
         onFocus={() => setPaused(true)}
         onBlur={() => setPaused(false)}
         {...swipeHandlers}
       >
-        {slides[index].map((rail) => (
-          <CategoryRail key={rail.slug} rail={rail} />
+        {slides.map((slide, slideIndex) => (
+          <div
+            key={slide[0].slug}
+            inert={slideIndex !== index}
+            className={cn(
+              '[grid-area:1/1] min-w-0 transition-[opacity,visibility] duration-700 ease-in-out motion-reduce:transition-none',
+              slideIndex === index ? 'visible opacity-100' : 'invisible opacity-0'
+            )}
+          >
+            {slide.map((rail) => (
+              <CategoryRail key={rail.slug} rail={rail} />
+            ))}
+          </div>
         ))}
       </div>
     </section>

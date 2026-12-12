@@ -22,7 +22,7 @@ function RailTile({ product, phoneHidden }: { product: ProductItem; phoneHidden:
   return (
     <li
       className={cn(
-        'product-rail-item group relative h-[clamp(170px,52vw,240px)] sm:h-[240px] md:h-[280px] lg:h-[360px] 2xl:h-[clamp(400px,22vw,520px)] overflow-hidden bg-forest',
+        'product-rail-item group relative h-[clamp(170px,52vw,240px)] sm:h-auto sm:aspect-square md:aspect-[3/4] xl:aspect-auto xl:h-[360px] 2xl:h-[clamp(400px,22vw,520px)] overflow-hidden bg-forest',
         phoneHidden && 'hidden sm:block'
       )}
     >
