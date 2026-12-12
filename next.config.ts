@@ -33,6 +33,7 @@ const nextConfig: NextConfig = {
     ],
   },
   experimental: {
+    globalNotFound: true,
     optimizePackageImports: ['lucide-react', 'gsap', '@gsap/react', 'lenis'],
   },
   async headers() {

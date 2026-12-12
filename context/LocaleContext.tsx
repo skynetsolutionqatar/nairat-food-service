@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useContext, useEffect } from 'react';
+import React, { createContext, useContext } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import type { SiteSettings } from '@/lib/contentTypes';
 
@@ -16,18 +16,16 @@ interface LocaleContextType {
 
 const LocaleContext = createContext<LocaleContextType | null>(null);
 
-export function LocaleProvider({ settings, children }: { settings: SiteSettings; children: React.ReactNode }) {
+interface LocaleProviderProps {
+  locale: Locale;
+  settings: SiteSettings;
+  children: React.ReactNode;
+}
+
+/** The locale comes from the root layout. Changing it loads the other language's document. */
+export function LocaleProvider({ locale, settings, children }: LocaleProviderProps) {
   const pathname = usePathname() || '/';
   const router = useRouter();
-
-  // The locale is derived from the URL, so it is computed rather than stored.
-  const locale: Locale = pathname.startsWith('/ar') ? 'ar' : 'en';
-
-  // Keep the <html> lang and dir attributes in sync with the route.
-  useEffect(() => {
-    document.documentElement.lang = locale;
-    document.documentElement.dir = locale === 'ar' ? 'rtl' : 'ltr';
-  }, [locale]);
 
   const setLocale = (newLocale: Locale) => {
     if (newLocale === locale) return;
