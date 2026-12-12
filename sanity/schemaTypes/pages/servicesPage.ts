@@ -1,13 +1,16 @@
 import { defineField, defineType } from 'sanity';
+import { seoFields, seoFieldset } from '../seoFields';
 
 export const servicesPage = defineType({
   name: 'servicesPage',
   title: 'Services Page Sections',
   type: 'document',
   fieldsets: [
+    seoFieldset,
     { name: 'banner', title: '1. Page Banner', options: { collapsible: true, collapsed: false } },
   ],
   fields: [
+    ...seoFields,
     // --- 1. BANNER ---
     defineField({
       name: 'bannerTitle',

@@ -1,16 +1,19 @@
 import { defineField, defineType } from 'sanity';
 import { CONTACT_FORM_LABELS } from '../../../lib/contactFormLabels';
+import { seoFields, seoFieldset } from '../seoFields';
 
 export const contactPage = defineType({
   name: 'contactPage',
   title: 'Contact Us Page Sections',
   type: 'document',
   fieldsets: [
+    seoFieldset,
     { name: 'banner', title: '1. Page Banner', options: { collapsible: true, collapsed: false } },
     { name: 'inquiry', title: '2. Contact Details & Enquiry Form', options: { collapsible: true, collapsed: false } },
     { name: 'facility', title: '3. Facility Specs & Map Section', options: { collapsible: true, collapsed: false } },
   ],
   fields: [
+    ...seoFields,
     // --- 1. BANNER ---
     defineField({
       name: 'bannerTitle',

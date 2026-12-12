@@ -1,15 +1,18 @@
 import { defineField, defineType, defineArrayMember } from 'sanity';
+import { seoFields, seoFieldset } from '../seoFields';
 
 export const privacyPage = defineType({
   name: 'privacyPage',
   title: 'Privacy Policy Page',
   type: 'document',
   fieldsets: [
+    seoFieldset,
     { name: 'banner', title: '1. Page Banner', options: { collapsible: true, collapsed: false } },
     { name: 'header', title: '2. Page Header', options: { collapsible: true, collapsed: false } },
     { name: 'content', title: '3. Legal Policy Sections', options: { collapsible: true, collapsed: false } },
   ],
   fields: [
+    ...seoFields,
     // Banner
     defineField({
       name: 'bannerTitle',

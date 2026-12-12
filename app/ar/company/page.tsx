@@ -12,23 +12,10 @@ import { CompanyLookingAhead } from '@/components/company/CompanyLookingAhead';
 import { Cta } from '@/components/modules/Cta';
 import { getCompanyPageContent, getHomePageContent } from '@/sanity/lib/data';
 import { getSiteSettings } from '@/sanity/lib/siteSettings';
-import { withPageAddress } from '@/lib/pageMetadata';
+import { sanityPageMetadata } from '@/sanity/lib/seo';
 
 
-export const metadata: Metadata = withPageAddress('/ar/company', {
-  title: 'الشركة — نيرات للخدمات الغذائية قطر',
-  description:
-    'اكتشف نيرات للخدمات الغذائية: شريك المنتجات الطازجة الرائد في قطر منذ عام 2020. مستودع سلسلة التبريد بمساحة 5,000 م²، و20 غرفة تبريد، و40+ مركبة مبردة، وسلامة غذاء معتمدة بشهادات ISO 22000 / HACCP.',
-  openGraph: {
-    title: 'حول نيرات للخدمات الغذائية — شريك المنتجات الطازجة لقطر',
-    description:
-      'من التوريد العالمي إلى التوصيل المحلي عبر سلسلة التبريد، تربط نيرات للأغذية أرقى المنتجات الطازجة في العالم بالعملاء في جميع أنحاء قطر.',
-    url: 'https://nairatfoodservices.com/ar/company',
-    siteName: 'نيرات للخدمات الغذائية',
-    locale: 'ar_QA',
-    type: 'website',
-  },
-});
+export const generateMetadata = (): Promise<Metadata> => sanityPageMetadata('/ar/company');
 
 export default async function ArabicCompanyPage() {
   const settings = await getSiteSettings();

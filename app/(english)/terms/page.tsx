@@ -3,22 +3,10 @@ import type { Metadata } from 'next';
 import { PageBanner } from '@/components/ui/PageBanner';
 import { getCompanyProfile, getTermsPageContent } from '@/sanity/lib/data';
 import { getSiteSettings } from '@/sanity/lib/siteSettings';
-import { withPageAddress } from '@/lib/pageMetadata';
+import { sanityPageMetadata } from '@/sanity/lib/seo';
 
 
-export const metadata: Metadata = withPageAddress('/terms', {
-  title: 'Terms of Service — Nairat Food Services Qatar',
-  description:
-    'Commercial terms of service, delivery conditions, and trading terms for Nairat Food Services W.L.L in Doha, Qatar.',
-  openGraph: {
-    title: 'Terms of Service — Nairat Food Services Qatar',
-    description: 'Commercial supply terms and conditions for Nairat Food Services W.L.L.',
-    url: 'https://nairatfoodservices.com/terms',
-    siteName: 'Nairat Food Services',
-    locale: 'en_US',
-    type: 'website',
-  },
-});
+export const generateMetadata = (): Promise<Metadata> => sanityPageMetadata('/terms');
 
 export default async function TermsPage(): Promise<React.ReactNode> {
   const settings = await getSiteSettings();

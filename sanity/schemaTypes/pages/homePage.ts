@@ -1,11 +1,13 @@
 import { defineArrayMember, defineField, defineType } from 'sanity';
 import { altTextFields } from '../altTextFields';
+import { seoFields, seoFieldset } from '../seoFields';
 
 export const homePage = defineType({
   name: 'homePage',
   title: 'Home Page Sections',
   type: 'document',
   fieldsets: [
+    seoFieldset,
     { name: 'hero', title: '1. Hero Section', options: { collapsible: true, collapsed: false } },
     { name: 'partners', title: '2. Partners Section', options: { collapsible: true, collapsed: true } },
     { name: 'whoWeAre', title: '3. Who We Are Section', options: { collapsible: true, collapsed: true } },
@@ -17,6 +19,7 @@ export const homePage = defineType({
     { name: 'cta', title: '9. Bottom CTA Section', options: { collapsible: true, collapsed: true } },
   ],
   fields: [
+    ...seoFields,
     // --- 1. HERO ---
     defineField({
       name: 'heroTitleLine1',

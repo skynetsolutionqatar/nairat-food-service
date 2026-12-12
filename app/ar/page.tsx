@@ -10,23 +10,10 @@ import { SourcingMap } from '@/components/modules/SourcingMap';
 import { QualityTimeline } from '@/components/modules/QualityTimeline';
 import { Cta } from '@/components/modules/Cta';
 
-export const metadata: Metadata = withPageAddress('/ar', {
-  title: 'نيرات للخدمات الغذائية — مستورد وموزع المنتجات الطازجة في قطر',
-  description:
-    'المستورد والموزع الرائد للفواكه والخضروات الطازجة وشريك لوجستيات سلسلة التبريد لقطاعات التجزئة والجملة والخدمات الغذائية في قطر.',
-  openGraph: {
-    title: 'نيرات للخدمات الغذائية — مستورد وموزع المنتجات الطازجة في قطر',
-    description:
-      'المستورد والموزع الرائد للفواكه والخضروات الطازجة وشريك لوجستيات سلسلة التبريد لقطاعات التجزئة والجملة والخدمات الغذائية في قطر.',
-    url: 'https://nairatfoodservices.com/ar',
-    siteName: 'نيرات للخدمات الغذائية',
-    locale: 'ar_QA',
-    type: 'website',
-  },
-});
+export const generateMetadata = (): Promise<Metadata> => sanityPageMetadata('/ar');
 
 import { getPartners, getHomePageContent } from '@/sanity/lib/data';
-import { withPageAddress } from '@/lib/pageMetadata';
+import { sanityPageMetadata } from '@/sanity/lib/seo';
 
 
 export default async function ArabicHomePage() {

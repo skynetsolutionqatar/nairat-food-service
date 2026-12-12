@@ -1,10 +1,12 @@
 import { defineArrayMember, defineField, defineType } from 'sanity';
+import { seoFields, seoFieldset } from '../seoFields';
 
 export const qualityPage = defineType({
   name: 'qualityPage',
   title: 'Sourcing & Quality Page Sections',
   type: 'document',
   fieldsets: [
+    seoFieldset,
     { name: 'banner', title: '1. Page Banner', options: { collapsible: true, collapsed: false } },
     { name: 'philosophy', title: '2. Sourcing Philosophy Section', options: { collapsible: true, collapsed: true } },
     { name: 'foodSafety', title: '3. Quality & Food Safety Section', options: { collapsible: true, collapsed: true } },
@@ -12,6 +14,7 @@ export const qualityPage = defineType({
     { name: 'supplyChain', title: '5. Controls at Every Step Section', options: { collapsible: true, collapsed: true } },
   ],
   fields: [
+    ...seoFields,
     // --- 1. BANNER ---
     defineField({
       name: 'bannerTitle',

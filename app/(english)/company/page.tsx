@@ -12,24 +12,11 @@ import { CompanyLookingAhead } from '@/components/company/CompanyLookingAhead';
 import { Cta } from '@/components/modules/Cta';
 import { getCompanyPageContent, getHomePageContent } from '@/sanity/lib/data';
 import { getSiteSettings } from '@/sanity/lib/siteSettings';
-import { withPageAddress } from '@/lib/pageMetadata';
+import { sanityPageMetadata } from '@/sanity/lib/seo';
 import { CompanyProfileDownload } from '@/components/company/CompanyProfileDownload';
 
 
-export const metadata: Metadata = withPageAddress('/company', {
-  title: 'Company — Nairat Food Services Qatar',
-  description:
-    'Discover Nairat Food Services: one of Qatar’s leading fresh fruit and vegetable partners since 2020. 5,000 m² cold-chain warehouse, 20 chiller rooms, 40+ refrigerated vehicles, and ISO 22000 / HACCP certified food safety.',
-  openGraph: {
-    title: 'About Nairat Food Services — Fresh Fruit and Vegetable Partner for Qatar',
-    description:
-      'From global sourcing to local cold-chain delivery, Nairat Food connects the world’s finest fresh fruit and vegetables with customers across Qatar.',
-    url: 'https://nairatfoodservices.com/company',
-    siteName: 'Nairat Food Services',
-    locale: 'en_US',
-    type: 'website',
-  },
-});
+export const generateMetadata = (): Promise<Metadata> => sanityPageMetadata('/company');
 
 export default async function CompanyPage() {
   const settings = await getSiteSettings();

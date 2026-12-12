@@ -6,23 +6,10 @@ import { ContactMap } from '@/components/contact/ContactMap';
 import { Cta } from '@/components/modules/Cta';
 import { getCompanyProfile, getContactPageContent, getHomePageContent } from '@/sanity/lib/data';
 import { getSiteSettings } from '@/sanity/lib/siteSettings';
-import { withPageAddress } from '@/lib/pageMetadata';
+import { sanityPageMetadata } from '@/sanity/lib/seo';
 
 
-export const metadata: Metadata = withPageAddress('/contact', {
-  title: 'Contact Us — Nairat Food Services Qatar',
-  description:
-    'Get in touch with Nairat Food Services in Doha, Qatar. Direct communication channels for wholesale fresh fruit and vegetable enquiries, retail partnerships, grower consignment, and facility distribution.',
-  openGraph: {
-    title: 'Contact Us — Nairat Food Services Qatar',
-    description:
-      'Connect with our fresh fruit and vegetable distribution network in Qatar. Facility located at Street 37, Industrial Area, Doha.',
-    url: 'https://nairatfoodservices.com/contact',
-    siteName: 'Nairat Food Services',
-    locale: 'en_US',
-    type: 'website',
-  },
-});
+export const generateMetadata = (): Promise<Metadata> => sanityPageMetadata('/contact');
 
 export default async function ContactPage(): Promise<React.ReactNode> {
   const settings = await getSiteSettings();

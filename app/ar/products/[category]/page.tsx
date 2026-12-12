@@ -7,7 +7,7 @@ import { Cta } from '@/components/modules/Cta';
 import { PRODUCT_CATEGORY_SLUGS, isProductCategorySlug } from '@/lib/productCategories';
 import { getProducts, getCategorySection, getHomePageContent } from '@/sanity/lib/data';
 import { getSiteSettings } from '@/sanity/lib/siteSettings';
-import { withPageAddress } from '@/lib/pageMetadata';
+import { sanityPageMetadata } from '@/sanity/lib/seo';
 
 interface PageProps {
   params: Promise<{ category: string }>;
@@ -21,23 +21,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { category } = await params;
   if (!isProductCategorySlug(category)) notFound();
-
-  const categorySection = await getCategorySection(category);
-  const arabicTitle = categorySection.titleAr;
-  const arabicDesc = categorySection.descriptionAr || undefined;
-
-  return withPageAddress(`/ar/products/${category}`, {
-    title: `${arabicTitle} — نيرات للخدمات الغذائية قطر`,
-    description: `توريد تجاري عالي الجودة ويتم التحكم في درجة حرارته لـ ${arabicTitle} في جميع أنحاء قطر.`,
-    openGraph: {
-      title: `${arabicTitle} — نيرات للخدمات الغذائية`,
-      description: arabicDesc,
-      url: `https://nairatfoodservices.com/ar/products/${category}`,
-      siteName: 'نيرات للخدمات الغذائية',
-      locale: 'ar_QA',
-      type: 'website',
-    },
-  });
+  return sanityPageMetadata(`/ar/products/${category}`);
 }
 
 export default async function ArabicProductCategoryPage({ params }: PageProps): Promise<React.ReactNode> {

@@ -10,9 +10,9 @@ import { SourcingMap } from '@/components/modules/SourcingMap';
 import { QualityTimeline } from '@/components/modules/QualityTimeline';
 import { Cta } from '@/components/modules/Cta';
 import { getPartners, getHomePageContent } from '@/sanity/lib/data';
-import { withPageAddress } from '@/lib/pageMetadata';
+import { sanityPageMetadata } from '@/sanity/lib/seo';
 
-export const metadata: Metadata = withPageAddress('/', {});
+export const generateMetadata = (): Promise<Metadata> => sanityPageMetadata('/');
 
 export default async function Home() {
   const [featuredPartners, homeContent] = await Promise.all([

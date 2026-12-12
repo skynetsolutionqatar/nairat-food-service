@@ -3,22 +3,10 @@ import type { Metadata } from 'next';
 import { PageBanner } from '@/components/ui/PageBanner';
 import { getCompanyProfile, getPrivacyPageContent } from '@/sanity/lib/data';
 import { getSiteSettings } from '@/sanity/lib/siteSettings';
-import { withPageAddress } from '@/lib/pageMetadata';
+import { sanityPageMetadata } from '@/sanity/lib/seo';
 
 
-export const metadata: Metadata = withPageAddress('/privacy', {
-  title: 'Privacy Policy — Nairat Food Services Qatar',
-  description:
-    'Privacy Policy and personal data protection practices of Nairat Food Services W.L.L in Doha, Qatar.',
-  openGraph: {
-    title: 'Privacy Policy — Nairat Food Services Qatar',
-    description: 'Corporate privacy and personal data protection policy for Nairat Food Services W.L.L.',
-    url: 'https://nairatfoodservices.com/privacy',
-    siteName: 'Nairat Food Services',
-    locale: 'en_US',
-    type: 'website',
-  },
-});
+export const generateMetadata = (): Promise<Metadata> => sanityPageMetadata('/privacy');
 
 export default async function PrivacyPage(): Promise<React.ReactNode> {
   const settings = await getSiteSettings();

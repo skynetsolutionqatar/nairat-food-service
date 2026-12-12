@@ -4,7 +4,7 @@ export const siteMetadata: Metadata = {
   metadataBase: new URL("https://nairatfoodservices.com"),
   title: {
     default: "Nairat Food Services — Fresh Fruit and Vegetable Importer & Distributor Qatar",
-    template: "%s | Nairat Food Services",
+    template: "%s | Nairat Food",
   },
   description:
     "One of Qatar’s leading fresh fruit and vegetable importers, distributors, and cold-chain logistics partners for retail, wholesale, and foodservice.",

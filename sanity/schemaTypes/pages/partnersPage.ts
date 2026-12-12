@@ -1,16 +1,19 @@
 import { defineArrayMember, defineField, defineType } from 'sanity';
+import { seoFields, seoFieldset } from '../seoFields';
 
 export const partnersPage = defineType({
   name: 'partnersPage',
   title: 'Partners Page Sections',
   type: 'document',
   fieldsets: [
+    seoFieldset,
     { name: 'banner', title: '1. Page Banner', options: { collapsible: true, collapsed: false } },
     { name: 'retail', title: '2. Retail & Online Grocery Partners', options: { collapsible: true, collapsed: false } },
     { name: 'local', title: '3. Strategic Local Agriculture (Mahaseel)', options: { collapsible: true, collapsed: false } },
     { name: 'global', title: '4. Global Sourcing Partnerships', options: { collapsible: true, collapsed: false } },
   ],
   fields: [
+    ...seoFields,
     // --- 1. BANNER ---
     defineField({
       name: 'bannerTitle',

@@ -6,7 +6,7 @@ import { Cta } from '@/components/modules/Cta';
 import { getHomePageContent } from '@/sanity/lib/data';
 
 export const metadata: Metadata = {
-  title: 'Page Not Found — Nairat Food Services Qatar',
+  title: 'Page Not Found',
   description:
     'The requested page could not be found. Return to Nairat Food Services home or explore our fresh fruit and vegetable lines.',
 };

@@ -7,23 +7,10 @@ import { PartnerCountryGrid } from '@/components/partners/PartnerCountryGrid';
 import { Cta } from '@/components/modules/Cta';
 import { getPartners, getPartnersPageContent, getHomePageContent } from '@/sanity/lib/data';
 import { getSiteSettings } from '@/sanity/lib/siteSettings';
-import { withPageAddress } from '@/lib/pageMetadata';
+import { sanityPageMetadata } from '@/sanity/lib/seo';
 
 
-export const metadata: Metadata = withPageAddress('/ar/partners', {
-  title: 'الشركاء — نيرات للخدمات الغذائية قطر',
-  description:
-    'مورد يومي موثوق للمنتجات الطازجة لمجموعات التجزئة الرائدة في قطر (الميرة، لولو، كارفور، سفاري، جراند مول، الروابي، السعودية، إيه بي سي فريش) وطلبات مارت، وشريك استراتيجي لمحاصيل للمزارع القطرية المحلية، وتحالفات توريد عالمية.',
-  openGraph: {
-    title: 'الشركاء — نيرات للخدمات الغذائية قطر',
-    description:
-      'ربط البساتين العالمية والمزارع القطرية المحلية بالهايبرماركت الرائدة ومنصات البقالة الرقمية بتوزيع موثوق عبر سلسلة التبريد.',
-    url: 'https://nairatfoodservices.com/ar/partners',
-    siteName: 'نيرات للخدمات الغذائية',
-    locale: 'ar_QA',
-    type: 'website',
-  },
-});
+export const generateMetadata = (): Promise<Metadata> => sanityPageMetadata('/ar/partners');
 
 export default async function ArabicPartnersPage(): Promise<React.ReactNode> {
   const settings = await getSiteSettings();

@@ -3,22 +3,10 @@ import type { Metadata } from 'next';
 import { PageBanner } from '@/components/ui/PageBanner';
 import { getCompanyProfile, getPrivacyPageContent } from '@/sanity/lib/data';
 import { getSiteSettings } from '@/sanity/lib/siteSettings';
-import { withPageAddress } from '@/lib/pageMetadata';
+import { sanityPageMetadata } from '@/sanity/lib/seo';
 
 
-export const metadata: Metadata = withPageAddress('/ar/privacy', {
-  title: 'سياسة الخصوصية — نيرات للخدمات الغذائية قطر',
-  description:
-    'سياسة الخصوصية وممارسات حماية البيانات الشخصية لشركة نيرات للخدمات الغذائية ذ.م.م في الدوحة، قطر.',
-  openGraph: {
-    title: 'سياسة الخصوصية — نيرات للخدمات الغذائية قطر',
-    description: 'سياسة خصوصية الشركة وحماية البيانات الشخصية لشركة نيرات للخدمات الغذائية ذ.م.م.',
-    url: 'https://nairatfoodservices.com/ar/privacy',
-    siteName: 'نيرات للخدمات الغذائية',
-    locale: 'ar_QA',
-    type: 'website',
-  },
-});
+export const generateMetadata = (): Promise<Metadata> => sanityPageMetadata('/ar/privacy');
 
 export default async function ArPrivacyPage(): Promise<React.ReactNode> {
   const settings = await getSiteSettings();

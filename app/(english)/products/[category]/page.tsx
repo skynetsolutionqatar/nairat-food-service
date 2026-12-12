@@ -7,7 +7,7 @@ import { Cta } from '@/components/modules/Cta';
 import { PRODUCT_CATEGORY_SLUGS, isProductCategorySlug } from '@/lib/productCategories';
 import { getProducts, getCategorySection, getHomePageContent } from '@/sanity/lib/data';
 import { getSiteSettings } from '@/sanity/lib/siteSettings';
-import { withPageAddress } from '@/lib/pageMetadata';
+import { sanityPageMetadata } from '@/sanity/lib/seo';
 
 interface PageProps {
   params: Promise<{ category: string }>;
@@ -21,23 +21,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { category } = await params;
   if (!isProductCategorySlug(category)) notFound();
-
-  const categorySection = await getCategorySection(category);
-  const displayTitle = categorySection.title;
-  const displayDesc = categorySection.description || undefined;
-
-  return withPageAddress(`/products/${category}`, {
-    title: `${displayTitle} — Nairat Food Services Qatar`,
-    description: displayDesc,
-    openGraph: {
-      title: `${displayTitle} — Nairat Food Services Qatar`,
-      description: displayDesc,
-      url: `https://nairatfoodservices.com/products/${category}`,
-      siteName: 'Nairat Food Services',
-      locale: 'en_US',
-      type: 'website',
-    },
-  });
+  return sanityPageMetadata(`/products/${category}`);
 }
 
 export default async function ProductCategoryPage({ params }: PageProps): Promise<React.ReactNode> {

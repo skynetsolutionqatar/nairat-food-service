@@ -1,10 +1,12 @@
 import { defineField, defineType } from 'sanity';
+import { seoFields, seoFieldset } from '../seoFields';
 
 export const categoryPage = defineType({
   name: 'categoryPage',
   title: 'Category Page',
   type: 'document',
   fieldsets: [
+    seoFieldset,
     {
       name: 'banner',
       title: 'Banner & Headings',
@@ -12,6 +14,7 @@ export const categoryPage = defineType({
     },
   ],
   fields: [
+    ...seoFields,
     defineField({
       name: 'category',
       title: 'Category Slug',

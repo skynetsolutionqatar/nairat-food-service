@@ -6,23 +6,10 @@ import { ContactMap } from '@/components/contact/ContactMap';
 import { Cta } from '@/components/modules/Cta';
 import { getCompanyProfile, getContactPageContent, getHomePageContent } from '@/sanity/lib/data';
 import { getSiteSettings } from '@/sanity/lib/siteSettings';
-import { withPageAddress } from '@/lib/pageMetadata';
+import { sanityPageMetadata } from '@/sanity/lib/seo';
 
 
-export const metadata: Metadata = withPageAddress('/ar/contact', {
-  title: 'اتصل بنا — نيرات للخدمات الغذائية قطر',
-  description:
-    'تواصل مع نيرات للخدمات الغذائية في الدوحة، قطر. قنوات اتصال مباشرة للاستفسارات عن منتجات الجملة، وشراكات التجزئة، وشحنات المزارعين، وتوزيع المنشأة.',
-  openGraph: {
-    title: 'اتصل بنا — نيرات للخدمات الغذائية قطر',
-    description:
-      'تواصل مع شبكة توزيع المنتجات الطازجة لدينا في قطر. تقع المنشأة في شارع 37، المنطقة الصناعية، الدوحة.',
-    url: 'https://nairatfoodservices.com/ar/contact',
-    siteName: 'نيرات للخدمات الغذائية',
-    locale: 'ar_QA',
-    type: 'website',
-  },
-});
+export const generateMetadata = (): Promise<Metadata> => sanityPageMetadata('/ar/contact');
 
 export default async function ArabicContactPage(): Promise<React.ReactNode> {
   const settings = await getSiteSettings();
