@@ -8,9 +8,10 @@ import { QualitySupplyChain } from '@/components/quality/QualitySupplyChain';
 import { Cta } from '@/components/modules/Cta';
 import { getQualityCertificates, getQualityPageContent, getHomePageContent } from '@/sanity/lib/data';
 import { getSiteSettings } from '@/sanity/lib/siteSettings';
+import { withPageAddress } from '@/lib/pageMetadata';
 
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPageAddress('/quality', {
   title: 'Sourcing & Quality — Nairat Food Services Qatar',
   description:
     'Freshness is logistics. Rigorous origin-to-arrival inspection, 5,000 m² cold-chain warehouse, 20 chiller rooms, 6 loading docks, HACCP & ISO 22000:2018 certified food safety, and 12-month seasonal global sourcing.',
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
     locale: 'en_US',
     type: 'website',
   },
-};
+});
 
 export default async function QualityPage(): Promise<React.ReactNode> {
   const settings = await getSiteSettings();

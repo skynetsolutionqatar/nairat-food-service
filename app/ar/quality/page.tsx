@@ -8,9 +8,10 @@ import { QualitySupplyChain } from '@/components/quality/QualitySupplyChain';
 import { Cta } from '@/components/modules/Cta';
 import { getQualityCertificates, getQualityPageContent, getHomePageContent } from '@/sanity/lib/data';
 import { getSiteSettings } from '@/sanity/lib/siteSettings';
+import { withPageAddress } from '@/lib/pageMetadata';
 
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPageAddress('/ar/quality', {
   title: 'التوريد والجودة — نيرات للخدمات الغذائية قطر',
   description:
     'النضارة هي لوجستيات. فحص صارم من المنشأ إلى الوصول، ومستودع سلسلة تبريد بمساحة 5,000 متر مربع، و20 غرفة تبريد، و6 أرصفة تحميل، وسلامة غذاء معتمدة بشهادات الهاسب (HACCP) والآيزو ISO 22000:2018، وتوريد عالمي موسمي على مدار 12 شهراً.',
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
     locale: 'ar_QA',
     type: 'website',
   },
-};
+});
 
 export default async function ArabicQualityPage(): Promise<React.ReactNode> {
   const settings = await getSiteSettings();

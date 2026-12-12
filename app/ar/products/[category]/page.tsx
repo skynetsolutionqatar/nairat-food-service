@@ -7,6 +7,7 @@ import { Cta } from '@/components/modules/Cta';
 import { PRODUCT_CATEGORY_SLUGS, isProductCategorySlug } from '@/lib/productCategories';
 import { getProducts, getCategorySection, getHomePageContent } from '@/sanity/lib/data';
 import { getSiteSettings } from '@/sanity/lib/siteSettings';
+import { withPageAddress } from '@/lib/pageMetadata';
 
 interface PageProps {
   params: Promise<{ category: string }>;
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const arabicTitle = categorySection.titleAr;
   const arabicDesc = categorySection.descriptionAr || undefined;
 
-  return {
+  return withPageAddress(`/ar/products/${category}`, {
     title: `${arabicTitle} — نيرات للخدمات الغذائية قطر`,
     description: `توريد تجاري عالي الجودة ويتم التحكم في درجة حرارته لـ ${arabicTitle} في جميع أنحاء قطر.`,
     openGraph: {
@@ -36,7 +37,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       locale: 'ar_QA',
       type: 'website',
     },
-  };
+  });
 }
 
 export default async function ArabicProductCategoryPage({ params }: PageProps): Promise<React.ReactNode> {

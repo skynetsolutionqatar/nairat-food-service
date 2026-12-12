@@ -10,7 +10,7 @@ import { SourcingMap } from '@/components/modules/SourcingMap';
 import { QualityTimeline } from '@/components/modules/QualityTimeline';
 import { Cta } from '@/components/modules/Cta';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPageAddress('/ar', {
   title: 'نيرات للخدمات الغذائية — مستورد وموزع المنتجات الطازجة في قطر',
   description:
     'المستورد والموزع الرائد للفواكه والخضروات الطازجة وشريك لوجستيات سلسلة التبريد لقطاعات التجزئة والجملة والخدمات الغذائية في قطر.',
@@ -23,9 +23,10 @@ export const metadata: Metadata = {
     locale: 'ar_QA',
     type: 'website',
   },
-};
+});
 
 import { getPartners, getHomePageContent } from '@/sanity/lib/data';
+import { withPageAddress } from '@/lib/pageMetadata';
 
 
 export default async function ArabicHomePage() {

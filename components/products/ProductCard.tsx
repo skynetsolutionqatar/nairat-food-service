@@ -30,9 +30,9 @@ export function ProductCard({ product }: ProductCardProps) {
 
       {/* Product Name in the Image */}
       <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
-        <h3 className="font-display text-base sm:text-lg font-semibold text-white tracking-tight drop-shadow-xs text-start">
+        <h2 className="font-display text-base sm:text-lg font-semibold text-white tracking-tight drop-shadow-xs text-start">
           {displayName}
-        </h3>
+        </h2>
       </div>
     </div>
   );

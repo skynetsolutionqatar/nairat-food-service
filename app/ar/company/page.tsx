@@ -12,9 +12,10 @@ import { CompanyLookingAhead } from '@/components/company/CompanyLookingAhead';
 import { Cta } from '@/components/modules/Cta';
 import { getCompanyPageContent, getHomePageContent } from '@/sanity/lib/data';
 import { getSiteSettings } from '@/sanity/lib/siteSettings';
+import { withPageAddress } from '@/lib/pageMetadata';
 
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPageAddress('/ar/company', {
   title: 'الشركة — نيرات للخدمات الغذائية قطر',
   description:
     'اكتشف نيرات للخدمات الغذائية: شريك المنتجات الطازجة الرائد في قطر منذ عام 2020. مستودع سلسلة التبريد بمساحة 5,000 م²، و20 غرفة تبريد، و40+ مركبة مبردة، وسلامة غذاء معتمدة بشهادات ISO 22000 / HACCP.',
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
     locale: 'ar_QA',
     type: 'website',
   },
-};
+});
 
 export default async function ArabicCompanyPage() {
   const settings = await getSiteSettings();

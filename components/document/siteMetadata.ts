@@ -18,13 +18,6 @@ export const siteMetadata: Metadata = {
     description:
       "One of Qatar’s leading fresh fruit and vegetable importers, distributors, and cold-chain logistics partners for retail, wholesale, and foodservice.",
   },
-  alternates: {
-    canonical: "/",
-    languages: {
-      en: "/",
-      ar: "/ar",
-    },
-  },
   twitter: {
     card: "summary_large_image",
     title: "Nairat Food Services — Fresh Fruit and Vegetable Importer & Distributor Qatar",

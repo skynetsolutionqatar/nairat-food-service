@@ -3,9 +3,10 @@ import type { Metadata } from 'next';
 import { PageBanner } from '@/components/ui/PageBanner';
 import { getCompanyProfile, getPrivacyPageContent } from '@/sanity/lib/data';
 import { getSiteSettings } from '@/sanity/lib/siteSettings';
+import { withPageAddress } from '@/lib/pageMetadata';
 
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPageAddress('/ar/privacy', {
   title: 'سياسة الخصوصية — نيرات للخدمات الغذائية قطر',
   description:
     'سياسة الخصوصية وممارسات حماية البيانات الشخصية لشركة نيرات للخدمات الغذائية ذ.م.م في الدوحة، قطر.',
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
     locale: 'ar_QA',
     type: 'website',
   },
-};
+});
 
 export default async function ArPrivacyPage(): Promise<React.ReactNode> {
   const settings = await getSiteSettings();

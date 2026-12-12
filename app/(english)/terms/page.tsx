@@ -3,9 +3,10 @@ import type { Metadata } from 'next';
 import { PageBanner } from '@/components/ui/PageBanner';
 import { getCompanyProfile, getTermsPageContent } from '@/sanity/lib/data';
 import { getSiteSettings } from '@/sanity/lib/siteSettings';
+import { withPageAddress } from '@/lib/pageMetadata';
 
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPageAddress('/terms', {
   title: 'Terms of Service — Nairat Food Services Qatar',
   description:
     'Commercial terms of service, delivery conditions, and trading terms for Nairat Food Services W.L.L in Doha, Qatar.',
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
     locale: 'en_US',
     type: 'website',
   },
-};
+});
 
 export default async function TermsPage(): Promise<React.ReactNode> {
   const settings = await getSiteSettings();

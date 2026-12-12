@@ -5,9 +5,10 @@ import { ServicesList } from '@/components/services/ServicesList';
 import { Cta } from '@/components/modules/Cta';
 import { getServices, getServicesPageContent, getHomePageContent } from '@/sanity/lib/data';
 import { getSiteSettings } from '@/sanity/lib/siteSettings';
+import { withPageAddress } from '@/lib/pageMetadata';
 
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPageAddress('/services', {
   title: 'Our Services — Nairat Food Services Qatar',
   description:
     'Comprehensive fresh fruit and vegetable distribution, grower consignment partnerships, and retail store services across Qatar. Daily delivery to hypermarkets, supermarkets, and Talabat Mart.',
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
     locale: 'en_US',
     type: 'website',
   },
-};
+});
 
 export default async function ServicesPage(): Promise<React.ReactNode> {
   const settings = await getSiteSettings();
