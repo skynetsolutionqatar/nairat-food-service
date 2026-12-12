@@ -3,6 +3,7 @@ import { requireFields, requireItemFields } from './contentGuards';
 import { requiredFieldsFor } from './requiredFields';
 import { CONTACT_FORM_LABELS, type ContactFormLabelName } from '@/lib/contactFormLabels';
 import { urlForImage } from './image';
+import { compressedImageUrl } from '@/lib/compressedImageUrl';
 import {
   PRODUCTS_QUERY,
   PRODUCTS_BY_CATEGORY_QUERY,
@@ -336,8 +337,8 @@ export async function getHomePageContent(): Promise<HomePageContent> {
     heroVideoUrl: data.heroVideoUrl || data.heroVideoFileUrl,
     heroVideoWebmUrl: data.heroVideoWebmFileUrl,
     heroVideoMobileUrl: data.heroVideoMobileFileUrl,
-    heroPosterUrl: data.heroPosterUrl,
-    heroPosterMobileUrl: data.heroPosterMobileUrl,
+    heroPosterUrl: compressedImageUrl(data.heroPosterUrl, 1920),
+    heroPosterMobileUrl: compressedImageUrl(data.heroPosterMobileUrl, 1080),
     partnersHeading: data.partnersHeading,
     partnersHeadingAr: data.partnersHeadingAr,
     whoWeAreEyebrow: data.whoWeAreEyebrow,

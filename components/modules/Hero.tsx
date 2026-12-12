@@ -3,6 +3,7 @@
 import React, { useRef, useEffect, useState } from 'react';
 import { gsap, useGSAP } from '@/lib/gsap';
 import { CtaButton } from '../ui/CtaButton';
+import { HeroPoster } from './HeroPoster';
 import { useLocale } from '@/context/LocaleContext';
 import type { HomePageContent } from '@/sanity/lib/data';
 
@@ -152,17 +153,7 @@ export function Hero({ content }: HeroProps) {
       ref={containerRef}
       className="relative min-h-[88vh] flex flex-col justify-end bg-[#052618] overflow-hidden px-4 sm:px-8"
     >
-      {/* Poster as background so it shows before the video is chosen; portrait on phones */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-cover bg-center md:hidden"
-        style={{ backgroundImage: `url(${mobilePosterUrl})` }}
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-cover bg-center hidden md:block"
-        style={{ backgroundImage: `url(${desktopPosterUrl})` }}
-      />
+      <HeroPoster desktopUrl={desktopPosterUrl} mobileUrl={mobilePosterUrl} />
 
       {/* Background Video with preload="auto" and lightweight GPU rendering */}
       {isMobile !== null && (
