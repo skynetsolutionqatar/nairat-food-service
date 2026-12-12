@@ -7,65 +7,6 @@ import { gsap, useGSAP } from '@/lib/gsap';
 import { SectionEyebrow } from '@/components/ui/SectionEyebrow';
 import { useLocale } from '@/context/LocaleContext';
 
-interface CountryPartner {
-  _key?: string;
-  name: string;
-  nameAr: string;
-  flag: string;
-  crops?: string;
-}
-
-const countryPartners: CountryPartner[] = [
-  {
-    name: 'Jordan',
-    nameAr: 'الأردن',
-    flag: '/flags/jordan.svg',
-    crops: 'Tomatoes, cucumbers, bell peppers, stone fruits',
-  },
-  {
-    name: 'Saudi Arabia',
-    nameAr: 'المملكة العربية السعودية',
-    flag: '/flags/saudi-arabia.svg',
-    crops: 'Premium dates, seasonal open-field crops, hydroponics',
-  },
-  {
-    name: 'Lebanon',
-    nameAr: 'لبنان',
-    flag: '/flags/lebanon.svg',
-    crops: 'Mountain apples, cherries, peaches, fresh herbs',
-  },
-  {
-    name: 'Egypt',
-    nameAr: 'مصر',
-    flag: '/flags/egypt.svg',
-    crops: 'Valencia citrus, yellow onions, potatoes, garlic',
-  },
-  {
-    name: 'South Africa',
-    nameAr: 'جنوب إفريقيا',
-    flag: '/flags/south-africa.svg',
-    crops: 'Table grapes, navel citrus, lemons, stone fruits, pears',
-  },
-  {
-    name: 'Iran',
-    nameAr: 'إيران',
-    flag: '/flags/iran.svg',
-    crops: 'Sweet watermelons, pomegranates, melons, pistachios',
-  },
-  {
-    name: 'Syria',
-    nameAr: 'سوريا',
-    flag: '/flags/syria.svg',
-    crops: 'Citrus, stone fruits, pomegranates, seasonal root crops',
-  },
-  {
-    name: 'Global Origins',
-    nameAr: 'أصول عالمية',
-    flag: '/cta/ctacontry.webp',
-    crops: 'Specialty culinary lines from India, Turkey, and Europe',
-  },
-];
-
 import type { PartnersPageContent } from '@/sanity/lib/data';
 
 interface PartnerCountryGridProps {
@@ -76,6 +17,7 @@ export function PartnerCountryGrid({ content }: PartnerCountryGridProps): React.
   const sectionRef = useRef<HTMLElement>(null);
   const { locale } = useLocale();
   const isAr = locale === 'ar';
+  const countries = content.globalCountries ?? [];
 
   const eyebrow = isAr
     ? content.globalEyebrowAr
@@ -134,6 +76,8 @@ export function PartnerCountryGrid({ content }: PartnerCountryGridProps): React.
     { scope: sectionRef }
   );
 
+  if (countries.length === 0) return null;
+
   return (
     <section
       id="country-partners"
@@ -158,10 +102,7 @@ export function PartnerCountryGrid({ content }: PartnerCountryGridProps): React.
 
         {/* Country Logo / Flag Grid */}
         <div className="country-grid-container grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
-          {((content.globalCountries && content.globalCountries.length > 0)
-            ? content.globalCountries
-            : countryPartners
-          ).map((country, index) => {
+          {countries.map((country, index) => {
             const isGlobalOrigins = country.name === 'Global Origins' || country.nameAr === 'أصول عالمية';
             const countryName = isAr && country.nameAr ? country.nameAr : country.name;
             const flagSrc = country.flag;
