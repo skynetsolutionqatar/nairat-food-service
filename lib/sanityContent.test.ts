@@ -179,3 +179,15 @@ test('company profile carries the address and P.O. Box in both languages', async
     email: 'a@b.c',
   });
 });
+
+// --- Product cards show a short description in the reader's language ----------------------
+
+test('products: each item carries its short description in both languages', async () => {
+  stubFetch([
+    { ...sanityProduct('fruits-test-mango', 'Test Mango'), description: 'Sweet.', descriptionAr: 'حلو.' },
+    sanityProduct('fruits-test-kiwi', 'Test Kiwi'),
+  ]);
+  const [mango, kiwi] = await content.getProducts('fruits');
+  assert.deepEqual([mango.description, mango.descriptionAr], ['Sweet.', 'حلو.']);
+  assert.deepEqual([kiwi.description, kiwi.descriptionAr], ['', '']);
+});

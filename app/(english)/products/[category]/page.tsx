@@ -43,6 +43,7 @@ export default async function ProductCategoryPage({ params }: PageProps): Promis
       {/* 1. Header Banner (Matches original clean style: title + breadcrumbs) */}
       <PageBanner
         title={displayCategoryTitle}
+        description={categorySection.subtitle}
         breadcrumbs={[
           { label: settings.breadcrumbs.home.en, href: '/' },
           { label: settings.breadcrumbs.products.en },

@@ -89,6 +89,7 @@ function toProductItem(doc: SanityDocument): ProductItem {
     origin: doc.origin || '',
     temp: doc.temp || '',
     description: doc.description || '',
+    descriptionAr: doc.descriptionAr || '',
     imageUrl: urlForImage(doc.image),
   };
 }

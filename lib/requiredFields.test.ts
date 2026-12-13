@@ -43,9 +43,10 @@ for (const [typeName, names] of Object.entries(REQUIRED_FIELDS)) {
   });
 }
 
-test('category pages also require the banner text and image that visitors see', () => {
+test('category pages require the banner subheading, but not the eyebrow or the photo', () => {
   const fields = fieldsOf('categoryPage');
-  for (const name of ['subtitle', 'badge', 'bannerImage']) {
-    assert.ok(isRequired(fields.find((field) => field.name === name)!), `categoryPage.${name} is not required`);
-  }
+  const required = (name: string) => isRequired(fields.find((field) => field.name === name)!);
+  assert.equal(required('subtitle'), true);
+  assert.equal(required('badge'), false);
+  assert.equal(required('bannerImage'), false);
 });

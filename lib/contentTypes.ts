@@ -25,6 +25,7 @@ export interface ProductItem {
   origin: string;
   temp: string;
   description: string;
+  descriptionAr: string;
   imageUrl: string;
 }
 

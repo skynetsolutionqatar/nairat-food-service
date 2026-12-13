@@ -21,7 +21,10 @@ Each category page follows this clean, minimal architecture:
    - Individual Produce Card (`ProductCard`):
      - High-resolution produce image (`next/image`) filling the card with subtle hover zoom.
      - Product name positioned inside the image over a subtle dark gradient for high legibility.
-     - No external filters, badges, tags, or buttons.
+     - The product's short description (Sanity `description` / `descriptionAr`) opens under the name on hover or keyboard focus, and is always shown on touch screens. Hidden when empty.
+     - The category's banner subheading (`categoryPage.subtitle` / `subtitleAr`) is the page's short description. Hidden when empty.
+     - The whole card is a link to the contact page (`/contact`, `/ar/contact`), marked by a tag carrying the header's contact label. The tag appears on hover or keyboard focus, and is always shown on touch screens.
+     - No external filters.
 4. **Call to Action (`Cta`):** Corporate CTA banner with world sourcing visual and contact trigger.
 5. **Footer (`Footer`):** Global corporate footer.
 

@@ -43,6 +43,7 @@ export default async function ArabicProductCategoryPage({ params }: PageProps): 
       {/* 1. Header Banner (Matches original clean style: title + breadcrumbs) */}
       <PageBanner
         title={arabicCategoryTitle}
+        description={categorySection.subtitleAr}
         breadcrumbs={[
           { label: settings.breadcrumbs.home.ar, href: '/ar' },
           { label: settings.breadcrumbs.products.ar },
