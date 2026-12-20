@@ -271,7 +271,7 @@ export function ContactSection({ company, content }: ContactSectionProps): React
                       href={`https://wa.me/${cleanWhatsApp}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-sans tabular-nums text-[#168849] font-semibold hover:underline"
+                      className="font-sans tabular-nums hover:text-[#168849] transition-colors"
                     >
                       <bdi dir="ltr">{phoneWhatsApp}</bdi>
                     </a>
