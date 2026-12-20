@@ -37,8 +37,8 @@ export function ContactMap({ company, content }: ContactMapProps) {
     ? content.badgeCapacityLabelAr
     : content.badgeCapacityLabel;
   const badge2Value = isAr
-    ? (content.badgeCapacityValueAr || `${(profile.warehouseArea || '5,000 م²').replace(/m²\b/, 'م²')} • 20 مبرداً`)
-    : (content.badgeCapacityValue || `${profile.warehouseArea || '5,000 m²'} • 20 Chillers`);
+    ? (content.badgeCapacityValueAr || `${(profile.warehouseArea || '6,000 م²').replace(/m²\b/, 'م²')} • 20 مبرداً`)
+    : (content.badgeCapacityValue || `${profile.warehouseArea || '6,000 m²'} • 20 Chillers`);
 
   const badge3Label = isAr
     ? content.badgeOperationsLabelAr
