@@ -144,7 +144,6 @@ export function CompanyDelivering({ content }: CompanyDeliveringProps) {
                 src={deliveringImageUrl}
                 alt={content.deliveringImageAlt[locale]}
                 fill
-                loading="eager"
                 className="object-cover transition-transform duration-700 hover:scale-105"
                 sizes="(max-width: 1024px) 100vw, 480px"
               />
