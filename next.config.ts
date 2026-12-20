@@ -92,13 +92,23 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: '/products',
+        destination: '/products/vegetables',
+        permanent: true,
+      },
+      {
+        source: '/ar/products',
+        destination: '/ar/products/vegetables',
+        permanent: true,
+      },
+      {
         source: '/our-products',
-        destination: '/products',
+        destination: '/products/vegetables',
         permanent: true,
       },
       {
         source: '/catalog',
-        destination: '/products',
+        destination: '/products/vegetables',
         permanent: true,
       },
       {
@@ -158,7 +168,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/ar/our-products',
-        destination: '/ar/products',
+        destination: '/ar/products/vegetables',
         permanent: true,
       },
       {
