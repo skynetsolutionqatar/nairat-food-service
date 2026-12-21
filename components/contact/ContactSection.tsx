@@ -202,7 +202,7 @@ export function ContactSection({ company, content }: ContactSectionProps): React
                 <p className="font-sans text-xs sm:text-sm text-[#6B7280] leading-relaxed">
                   {addressText}
                 </p>
-                <span className="font-mono text-xs text-[#168849] font-medium block pt-0.5">
+                <span className="font-sans tabular-nums text-xs text-[#168849] font-medium block pt-0.5">
                   {crNumber}
                 </span>
               </div>
@@ -239,7 +239,7 @@ export function ContactSection({ company, content }: ContactSectionProps): React
                 </h3>
                 <div className="font-sans text-xs sm:text-sm text-[#6B7280] space-y-1">
                   <div>
-                    <span className="text-neutral-500 text-xs ms-1.5 me-1.5">{label('telLabel')}</span>
+                    <span className="text-neutral-500 me-1.5">{label('telLabel')}</span>
                     {phoneTel.includes('/') ? (
                       phoneTel.split('/').map((num, idx, arr) => {
                         const trimmed = num.trim();
@@ -260,13 +260,13 @@ export function ContactSection({ company, content }: ContactSectionProps): React
                     )}
                   </div>
                   <div>
-                    <span className="text-neutral-500 text-xs ms-1.5 me-1.5">{label('mobileLabel')}</span>
+                    <span className="text-neutral-500 me-1.5">{label('mobileLabel')}</span>
                     <a href={`tel:${cleanMobile}`} className="font-sans tabular-nums hover:text-[#168849] transition-colors">
                       <bdi dir="ltr">{phoneMobile}</bdi>
                     </a>
                   </div>
                   <div className="pt-0.5">
-                    <span className="text-neutral-500 text-xs ms-1.5 me-1.5">{label('whatsappContactLabel')}</span>
+                    <span className="text-neutral-500 me-1.5">{label('whatsappContactLabel')}</span>
                     <a
                       href={`https://wa.me/${cleanWhatsApp}`}
                       target="_blank"
@@ -341,7 +341,7 @@ export function ContactSection({ company, content }: ContactSectionProps): React
                   <div className="relative flex items-center bg-white rounded-xl overflow-hidden shadow-2xs focus-within:ring-2 focus-within:ring-[#F2BD1D]">
                     <div className="flex items-center gap-1.5 px-3 py-3 border-e border-neutral-200 text-neutral-600 text-xs font-medium bg-neutral-50 shrink-0 select-none">
                       <span className="text-sm">🇶🇦</span>
-                      <span className="font-mono text-xs">+974</span>
+                      <span className="font-sans tabular-nums text-xs" dir="ltr">+974</span>
                     </div>
                     <input
                       id="phone"
