@@ -91,7 +91,7 @@ export function Strengths({ content }: StrengthsProps) {
             alt={text.photoAlt}
             fill
             sizes="(max-width: 1248px) 100vw, 1200px"
-            className="object-fill"
+            className="object-cover"
           />
         </div>
       </div>
